@@ -337,14 +337,17 @@ const MUSICA = {
                                 e, ao clicar na tag, abre o Instagram do núcleo (campo ig).
                                 O núcleo NÃO entra na lista de grupos nem na contagem; só a tag.
                                 Cidade só com núcleo fica sem itens (grupos: []), só com a tag.
+                                rotulo (opcional) troca o texto da tag: em Itaperuna é "Sede".
      grupos  (lista)         →  os grupos de oração e projetos da cidade
    Campos do núcleo e do grupo: nome, tipo, ig (@ do Instagram, sem @), frase, encontro, local,
    logo (arquivo em assets/img/grupos/). Sem logo, aparece o símbolo da Trindade.
    Deixe em branco ('') o que não souber. */
 const CIDADES = [
-  { cidade: 'Itaperuna', uf: 'RJ', grupos: [
-    { nome: 'Comunidade Trindade Santa', tipo: 'Sede', ig: 'ctrindadesanta',
+  { cidade: 'Itaperuna', uf: 'RJ',
+    /* em Itaperuna o "núcleo" é a Sede: a tag diz "Sede" (campo rotulo) em vez de "Núcleo" */
+    nucleo: { rotulo: 'Sede', nome: 'Comunidade Trindade Santa', tipo: 'Sede', ig: 'ctrindadesanta',
       frase: 'À Trindade Santa, o nosso louvor e adoração!', encontro: '', local: 'Matriz São José do Avahy', logo: 'sede.png' },
+    grupos: [
     { nome: 'Nascer Jovem', tipo: 'Grupo de oração (jovens)', ig: 'nascerjovem',
       frase: 'Lugar de todos', encontro: 'Segundas, 20h', local: 'Matriz São José do Avahy', logo: 'nascer-jovem.png' },
     { nome: 'Projeto Bartimeu', tipo: 'Grupo de oração (adultos)', ig: 'projetobartimeuts',

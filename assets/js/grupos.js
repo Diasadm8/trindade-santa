@@ -54,12 +54,15 @@
 
   /* Tag "Núcleo" na frente do nome da cidade. Onde dá para clicar, abre o Instagram do núcleo. */
   const tagNucleo = (c, comLink = false) => !c.nucleo ? '' : (comLink && c.nucleo.ig
-    ? `<a class="tag-nucleo" href="https://www.instagram.com/${escapar(c.nucleo.ig)}/" target="_blank" rel="noopener" title="${escapar(c.nucleo.nome)} no Instagram">Núcleo</a>`
-    : `<span class="tag-nucleo" title="${escapar(c.nucleo.nome)}">Núcleo</span>`);
+    ? `<a class="tag-nucleo" href="https://www.instagram.com/${escapar(c.nucleo.ig)}/" target="_blank" rel="noopener" title="${escapar(c.nucleo.nome)} no Instagram">${escapar(c.nucleo.rotulo || 'Núcleo')}</a>`
+    : `<span class="tag-nucleo" title="${escapar(c.nucleo.nome)}">${escapar(c.nucleo.rotulo || 'Núcleo')}</span>`);
   /* quantos grupos a cidade tem; cidade só com núcleo fica sem contagem e sem lista (só a tag) */
   const rotuloQtd = c => c.grupos.length ? `${c.grupos.length} ${c.grupos.length === 1 ? 'grupo' : 'grupos'}` : '';
   /* logo da cidade (pino e lista lateral): a de um grupo; sem grupo, a do núcleo */
-  const logoDaCidade = c => [...c.grupos, c.nucleo].find(x => x && x.logo) || null;
+  const logoDaCidade = c => {
+    const itens = [...c.grupos, c.nucleo].filter(Boolean);
+    return itens.find(x => x.logo && /sede/i.test(x.tipo)) || itens.find(x => x.logo) || null;
+  };
 
   const fichaCidade = (p, c) => `
     <div class="ficha-cidade">
