@@ -102,7 +102,7 @@
         : `<span class="tag-nucleo">${c.nucleo.rotulo || 'Núcleo'}</span>`);
       document.querySelector('[data-lista-grupos]').innerHTML = CIDADES.map(c => `
         <div class="lista-grupos__cidade revelar">
-          <h3>${tag(c)}${c.cidade} (${c.uf})</h3>
+          <h3>${c.cidade} (${c.uf})${tag(c)}</h3>
           ${c.grupos.length ? `<ul>${c.grupos.map(item).join('')}</ul>` : ''}
         </div>`).join('');
       document.querySelectorAll('[data-link]').forEach(a => a.href = LINKS[a.dataset.link]);

@@ -9,12 +9,12 @@
 .lista-grupos small { font-size: .85rem; color: rgba(255,255,255,.75); text-align: right; }
 
 
-/* Tag "Núcleo" na frente do nome da cidade (mapa, lista lateral e lista de grupos) */
+/* Tag "Núcleo" (ou "Sede") à direita do nome da cidade (mapa, lista lateral e lista de grupos) */
 .tag-nucleo {
-  display: inline-block; margin-right: 8px; padding: 3px 8px; border-radius: 4px; vertical-align: middle;
+  display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: 4px; vertical-align: middle;
   background: var(--ts-amarelo); color: var(--ts-noite);
   font: 800 .62rem/1 var(--fonte-texto, system-ui); letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
 }
 a.tag-nucleo:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ts-noite); }
-.lista-grupos h3 .tag-nucleo { position: relative; top: -.25em; font-size: .72rem; padding: 5px 10px; margin-right: 12px; }
-.ponto-grupo__nome .tag-nucleo { margin-right: 6px; padding: 2px 5px; font-size: .52rem; }
+.lista-grupos h3 .tag-nucleo { position: relative; top: -.25em; font-size: .72rem; padding: 5px 10px; margin-left: 12px; }
+.ponto-grupo__nome .tag-nucleo { margin-left: 6px; padding: 2px 5px; font-size: .52rem; }

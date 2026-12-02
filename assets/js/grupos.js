@@ -67,7 +67,7 @@
   const fichaCidade = (p, c) => `
     <div class="ficha-cidade">
       <span class="dica-cidade__uf">${p.uf}</span>
-      <h3>${tagNucleo(c, true)}${p.nome}</h3>
+      <h3>${p.nome}${tagNucleo(c, true)}</h3>
       ${c.grupos.length ? `<span class="dica-cidade__qtd">${rotuloQtd(c)}</span>` : ''}
       ${c.grupos.map(fichaGrupo).join('')}
     </div>`;
@@ -162,7 +162,7 @@
       const conteudo = c
         ? `<div class="dica-cidade">
              <span class="dica-cidade__uf">${f.properties.uf}</span>
-             <strong>${tagNucleo(c)}${f.properties.nome}</strong>
+             <strong>${f.properties.nome}${tagNucleo(c)}</strong>
              ${c.grupos.length ? `<span class="dica-cidade__qtd">${qtd} · clique para ver</span>
              <ul class="dica-mini">${c.grupos.map(g => `<li>${logoHtml(g, 30)}<span><b>${g.nome}</b><small>${g.tipo}</small></span></li>`).join('')}</ul>` : ''}
            </div>`
@@ -195,7 +195,7 @@
     const g = itens.find(x => x.logo && /sede/i.test(x.tipo)) || itens.find(x => x.logo) || itens[0];
     return L.divIcon({
       className: 'ponto-grupo',
-      html: `<span class="ponto-grupo__pulso"></span><span class="ponto-grupo__pino">${logoHtml(g, 40)}</span>${qtd > 1 ? `<span class="ponto-grupo__qtd">${qtd}</span>` : ''}<span class="ponto-grupo__nome">${tagNucleo(c)}${escapar(c.feature.properties.nome)}</span>`,
+      html: `<span class="ponto-grupo__pulso"></span><span class="ponto-grupo__pino">${logoHtml(g, 40)}</span>${qtd > 1 ? `<span class="ponto-grupo__qtd">${qtd}</span>` : ''}<span class="ponto-grupo__nome">${escapar(c.feature.properties.nome)}${tagNucleo(c)}</span>`,
       iconSize: [130, 80], iconAnchor: [65, 56]
     });
   };
@@ -204,10 +204,10 @@
 
   /* Bolhas com contagem por estado (visão afastada) */
   const contagemUF = ESTADOS_ATIVOS.map(uf => {
-    const total = GRUPOS.filter(g => g.uf.toUpperCase() === uf).length;
+    const total = CIDADES.filter(d => d.uf.toUpperCase() === uf).length;
     const layer = camadaEstados.getLayers().find(l => l.feature.properties.sigla === uf);
     return L.marker(layer.getBounds().getCenter(), {
-      icon: L.divIcon({ className: 'bolha-uf', html: `<strong>${uf}</strong><span>${total ? `${total} ${total === 1 ? 'grupo' : 'grupos'}` : 'em breve'}</span>`, iconSize: [84, 52], iconAnchor: [42, 26] })
+      icon: L.divIcon({ className: 'bolha-uf', html: `<strong>${uf}</strong><span>${total ? `${total} ${total === 1 ? 'cidade' : 'cidades'}` : 'em breve'}</span>`, iconSize: [84, 52], iconAnchor: [42, 26] })
     }).on('click', () => mapa.flyToBounds(layer.getBounds(), { padding: [30, 30], duration: 1.4 }));
   });
   const camadaBolhas = L.layerGroup(contagemUF).addTo(mapa);
@@ -258,7 +258,7 @@
     .sort((a, b) => a.feature.properties.nome.localeCompare(b.feature.properties.nome))
     .forEach(c => {
       const li = document.createElement('li');
-      li.innerHTML = `<button type="button">${logoDaCidade(c) ? logoHtml(logoDaCidade(c), 38) : selo('filho')}<span><strong>${tagNucleo(c)}${c.feature.properties.nome}</strong><small>${[c.feature.properties.uf, rotuloQtd(c)].filter(Boolean).join(' · ')}</small></span></button>`;
+      li.innerHTML = `<button type="button">${logoDaCidade(c) ? logoHtml(logoDaCidade(c), 38) : selo('filho')}<span><strong>${c.feature.properties.nome}${tagNucleo(c)}</strong><small>${[c.feature.properties.uf, rotuloQtd(c)].filter(Boolean).join(' · ')}</small></span></button>`;
       li.querySelector('button').addEventListener('click', () => {
         if (estreito()) {
           mapa.getContainer().scrollIntoView({ block: 'start', behavior: 'smooth' });
