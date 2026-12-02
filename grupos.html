@@ -94,12 +94,16 @@
   <script src="assets/js/grupos.js"></script>
   <script>
     (function () {
-      const porCidade = new Map();
-      GRUPOS.forEach(g => { const k = `${g.cidade} (${g.uf})`; if (!porCidade.has(k)) porCidade.set(k, []); porCidade.get(k).push(g); });
-      document.querySelector('[data-lista-grupos]').innerHTML = [...porCidade].map(([cidade, gs]) => `
+      /* Uma seção por cidade. Cidade com núcleo ganha a tag "Núcleo" (link para o Instagram do núcleo);
+         o núcleo não entra como item. Cidade só com núcleo fica sem itens, só com a tag. */
+      const item = g => `<li>${g.ig ? `<a href="https://www.instagram.com/${g.ig}/" target="_blank" rel="noopener">` : '<span>'}<strong>${g.nome}</strong><small>${[g.tipo, g.encontro].filter(Boolean).join(' · ')}</small>${g.ig ? '</a>' : '</span>'}</li>`;
+      const tag = c => !c.nucleo ? '' : (c.nucleo.ig
+        ? `<a class="tag-nucleo" href="https://www.instagram.com/${c.nucleo.ig}/" target="_blank" rel="noopener" title="${c.nucleo.nome} no Instagram">Núcleo</a>`
+        : '<span class="tag-nucleo">Núcleo</span>');
+      document.querySelector('[data-lista-grupos]').innerHTML = CIDADES.map(c => `
         <div class="lista-grupos__cidade revelar">
-          <h3>${cidade}</h3>
-          <ul>${gs.map(g => `<li>${g.ig ? `<a href="https://www.instagram.com/${g.ig}/" target="_blank" rel="noopener">` : '<span>'}<strong>${g.nome}</strong><small>${[g.tipo, g.encontro].filter(Boolean).join(' · ')}</small>${g.ig ? '</a>' : '</span>'}</li>`).join('')}</ul>
+          <h3>${tag(c)}${c.cidade} (${c.uf})</h3>
+          ${c.grupos.length ? `<ul>${c.grupos.map(item).join('')}</ul>` : ''}
         </div>`).join('');
       document.querySelectorAll('[data-link]').forEach(a => a.href = LINKS[a.dataset.link]);
       preencherMarcadores(); ativarRevelar();

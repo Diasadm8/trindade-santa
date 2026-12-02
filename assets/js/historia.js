@@ -73,7 +73,7 @@
   corpo.insertAdjacentHTML('beforeend', partes.join(''));
 
   /* ---------- Final: a Trindade que habita ---------- */
-  const cidades = new Set(GRUPOS.map(g => g.cidade + '|' + g.uf)).size;
+  const cidades = CIDADES.length;
   raiz.querySelector('[data-hist-final]').innerHTML = `
     <div class="hist__trio revelar">${trio('selo--branco')}</div>
     <p class="hist__final-frase revelar" data-atraso="1">${esc(HISTORIA.final)}</p>

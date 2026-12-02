@@ -213,9 +213,8 @@
 
   /* Cidades onde a comunidade está */
   const cidades = document.querySelector('[data-cidades]');
-  if (cidades && typeof GRUPOS !== 'undefined') {
-    const unicas = [...new Map(GRUPOS.map(g => [g.cidade + g.uf, `${g.cidade} (${g.uf})`])).values()];
-    cidades.textContent = unicas.join(' · ');
+  if (cidades && typeof CIDADES !== 'undefined') {
+    cidades.textContent = CIDADES.map(c => `${c.cidade} (${c.uf})`).join(' · ');
   }
 
   preencherMarcadores();

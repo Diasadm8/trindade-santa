@@ -49,6 +49,7 @@ Quase tudo que muda com frequência fica em `assets/js/dados.js`: itinerários, 
 
 - **Evento novo:** acrescente em `EVENTOS` com `data: 'AAAA-MM-DD'`. Ele some sozinho da agenda depois da data e também vai para o Google como evento (dados estruturados).
 - **Itinerário do mês:** coloque `AAAA-MM.jpg` e `AAAA-MM.pdf` em `assets/itinerarios/` e acrescente a linha em `ITINERARIOS`. A página mostra do mais novo para o mais antigo.
+- **Cidades, núcleos e grupos:** ficam em `CIDADES` (`dados.js`), no mesmo formato da lista da comunidade: uma linha por cidade, com `grupos` e, se houver, `nucleo`. Cidade com núcleo ganha a tag "Núcleo" antes do nome no mapa e na lista; clicar na tag abre o Instagram do núcleo. O núcleo não aparece como grupo nem entra na contagem; cidade só com núcleo fica sem itens, só com a tag. Cidade nova: acrescente um bloco; o ponto no mapa é colocado sozinho. `GRUPOS` é derivado de `CIDADES`, não edite.
 - **Itinerários de anos anteriores:** é a mesma coisa, só com outro `ano` na linha (por exemplo `ano: 2025`). O seletor de ano da página aparece sozinho com os anos que existirem em `ITINERARIOS`, e `itinerarios?ano=2025` abre direto naquele ano.
 - **Menu:** edite a lista `PAGINAS` em `assets/js/marca.js` (vale para todas as páginas).
 - **Fotos:** coloque `width` e `height` reais e `loading="lazy"` nas que ficam abaixo da primeira tela (evita a página “pular” enquanto carrega).

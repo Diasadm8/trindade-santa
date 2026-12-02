@@ -24,16 +24,14 @@
 
   /* ---------- Agrupa os grupos por município ---------- */
   const porChave = new Map(municipios.features.map(f => [`${normalizar(f.properties.nome)}|${f.properties.uf}`, f]));
-  const cidades = new Map(); // cod → { feature, grupos[] }
+  const cidades = new Map(); // cod → { feature, grupos[], nucleo }  (o núcleo não conta como grupo: vira a tag "Núcleo")
   const naoEncontrados = [];
-  GRUPOS.forEach(g => {
-    const f = porChave.get(`${normalizar(g.cidade)}|${g.uf.toUpperCase()}`);
-    if (!f) { naoEncontrados.push(g); return; }
-    const c = cidades.get(f.properties.cod) || { feature: f, grupos: [] };
-    c.grupos.push(g);
-    cidades.set(f.properties.cod, c);
+  CIDADES.forEach(d => {
+    const f = porChave.get(`${normalizar(d.cidade)}|${d.uf.toUpperCase()}`);
+    if (!f) { naoEncontrados.push(d); return; }
+    cidades.set(f.properties.cod, { feature: f, grupos: d.grupos, nucleo: d.nucleo || null });
   });
-  if (naoEncontrados.length) console.warn('Cidades não encontradas no mapa:', naoEncontrados.map(g => `${g.cidade}/${g.uf}`));
+  if (naoEncontrados.length) console.warn('Cidades não encontradas no mapa:', naoEncontrados.map(d => `${d.cidade}/${d.uf}`));
 
   /* ---------- Fichas dos grupos ---------- */
   const escapar = s => String(s ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -53,11 +51,21 @@
         ${g.ig ? `<a class="ficha-grupo__ig" href="https://www.instagram.com/${escapar(g.ig)}/" target="_blank" rel="noopener">${icone('instagram')} @${escapar(g.ig)}</a>` : ''}
       </div>
     </article>`;
+
+  /* Tag "Núcleo" na frente do nome da cidade. Onde dá para clicar, abre o Instagram do núcleo. */
+  const tagNucleo = (c, comLink = false) => !c.nucleo ? '' : (comLink && c.nucleo.ig
+    ? `<a class="tag-nucleo" href="https://www.instagram.com/${escapar(c.nucleo.ig)}/" target="_blank" rel="noopener" title="${escapar(c.nucleo.nome)} no Instagram">Núcleo</a>`
+    : `<span class="tag-nucleo" title="${escapar(c.nucleo.nome)}">Núcleo</span>`);
+  /* quantos grupos a cidade tem; cidade só com núcleo fica sem contagem e sem lista (só a tag) */
+  const rotuloQtd = c => c.grupos.length ? `${c.grupos.length} ${c.grupos.length === 1 ? 'grupo' : 'grupos'}` : '';
+  /* logo da cidade (pino e lista lateral): a de um grupo; sem grupo, a do núcleo */
+  const logoDaCidade = c => [...c.grupos, c.nucleo].find(x => x && x.logo) || null;
+
   const fichaCidade = (p, c) => `
     <div class="ficha-cidade">
       <span class="dica-cidade__uf">${p.uf}</span>
-      <h3>${p.nome}</h3>
-      <span class="dica-cidade__qtd">${c.grupos.length} ${c.grupos.length === 1 ? 'grupo' : 'grupos'}</span>
+      <h3>${tagNucleo(c, true)}${p.nome}</h3>
+      ${c.grupos.length ? `<span class="dica-cidade__qtd">${rotuloQtd(c)}</span>` : ''}
       ${c.grupos.map(fichaGrupo).join('')}
     </div>`;
 
@@ -146,14 +154,14 @@
       : { fillColor: '#eaf5f9', fillOpacity: 1, color: '#ffffff', weight: .8, className: 'municipio' },
     onEachFeature: (f, layer) => {
       const c = cidades.get(f.properties.cod);
-      const qtd = c ? `${c.grupos.length} ${c.grupos.length === 1 ? 'grupo' : 'grupos'}` : '';
+      const qtd = c ? rotuloQtd(c) : '';
       /* Ao passar o mouse: lista curta (logo, nome e tipo) */
       const conteudo = c
         ? `<div class="dica-cidade">
              <span class="dica-cidade__uf">${f.properties.uf}</span>
-             <strong>${f.properties.nome}</strong>
-             <span class="dica-cidade__qtd">${qtd} · clique para ver</span>
-             <ul class="dica-mini">${c.grupos.map(g => `<li>${logoHtml(g, 30)}<span><b>${g.nome}</b><small>${g.tipo}</small></span></li>`).join('')}</ul>
+             <strong>${tagNucleo(c)}${f.properties.nome}</strong>
+             ${c.grupos.length ? `<span class="dica-cidade__qtd">${qtd} · clique para ver</span>
+             <ul class="dica-mini">${c.grupos.map(g => `<li>${logoHtml(g, 30)}<span><b>${g.nome}</b><small>${g.tipo}</small></span></li>`).join('')}</ul>` : ''}
            </div>`
         : `<div class="dica-cidade dica-cidade--simples"><strong>${f.properties.nome}</strong><small>Ainda sem grupo</small></div>`;
       layer.bindTooltip(conteudo, { sticky: !c, direction: 'top', className: 'dica', offset: c ? [0, -52] : [0, -6], opacity: 1 });
@@ -180,10 +188,11 @@
   /* pino redondo com a logo do grupo (da sede, se houver) e o nome da cidade embaixo */
   const iconePino = c => {
     const qtd = c.grupos.length;
-    const g = c.grupos.find(x => x.logo && /sede/i.test(x.tipo)) || c.grupos.find(x => x.logo) || c.grupos[0];
+    const itens = [...c.grupos, c.nucleo].filter(Boolean);
+    const g = itens.find(x => x.logo && /sede/i.test(x.tipo)) || itens.find(x => x.logo) || itens[0];
     return L.divIcon({
       className: 'ponto-grupo',
-      html: `<span class="ponto-grupo__pulso"></span><span class="ponto-grupo__pino">${logoHtml(g, 40)}</span>${qtd > 1 ? `<span class="ponto-grupo__qtd">${qtd}</span>` : ''}<span class="ponto-grupo__nome">${escapar(c.feature.properties.nome)}</span>`,
+      html: `<span class="ponto-grupo__pulso"></span><span class="ponto-grupo__pino">${logoHtml(g, 40)}</span>${qtd > 1 ? `<span class="ponto-grupo__qtd">${qtd}</span>` : ''}<span class="ponto-grupo__nome">${tagNucleo(c)}${escapar(c.feature.properties.nome)}</span>`,
       iconSize: [130, 80], iconAnchor: [65, 56]
     });
   };
@@ -246,7 +255,7 @@
     .sort((a, b) => a.feature.properties.nome.localeCompare(b.feature.properties.nome))
     .forEach(c => {
       const li = document.createElement('li');
-      li.innerHTML = `<button type="button">${c.grupos.find(g => g.logo) ? logoHtml(c.grupos.find(g => g.logo), 38) : selo('filho')}<span><strong>${c.feature.properties.nome}</strong><small>${c.feature.properties.uf} · ${c.grupos.length} ${c.grupos.length === 1 ? 'grupo' : 'grupos'}</small></span></button>`;
+      li.innerHTML = `<button type="button">${logoDaCidade(c) ? logoHtml(logoDaCidade(c), 38) : selo('filho')}<span><strong>${tagNucleo(c)}${c.feature.properties.nome}</strong><small>${[c.feature.properties.uf, rotuloQtd(c)].filter(Boolean).join(' · ')}</small></span></button>`;
       li.querySelector('button').addEventListener('click', () => {
         if (estreito()) {
           mapa.getContainer().scrollIntoView({ block: 'start', behavior: 'smooth' });
