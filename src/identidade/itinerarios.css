@@ -52,7 +52,7 @@
 .itn-anos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: clamp(22px, 3vw, 34px); }
 .itn-ano {
   min-width: 4.6rem; min-height: 44px; padding: 0 20px; border-radius: 6px; cursor: pointer;
-  border: 2px solid color-mix(in srgb, currentColor 55%, transparent); background: transparent; color: inherit;
+  border: 2px solid currentColor; border: 2px solid color-mix(in srgb, currentColor 55%, transparent); background: transparent; color: inherit;
   font-family: var(--display); font-variation-settings: "wdth" 85, "opsz" 24; font-weight: 700; font-size: 1.25rem;
   letter-spacing: .03em; line-height: 1; font-variant-numeric: tabular-nums;
   transition: background-color .25s, color .25s, border-color .25s;

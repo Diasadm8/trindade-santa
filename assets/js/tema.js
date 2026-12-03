@@ -82,7 +82,7 @@
     painel.className = 'ac-painel'; painel.id = 'ac-painel'; painel.hidden = true;
     painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-label', 'Acessibilidade');
     painel.innerHTML =
-      '<div class="ac-painel__topo"><strong>Acessibilidade</strong><button type="button" class="ac-fechar" aria-label="Fechar">×</button></div>' +
+      '<div class="ac-painel__topo"><strong>Acessibilidade</strong><button type="button" class="ac-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       '<div class="ac-bloco"><span class="ac-rot" id="ac-r1">Aparência</span><div class="ac-grupo" role="group" aria-labelledby="ac-r1">' +
         opcao('tema', 'claro', SOL + ' Claro') + opcao('tema', 'escuro', LUA + ' Escuro') + opcao('tema', 'auto', 'Automático') + '</div></div>' +
       '<div class="ac-bloco"><span class="ac-rot" id="ac-r2">Tamanho do texto</span><div class="ac-grupo" role="group" aria-labelledby="ac-r2">' +

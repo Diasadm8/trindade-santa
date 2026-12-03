@@ -38,7 +38,7 @@
   .header .nav a[aria-current="page"] { color: var(--ts-amarelo) !important; }
   .header .nav .nav__grupo { display: block; }
   .header .nav .nav__pai { display: flex; width: 100%; }
-  .header .nav .nav__sub { display: grid; gap: 0; margin: 2px 0 10px 2px; padding: 4px 0 4px 16px; border-left: 2px solid var(--ts-amarelo); }
+  .header .nav .nav__sub { display: grid; justify-content: start; justify-items: start; gap: 0; margin: 2px 0 10px 2px; padding: 4px 0 4px 16px; border-left: 2px solid var(--ts-amarelo); }
   .header .nav .nav__sub a { font-family: var(--fonte-texto); text-transform: none; font-weight: 600; font-size: 1.02rem; padding: .5em 0; color: rgba(255,255,255,.85) !important; border: 0; letter-spacing: 0; }
   .header .nav .nav__sub a[aria-current="page"] { color: var(--ts-amarelo) !important; text-decoration: none; }
   .header .nav a.btn.btn--primario { margin: 26px 0 0; padding: .75em 1em; text-align: center; border: 0; border-radius: 12px; background: var(--ts-amarelo); color: var(--ts-noite) !important; font-size: 1.4rem; }

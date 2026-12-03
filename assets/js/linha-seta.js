@@ -142,10 +142,10 @@ const LINHA_SETA = [
       caixa.className = 'lt-caixa';
       caixa.setAttribute('aria-label', 'Arte ampliada');
       caixa.innerHTML = `
-        <button type="button" class="lt-caixa__x" aria-label="Fechar">×</button>
-        <button type="button" class="lt-caixa__nav lt-caixa__nav--ant" aria-label="Anterior">‹</button>
+        <button type="button" class="lt-caixa__x" aria-label="Fechar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button type="button" class="lt-caixa__nav lt-caixa__nav--ant" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
         <figure><img alt=""><figcaption></figcaption></figure>
-        <button type="button" class="lt-caixa__nav lt-caixa__nav--prox" aria-label="Próxima">›</button>`;
+        <button type="button" class="lt-caixa__nav lt-caixa__nav--prox" aria-label="Próxima"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>`;
       document.body.appendChild(caixa);
       caixa.addEventListener('click', e => { if (e.target === caixa || e.target.closest('.lt-caixa__x')) caixa.close(); });
       caixa.querySelector('.lt-caixa__nav--ant').addEventListener('click', () => mostrar(indiceAberto - 1));
@@ -164,7 +164,7 @@ const LINHA_SETA = [
     const img = caixa.querySelector('img');
     img.src = `assets/eventos/seta/${e.img}`;
     img.alt = `Arte de divulgação do Congresso SETA ${e.ano}`;
-    caixa.querySelector('figcaption').innerHTML = `<strong>${e.ano}</strong>${e.ed ? ` · ${e.ed}` : ''}<span>${e.det}</span>`;
+    caixa.querySelector('figcaption').innerHTML = `<strong>${e.ano}</strong>${e.ed ? `<span>${e.ed}</span>` : ''}<span>${e.det}</span>`;
   }
   lista.addEventListener('click', e => {
     const b = e.target.closest('[data-ampliar]');

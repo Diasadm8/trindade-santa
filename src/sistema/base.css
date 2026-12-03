@@ -15,7 +15,9 @@ img, svg { display: block; max-width: 100%; }
 /* width/height no HTML reservam o espaço (sem salto de layout); height:auto mantém a proporção */
 img { height: auto; }
 a { color: var(--azul-profundo); text-decoration: none; }
-button { font: inherit; cursor: pointer; }
+button { font: inherit; cursor: pointer; padding: 0; margin: 0; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* No iPhone o Safari dá recuo interno e cor própria aos botões: sem isso, ícones saem do centro */
+button svg { flex: none; pointer-events: none; }
 h1, h2, h3, h4 {
   font-family: var(--fonte-titulo);
   font-weight: 400;

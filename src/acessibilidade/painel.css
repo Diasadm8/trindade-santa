@@ -29,7 +29,7 @@
 .ac-painel[hidden] { display: none; }
 .ac-painel__topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .ac-painel__topo strong { font-size: 1.1rem; }
-.ac-fechar { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #eef6f8; color: #0a2a4a; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.ac-fechar { display: grid; place-items: center; flex: none; padding: 0; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #eef6f8; color: #0a2a4a; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .ac-bloco { margin: 0 0 14px; }
 .ac-rot { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #4a6580; margin-bottom: 8px; }
 .ac-grupo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }

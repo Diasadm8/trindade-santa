@@ -3,7 +3,7 @@
    (--e-escuro, --e-principal, --e-destaque vêm de dados.js)
    ========================================================= */
 .pagina-evento { --e-escuro: #0d1033; --e-principal: #3b3f9e; --e-destaque: #f3c969; background: #fff; }
-.pagina-evento .header.is-scrolled { background: color-mix(in srgb, var(--e-escuro) 88%, transparent); color: #fff; box-shadow: none; }
+.pagina-evento .header.is-scrolled { background: var(--e-escuro); background: color-mix(in srgb, var(--e-escuro) 88%, transparent); color: #fff; box-shadow: none; }
 .pagina-evento .header.is-scrolled .logo { color: #fff; }
 .pagina-evento .header.is-scrolled .logo .selo { --cor: #fff; --anel: #fff; }
 .pagina-evento .header .nav .btn--primario { background: var(--e-destaque); color: var(--e-escuro); }

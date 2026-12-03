@@ -28,6 +28,7 @@ html[data-tema="escuro"] .btn--primario, html.ac-contraste .btn--primario { back
 html[data-tema="escuro"] .btn--primario:hover { background: #4287e6; border-color: #4287e6; }
 
 html.ac-calmo .revelar { opacity: 1 !important; transform: none !important; }
+html.ac-calmo .hist__papel > * { opacity: 1 !important; transform: none !important; transition: none !important; }
 html.ac-calmo [data-palavras] .pw > span { transform: none !important; }
 html.ac-calmo .abre-foto, html.ac-calmo .abre-foto img { clip-path: none !important; transform: none !important; }
 

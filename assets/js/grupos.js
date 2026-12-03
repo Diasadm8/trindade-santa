@@ -125,7 +125,7 @@
   let interagiu = false;           // se a pessoa já escolheu uma cidade, a animação de abertura não a desfaz
   function abrirFicha(c) {
     interagiu = true;
-    folha.innerHTML = `<button type="button" class="mapa-folha__x" aria-label="Fechar">×</button>${fichaCidade(c.feature.properties, c)}`;
+    folha.innerHTML = `<button type="button" class="mapa-folha__x" aria-label="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${fichaCidade(c.feature.properties, c)}`;
     folha.hidden = false;
     folha.scrollTop = 0;
     // centraliza a cidade na metade de cima do mapa, acima da gaveta
