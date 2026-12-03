@@ -199,8 +199,50 @@
       iconSize: [130, 80], iconAnchor: [65, 56]
     });
   };
-  const camadaPontos = L.layerGroup([...cidades.values()].map(c =>
-    L.marker(c.feature.properties.centro, { icon: iconePino(c), interactive: false, pane: 'markerPane' })));
+  const marcadores = [...cidades.values()].map(c => ({ c,
+    m: L.marker(c.feature.properties.centro, { icon: iconePino(c), interactive: false, pane: 'markerPane' }) }));
+  const camadaPontos = L.layerGroup(marcadores.map(x => x.m));
+
+  /* Nomes das cidades sem encavalar: cada nome tenta ficar embaixo, à direita, à esquerda
+     ou em cima do pino; se não couber em lugar nenhum, some até a pessoa aproximar o mapa.
+     A conta usa a posição geográfica (não o desenho), então não depende da animação dos pinos. */
+  const prioridade = c => (c.grupos.some(g => /sede/i.test(g.tipo)) ? 100 : 0) + c.grupos.length + (c.nucleo ? .5 : 0);
+  const ordemNomes = [...marcadores].sort((a, b) => prioridade(b.c) - prioridade(a.c));
+  const posto = new Map(ordemNomes.map(({ m }, i) => [m, i]));
+  const POSICOES = ['', 'd', 'e', 'c'];
+  const bate = (r, s) => r.x1 < s.x2 && r.x2 > s.x1 && r.y1 < s.y2 && r.y2 > s.y1;
+  function arrumarNomes() {
+    if (!mapa.hasLayer(camadaPontos)) return;
+    const pinos = marcadores.map(({ m }) => { const p = mapa.latLngToContainerPoint(m.getLatLng()); return { m, x1: p.x - 25, x2: p.x + 25, y1: p.y - 58, y2: p.y - 4 }; });
+    /* painel, botões e legenda que ficam por cima do mapa também contam como ocupados */
+    const caixaMapa = mapa.getContainer().getBoundingClientRect(), tam = mapa.getSize();
+    const ocupados = [...document.querySelectorAll('.mapa-painel, .mapa-controles, .mapa-legenda')]
+      .map(e => e.getBoundingClientRect()).filter(r => r.width && r.height)
+      .map(r => ({ x1: r.left - caixaMapa.left - 4, x2: r.right - caixaMapa.left + 4, y1: r.top - caixaMapa.top - 4, y2: r.bottom - caixaMapa.top + 4 }));
+    const dentro = r => r.x1 >= 4 && r.y1 >= 4 && r.x2 <= tam.x - 4 && r.y2 <= tam.y - 4;
+    ordemNomes.forEach(({ m }, rank) => {
+      const el = m.getElement(); if (!el) return;
+      const nome = el.querySelector('.ponto-grupo__nome'); if (!nome) return;
+      const p = mapa.latLngToContainerPoint(m.getLatLng());
+      const w = nome.offsetWidth + 4, h = nome.offsetHeight + 4;
+      const caixas = {
+        '':  { x1: p.x - w / 2, x2: p.x + w / 2, y1: p.y + 2, y2: p.y + 2 + h },
+        'd': { x1: p.x + 26, x2: p.x + 26 + w, y1: p.y - 44, y2: p.y - 44 + h },
+        'e': { x1: p.x - 26 - w, x2: p.x - 26, y1: p.y - 44, y2: p.y - 44 + h },
+        'c': { x1: p.x - w / 2, x2: p.x + w / 2, y1: p.y - 62 - h, y2: p.y - 62 }
+      };
+      const fora = p.x < 0 || p.y < 0 || p.x > tam.x || p.y > tam.y;
+      const cabe = (k, semPinos) => dentro(caixas[k]) && !ocupados.some(o => bate(caixas[k], o)) && !pinos.some(q => q.m !== m && bate(caixas[k], q) && (semPinos || posto.get(q.m) < rank));   // só cobre pinos de cidades menos importantes
+      /* 1º tenta um lugar livre de tudo; senão aceita passar por cima de um pino vizinho (e traz este pino para a frente) */
+      let livre = fora ? undefined : POSICOES.find(k => cabe(k, true));
+      const naFrente = !fora && livre === undefined && (livre = POSICOES.find(k => cabe(k, false))) !== undefined;
+      m.setZIndexOffset(naFrente ? (ordemNomes.length - rank) * 2000 : 0);   // o mais importante fica por cima
+      el.classList.remove('ponto-grupo--d', 'ponto-grupo--e', 'ponto-grupo--c', 'ponto-grupo--oculto');
+      if (livre === undefined) { el.classList.add('ponto-grupo--oculto'); return; }
+      if (livre) el.classList.add('ponto-grupo--' + livre);
+      ocupados.push(caixas[livre]);
+    });
+  }
 
   /* Bolhas com contagem por estado (visão afastada) */
   const contagemUF = ESTADOS_ATIVOS.map(uf => {
@@ -235,6 +277,9 @@
     }
   }
   mapa.on('zoomend', atualizarCamadas);
+  mapa.on('zoomend moveend', () => requestAnimationFrame(arrumarNomes));
+  camadaPontos.on('add', () => requestAnimationFrame(arrumarNomes));
+  addEventListener('resize', () => requestAnimationFrame(arrumarNomes));
 
   /* Controles */
   const regiao = camadaEstados.getLayers().filter(l => ESTADOS_ATIVOS.includes(l.feature.properties.sigla))

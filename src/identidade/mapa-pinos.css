@@ -15,3 +15,8 @@
 html[data-tema="escuro"] .ponto-grupo__nome { background: rgba(15,33,66,.94); color: #e9f1fc; }
 
 .footer__credito { margin: 14px 0 0; text-align: center; font-size: .78rem; letter-spacing: .02em; color: rgba(255,255,255,.72); }
+/* nome da cidade em outra posição quando o de baixo encavala com um vizinho (grupos.js → arrumarNomes) */
+.ponto-grupo--d .ponto-grupo__nome { left: calc(50% + 26px); top: 12px; transform: none; }
+.ponto-grupo--e .ponto-grupo__nome { left: auto; right: calc(50% + 26px); top: 12px; transform: none; }
+.ponto-grupo--c .ponto-grupo__nome { top: auto; bottom: calc(100% + 6px); }
+.is-nomes .ponto-grupo--oculto .ponto-grupo__nome { opacity: 0; visibility: hidden; }
