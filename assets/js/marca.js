@@ -209,7 +209,7 @@ function montarRodape() {
       </div>
       <div class="footer__base">
         <span>© ${ano} ${COMUNIDADE.associacao.nome} · CNPJ ${COMUNIDADE.associacao.cnpj} · ${COMUNIDADE.cidade}</span>
-        <nav class="footer__legal" aria-label="Informações legais"><a href="privacidade">Privacidade e cookies</a><a href="termos">Termos de uso</a><a href="acessibilidade">Acessibilidade</a></nav>
+        <nav class="footer__legal" aria-label="Informações legais"><a href="privacidade">Privacidade e cookies</a><a href="termos">Termos de uso</a></nav>
         <span>Ad maiorem Dei gloriam</span>
       </div>
       <p class="footer__credito">Site desenvolvido por Gabriel de Almeida Dias e Davi Reis Furtado</p>
