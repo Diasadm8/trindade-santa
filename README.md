@@ -19,7 +19,7 @@ congresso-seta.html    Página do evento (identidade própria, linha do tempo do
 social.html            Associação Trindade Santa: ação social e doações (PIX)
 faca-parte.html        Vocacional TS: o caminho vocacional em três passos
 contato.html           Canais da comunidade
-privacidade.html, termos.html, acessibilidade.html   Páginas legais
+privacidade.html, termos.html   Páginas legais
 404.html               Página não encontrada (GitHub Pages usa automaticamente)
 
 assets/js/dados.js     CONTEÚDO EDITÁVEL: itinerários, eventos, grupos, PIX, músicos…
@@ -115,10 +115,22 @@ Depois de criar ou remover páginas, atualize o `sitemap.xml` e, no Google Searc
 3. Em `404.html`, a linha `<base href="/trindade-santa/">` vira `<base href="/">`.
 4. No Search Console: crie a propriedade **Domínio** (registro TXT no DNS), envie o sitemap novo e use **Mudança de endereço** na propriedade antiga.
 
+## Favicon
+
+O ícone (cruz da Trindade num círculo azul) vem de `assets/img/favicon.svg`. Os outros formatos são gerados dele:
+
+- `favicon.ico` na raiz (16, 32 e 48 px) e `assets/img/favicon-16/32/48/96.png`: abas e busca. O Safari **não** lê SVG, então usa o ICO ou os PNGs.
+- `assets/img/apple-touch-icon.png` (180 px, fundo azul opaco, sem transparência): iPhone, iPad e favoritos do Safari.
+- `assets/img/icon-192.png`, `icon-512.png` e `icon-maskable-512.png` + `site.webmanifest`: atalhos e Android. O maskable tem o logo menor, dentro da zona segura, para o Android não cortar o anel.
+- Os `<link>` ficam no `<head>` de cada página, na mesma ordem. O ICO vem primeiro e com `sizes`, para o Chrome preferir o SVG e o Safari achar um formato que entende.
+
+Os navegadores guardam o favicon em cache; o Safari é o mais teimoso. Para ver uma troca: Ctrl+F5 (ou, no Safari, fechar e abrir o navegador).
+
+**Google:** o ícone ao lado do site na busca é **um por domínio**, lido da página inicial do domínio (`diasadm8.github.io/`), e não de `/trindade-santa/`. Enquanto essa raiz não existir (hoje devolve 404), o Google mostra o ícone genérico, por mais correto que o ícone esteja. As saídas são um repositório `Diasadm8.github.io` com uma página inicial que aponte o ícone, ou o domínio próprio na raiz. Depois, peça a indexação da página inicial no Search Console e aguarde de dias a semanas.
+
 ## Itens legais e de privacidade
 
 - `privacidade.html`: política de privacidade e cookies (LGPD). O site não usa cookies nem rastreamento; só guarda no navegador as escolhas de acessibilidade.
 - `termos.html`: termos de uso (conteúdo, imagens, doações, links externos).
-- `acessibilidade.html`: recursos de acessibilidade e como pedir correções.
 - Se um dia o site ganhar formulário próprio, Google Analytics, Meta Pixel ou vídeos incorporados, atualize a política e avalie um aviso de cookies.
 - Material interno (Regra de Vida, anotações, pastas `imagens/`, `conteudo/`, `privado/`) fica fora do repositório pelo `.gitignore`: tudo que é enviado ao GitHub fica público.
