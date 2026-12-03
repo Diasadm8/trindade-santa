@@ -197,7 +197,7 @@
   const lista = document.querySelector('[data-proximos-eventos]');
   if (lista) {
     const proximos = EVENTOS
-      .filter(e => new Date(e.data + 'T23:59') >= hoje)
+      .filter(e => new Date((e.ate || e.data) + 'T23:59') >= hoje)
       .sort((a, b) => a.data.localeCompare(b.data))
       .slice(0, 4);
     lista.innerHTML = proximos.length ? proximos.map(e => {

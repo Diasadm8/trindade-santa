@@ -78,7 +78,7 @@
   <script>
     (function () {
       const hoje = new Date();
-      const futuros = EVENTOS.filter(e => new Date(e.data + 'T23:59') >= hoje).sort((a, b) => a.data.localeCompare(b.data));
+      const futuros = EVENTOS.filter(e => new Date((e.ate || e.data) + 'T23:59') >= hoje).sort((a, b) => a.data.localeCompare(b.data));
       document.querySelector('[data-lista-eventos]').innerHTML = futuros.length ? futuros.map(e => {
         const [, m, d] = e.data.split('-');
         return `

@@ -193,20 +193,23 @@ const ITINERARIOS = [
   { ano: 2026, mes: 10, tema: 'Meu céu na terra', capa: '2026-10.jpg', pdf: '2026-10.pdf', simbolo: 'pai',
     estilo: { cores: ['#17233b', '#5a78a6', '#e2bf6b'], motivo: 'triquetra:claro' } },
   { ano: 2026, mes: 11, tema: 'O que é plantado precisa ser cultivado', capa: '2026-11.jpg', pdf: '2026-11.pdf', simbolo: 'filho',
-    estilo: { cores: ['#2b0f0c', '#d6382c', '#9fc254'], motivos: ['folha:claro', 'morango:principal'], padrao: 'listras' } }
+    estilo: { cores: ['#2b0f0c', '#d6382c', '#9fc254'], motivos: ['folha:claro', 'morango:principal'], padrao: 'listras' } },
+  { ano: 2026, mes: 12, tema: 'Confia no Senhor de todo o teu coração', capa: '2026-12.jpg', pdf: '2026-12.pdf', simbolo: 'filho',
+    estilo: { cores: ['#14223f', '#e0895a', '#f3e8d2'] } }
 ];
 
 /* ---------- Eventos da agenda ----------
    data: 'AAAA-MM-DD'  •  link: inscrição ou mais informações  */
 const EVENTOS = [
-  { data: '2026-11-28', titulo: 'Congresso Teológico-Espiritual: Os Sagrados Corações', categoria: 'Congresso',
-    local: 'Matriz São José do Avahy – Itaperuna', hora: '14h00',
-    organizacao: 'Organização: Filhas da Caridade do Preciosíssimo Sangue. A Trindade Santa estará presente.',
-    link: 'https://www.sympla.com.br/evento/congresso-teologico-espiritual-os-sagrados-coracoes-dois-coracoes-um-so-amor/3607913', linkRotulo: 'Inscrição no Sympla' },
-  { data: '2026-11-29', titulo: 'Congresso Confia', categoria: 'Congresso',
-    local: 'Muriaé – MG', hora: '',
-    organizacao: 'Evento de parceiros, divulgado pela comunidade.',
-    link: 'https://www.instagram.com/p/DfMkl9VP2QS/', linkRotulo: 'Ver divulgação' }
+  /* Dezembro de 2026: datas da agenda do itinerário do mês (casamentos ficaram de fora) */
+  { data: '2026-12-03', titulo: 'Café com Escolhidas: 2 anos', categoria: 'Encontro',
+    local: 'Leopoldina – MG', hora: '' },
+  { data: '2026-12-04', titulo: 'Adoração Mensal', categoria: 'Adoração',
+    local: '', hora: '' },
+  { data: '2026-12-05', titulo: '10 anos do Aviva Jovem', categoria: 'Celebração',
+    local: '', hora: '' },
+  { data: '2026-12-05', ate: '2026-12-06', titulo: 'Congresso Novas Vestes', categoria: 'Congresso',
+    local: '', hora: '5 e 6 de dezembro' }
 ];
 
 /* ---------- Eventos com página própria ----------
