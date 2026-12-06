@@ -48,6 +48,65 @@
     <!-- Um mês por tela -->
     <section aria-label="Itinerários do ano" data-itinerarios></section>
 
+    <!-- Pergunte e Responderemos: o formulário envia para o Google Forms dos itinerários (o mesmo para todos os meses) -->
+    <section class="itn-perg" id="perguntas" aria-labelledby="perg-titulo">
+      <div class="container itn-perg__grade">
+        <div class="itn-perg__intro">
+          <h2 id="perg-titulo">Pergunte e <em>Responderemos</em></h2>
+          <p>Manda aí a sua dúvida ou sugestão para os itinerários. Pode deixar que seu nome não será revelado.</p>
+          <p class="itn-perg__nota">As respostas chegam à equipe dos itinerários por meio do Google Formulários. Veja os detalhes na <a href="privacidade">política de privacidade</a>.</p>
+        </div>
+
+        <form class="itn-perg__form" data-perguntas novalidate autocomplete="on">
+          <div class="perg-campo">
+            <label for="perg-nome">Nome <span class="perg-opc">(opcional)</span></label>
+            <input id="perg-nome" name="nome" type="text" maxlength="80" autocomplete="given-name" aria-describedby="perg-nome-ajuda perg-nome-erro">
+            <p class="perg-ajuda" id="perg-nome-ajuda">Se preferir, deixe em branco.</p>
+            <p class="perg-erro" id="perg-nome-erro" hidden></p>
+          </div>
+
+          <div class="perg-campo">
+            <label for="perg-duvida">Minhas dúvidas <span class="perg-obr" aria-hidden="true">*</span></label>
+            <textarea id="perg-duvida" name="duvida" rows="4" maxlength="2000" required aria-describedby="perg-duvida-cont perg-duvida-erro"></textarea>
+            <p class="perg-cont" id="perg-duvida-cont" aria-hidden="true"></p>
+            <p class="perg-erro" id="perg-duvida-erro" hidden></p>
+          </div>
+
+          <div class="perg-campo">
+            <label for="perg-sugestao">Sugestão de temas para o mural extra do Itinerário <span class="perg-opc">(opcional)</span></label>
+            <textarea id="perg-sugestao" name="sugestao" rows="3" maxlength="500" aria-describedby="perg-sugestao-cont perg-sugestao-erro"></textarea>
+            <p class="perg-cont" id="perg-sugestao-cont" aria-hidden="true"></p>
+            <p class="perg-erro" id="perg-sugestao-erro" hidden></p>
+          </div>
+
+          <div class="perg-campo perg-campo--check">
+            <input id="perg-privado" name="privado" type="checkbox" aria-controls="perg-tel-caixa" aria-expanded="false">
+            <label for="perg-privado">Quero ser respondido no privado</label>
+          </div>
+
+          <div class="perg-campo perg-tel" id="perg-tel-caixa" hidden>
+            <label for="perg-telefone">Telefone (para ser respondido no privado) <span class="perg-obr" aria-hidden="true">*</span></label>
+            <input id="perg-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(22) 99999-9999" maxlength="16" aria-describedby="perg-telefone-erro">
+            <p class="perg-erro" id="perg-telefone-erro" hidden></p>
+          </div>
+
+          <p class="perg-hp" aria-hidden="true"><label>Não preencha este campo<input type="text" name="site" tabindex="-1" autocomplete="off"></label></p>
+
+          <p class="perg-erro perg-erro--geral" data-perg-geral role="alert" hidden></p>
+          <div class="perg-acoes">
+            <button type="submit" class="btn perg-enviar">Enviar</button>
+            <p class="perg-obrig"><span aria-hidden="true">*</span> campo obrigatório</p>
+          </div>
+        </form>
+
+        <div class="itn-perg__ok" data-perguntas-ok role="status" tabindex="-1" hidden>
+          <h3>Enviado! Obrigado.</h3>
+          <p data-perg-ok-texto>Recebemos a sua mensagem e vamos responder nos próximos itinerários.</p>
+          <button type="button" class="btn perg-outra" data-perg-outra>Enviar outra mensagem</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Fechamento -->
     <section class="itn-fim">
       <div class="container">
@@ -63,6 +122,7 @@
   <div data-rodape></div>
   <script src="assets/js/dados.js"></script>
   <script src="assets/js/marca.js"></script>
+  <script src="assets/js/perguntas.js"></script>
   <script src="assets/js/itinerarios.js"></script>
   <script src="assets/js/movimento.js"></script>
 </body>

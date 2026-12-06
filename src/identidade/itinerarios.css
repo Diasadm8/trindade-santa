@@ -61,3 +61,48 @@
 .itn-ano[aria-pressed="true"] { background: var(--ts-amarelo); border-color: var(--ts-amarelo); color: var(--ts-noite); cursor: default; }
 .itn-anos__breve { margin-left: 6px; font-size: .95rem; color: rgba(255,255,255,.78); }
 .itn-fim .itn-anos { justify-content: center; margin: 0 0 30px; }
+
+/* ===== Pergunte e Responderemos (perguntas.js) =====
+   Cantos concêntricos: o cartão tem o raio dos campos + o espaço (padding) até eles. */
+.itn-perg { --r-campo: 10px; --esp: clamp(18px, 3vw, 28px); padding-block: clamp(70px, 10vw, 130px); }
+.itn-perg__grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 90px); align-items: start; }
+.itn-perg h2 { font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.14; color: inherit; margin: 0 0 18px; }
+.itn-perg h2 em { color: var(--ts-amarelo, #ffd83a); }
+.itn-perg__intro p { max-width: 38ch; font-size: clamp(1rem, 1.4vw, 1.15rem); margin: 0 0 14px; }
+.itn-perg__nota { font-size: .9rem !important; opacity: .75; }
+.itn-perg__nota a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.itn-perg__form, .itn-perg__ok {
+  background: rgba(7, 25, 55, .88); color: #fff; padding: var(--esp);
+  border: 1px solid rgba(255,255,255,.16); border-radius: calc(var(--r-campo) + var(--esp));
+  display: grid; gap: 18px; box-shadow: 0 30px 60px -35px rgba(0,0,0,.7);
+}
+.itn-perg__ok[hidden], .itn-perg__form[hidden], .perg-tel[hidden], .perg-erro[hidden] { display: none; }
+.itn-perg__ok { grid-column: 2; justify-items: start; }
+.itn-perg__ok h3 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--ts-amarelo, #ffd83a); }
+.itn-perg__ok p { margin: 0; }
+.perg-campo { display: grid; gap: 6px; }
+.perg-campo label { font-weight: 700; font-size: .98rem; }
+.perg-opc { font-weight: 400; opacity: .75; }
+.perg-obr { color: var(--ts-amarelo, #ffd83a); }
+.perg-campo input[type="text"], .perg-campo input[type="tel"], .perg-campo textarea {
+  width: 100%; font: inherit; color: #fff; background: rgba(255,255,255,.08);
+  border: 1.5px solid rgba(255,255,255,.28); border-radius: var(--r-campo); padding: 12px 14px; min-height: 46px;
+  transition: border-color .2s, background-color .2s;
+}
+.perg-campo textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+.perg-campo input::placeholder { color: rgba(255,255,255,.45); }
+.perg-campo input:focus-visible, .perg-campo textarea:focus-visible { outline: 3px solid var(--ts-amarelo, #ffd83a); outline-offset: 2px; background: rgba(255,255,255,.12); }
+.perg-campo [aria-invalid="true"] { border-color: #ff9a8f; }
+.perg-ajuda, .perg-cont, .perg-obrig { margin: 0; font-size: .82rem; opacity: .7; }
+.perg-cont { text-align: right; font-variant-numeric: tabular-nums; }
+.perg-erro { margin: 0; font-size: .9rem; font-weight: 700; color: #ffb4aa; }
+.perg-erro a { color: inherit; text-decoration: underline; }
+.perg-campo--check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.perg-campo--check input { width: 22px; height: 22px; flex: none; accent-color: var(--ts-amarelo, #ffd83a); cursor: pointer; }
+.perg-campo--check label { cursor: pointer; }
+.perg-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.perg-acoes { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
+.perg-enviar, .perg-outra { background: var(--ts-amarelo, #ffd83a); border-color: var(--ts-amarelo, #ffd83a); color: var(--ts-noite, #071937); border-radius: var(--r-campo); min-height: 48px; cursor: pointer; }
+.perg-enviar:hover, .perg-outra:hover { background: #fff; border-color: #fff; color: var(--ts-noite, #071937); }
+.perg-enviar:disabled { opacity: .6; cursor: progress; transform: none; }
+@media (max-width: 860px) { .itn-perg__grade { grid-template-columns: 1fr; } .itn-perg__ok { grid-column: 1; } }
