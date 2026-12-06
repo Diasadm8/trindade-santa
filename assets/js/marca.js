@@ -169,7 +169,7 @@ function montarRodape() {
           <a href="./" class="footer__logo" aria-label="Comunidade de Aliança Trindade Santa — início">
             <img src="assets/img/marca/logo-completo-branco.svg" alt="Comunidade de Aliança Trindade Santa" width="280" height="98" loading="lazy">
           </a>
-          <p class="footer__lema">Ou santos<br><em>ou nada</em></p>
+          <p class="footer__lema">À Trindade Santa,<br><em>nosso louvor e adoração</em></p>
           <p class="footer__dados">${COMUNIDADE.cidade} · ${COMUNIDADE.diocese}</p>
           <div class="redes">
             <a href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icone('instagram')}</a>
