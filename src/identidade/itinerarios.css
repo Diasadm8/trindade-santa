@@ -64,4 +64,5 @@
 
 /* botões no começo da página */
 .itn-topo__acoes { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: clamp(18px, 2.4vw, 28px); }
-.itn-topo__acoes .btn { min-height: 48px; }
+.itn-topo__acoes .btn { min-height: 48px; background: var(--ts-amarelo, #ffd83a); border-color: var(--ts-amarelo, #ffd83a); color: var(--ts-noite, #071937); }
+.itn-topo__acoes .btn:hover { background: #fff; border-color: #fff; color: var(--ts-noite, #071937); }
