@@ -61,3 +61,7 @@
 .itn-ano[aria-pressed="true"] { background: var(--ts-amarelo); border-color: var(--ts-amarelo); color: var(--ts-noite); cursor: default; }
 .itn-anos__breve { margin-left: 6px; font-size: .95rem; color: rgba(255,255,255,.78); }
 .itn-fim .itn-anos { justify-content: center; margin: 0 0 30px; }
+
+/* mês indicado em "O próximo chega em …" */
+.itn-prox { color: var(--ts-amarelo, #ffd83a); font-weight: 800; }
+.tema-claro .itn-fim .itn-prox { color: var(--t-principal); }

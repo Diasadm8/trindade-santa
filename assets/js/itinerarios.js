@@ -47,6 +47,10 @@
   const nav = document.querySelector('[data-meses]');
   const PADRAO = ['#071937', '#2a6fc9', '#ffd83a'];
 
+  /* "O próximo chega em <mês seguinte>": não há itinerário de janeiro, então dezembro (e janeiro) apontam para fevereiro */
+  const mesHoje = new Date().getMonth();                       // 0 = janeiro
+  const quando = 'em <span class="itn-prox">' + MESES[mesHoje === 11 || mesHoje === 0 ? 1 : mesHoje + 1].toLowerCase() + '</span>';
+
   let anoAtual = anos[0];
   let itens = [], artigos = [], links = [], paletas = [];
   let atual = -1;
@@ -68,7 +72,7 @@
       const capas = TODOS.filter(i => i.capa);
       parede.innerHTML = capas.length ? fileira(embaralhar(capas), false, 45) + fileira(embaralhar(capas), true, 40) : '';
     }
-    subtitulo.textContent = ano + '.' + (ano === anos[0] ? ' O próximo chega em breve.' : '');
+    subtitulo.innerHTML = ano + '.' + (ano === anos[0] ? ' O próximo chega ' + quando + '.' : '');
 
     lista.innerHTML = '';
     nav.innerHTML = '';
@@ -170,7 +174,7 @@
   desenharAnos();
 
   const titulo = document.querySelector('[data-fim-titulo]');
-  if (titulo) titulo.textContent = anos.length > 1 ? 'Veja os outros anos' : 'O próximo chega em breve';
+  if (titulo) titulo.innerHTML = anos.length > 1 ? 'Veja os outros anos' : 'O próximo chega ' + quando;
 
   /* Link direto para um mês: itinerarios#m-2026-05 */
   if (location.hash && document.querySelector(location.hash)) {
