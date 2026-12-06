@@ -16,7 +16,10 @@
 .ac-botoes button:hover { background: rgba(255,255,255,.18); }
 .header.is-scrolled .ac-botoes button:hover, .header--solido .ac-botoes button:hover { background: rgba(11,78,162,.1); }
 .ac-rapido { padding: 0 !important; width: 42px; }
-@media (max-width: 1180px) { .ac-abrir__txt { display: none; } .ac-abrir { padding: 0 !important; width: 42px; } .ac-botoes { margin-left: auto; margin-right: 6px; } }
+/* O botão é só o ícone, como os outros do cabeçalho; o texto fica para leitor de tela */
+.ac-abrir__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ac-abrir { padding: 0 !important; width: 42px; }
+@media (max-width: 1180px) { .ac-botoes { margin-left: auto; margin-right: 6px; } }
 
 /* ---------- Painel ---------- */
 .ac-painel {
