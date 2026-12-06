@@ -202,12 +202,6 @@ const ITINERARIOS = [
    data: 'AAAA-MM-DD'  •  link: inscrição ou mais informações  */
 const EVENTOS = [
   /* Dezembro de 2026: datas da agenda do itinerário do mês (casamentos ficaram de fora) */
-  { data: '2026-12-03', titulo: 'Café com Escolhidas: 2 anos', categoria: 'Encontro',
-    local: 'Leopoldina – MG', hora: '' },
-  { data: '2026-12-04', titulo: 'Adoração Mensal', categoria: 'Adoração',
-    local: '', hora: '' },
-  { data: '2026-12-05', titulo: '10 anos do Aviva Jovem', categoria: 'Celebração',
-    local: '', hora: '' },
   { data: '2026-12-05', ate: '2026-12-06', titulo: 'Congresso Novas Vestes', categoria: 'Congresso',
     local: '', hora: '5 e 6 de dezembro' }
 ];
