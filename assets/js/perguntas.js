@@ -9,6 +9,14 @@
   const form = document.querySelector('[data-perguntas]');
   if (!form || typeof FORM_PERGUNTAS === 'undefined') return;
 
+  /* Fundo da página: as capas dos itinerários, bem escuras, passando devagar */
+  const fundo = document.querySelector('[data-parede]');
+  if (fundo && typeof ITINERARIOS !== 'undefined') {
+    const capas = [...ITINERARIOS].sort((a, b) => (b.ano - a.ano) || (b.mes - a.mes)).filter(i => i.capa);
+    const fileira = (lista, volta, tempo) => `<div class="corre${volta ? ' corre--volta' : ''}" style="--tempo:${tempo}s"><div class="corre__trilho">${lista.map(i => `<img src="assets/itinerarios/${i.capa}" alt="" loading="lazy" decoding="async">`).join('')}</div></div>`;
+    fundo.innerHTML = capas.length ? fileira(capas, false, 110) + fileira([...capas].reverse(), true, 95) : '';
+  }
+
   const ok = document.querySelector('[data-perguntas-ok]');
   const okTexto = ok.querySelector('[data-perg-ok-texto]');
   const geral = form.querySelector('[data-perg-geral]');

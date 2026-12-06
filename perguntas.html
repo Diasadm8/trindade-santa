@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pergunte e Responderemos · Trindade Santa</title>
+  <meta name="description" content="Mande a sua dúvida ou sugestão para os itinerários espirituais da Comunidade Trindade Santa. Seu nome não será revelado.">
+  <meta name="theme-color" content="#071937">
+  <link rel="canonical" href="https://diasadm8.github.io/trindade-santa/perguntas">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Comunidade de Aliança Trindade Santa">
+  <meta property="og:title" content="Pergunte e Responderemos · Trindade Santa">
+  <meta property="og:description" content="Mande a sua dúvida ou sugestão para os itinerários espirituais da Comunidade Trindade Santa. Seu nome não será revelado.">
+  <meta property="og:url" content="https://diasadm8.github.io/trindade-santa/perguntas">
+  <meta property="og:image" content="https://diasadm8.github.io/trindade-santa/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,500..700&family=Marcellus&family=Marcellus+SC&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/tema.js"></script>
+</head>
+<body class="pagina-perg">
+  <div data-cabecalho="transparente"></div>
+
+  <main id="conteudo">
+    <section class="perg-pagina">
+      <div class="perg-fundo" aria-hidden="true" data-parede></div>
+      <div class="container perg-grade">
+        <div class="perg-intro">
+          <nav class="migalhas" aria-label="Você está em"><a href="./">Início</a><span aria-hidden="true">/</span><a href="itinerarios">Itinerários</a><span aria-hidden="true">/</span><span>Pergunte e Responderemos</span></nav>
+          <h1>Pergunte e Responderemos</h1>
+          <p class="perg-lead">Manda aí a sua dúvida ou sugestão para os itinerários. Pode deixar que seu nome não será revelado.</p>
+          <ol class="perg-passos">
+            <li>Escreva a sua dúvida ou sugestão.</li>
+            <li>A equipe dos itinerários lê tudo, sem divulgar o seu nome.</li>
+            <li>A resposta vem nos próximos itinerários ou, se você pedir, no seu telefone.</li>
+          </ol>
+          <p class="perg-nota">As mensagens chegam por meio do Google Formulários. Veja os detalhes na <a href="privacidade">política de privacidade</a>.</p>
+        </div>
+
+        <div class="perg-cartao">
+          <form class="perg-form" data-perguntas novalidate autocomplete="on" aria-label="Pergunte e Responderemos">
+            <div class="perg-campo">
+              <label for="perg-nome">Nome <span class="perg-opc">(opcional)</span></label>
+              <input id="perg-nome" name="nome" type="text" maxlength="80" autocomplete="given-name" aria-describedby="perg-nome-erro">
+              <p class="perg-erro" id="perg-nome-erro" hidden></p>
+            </div>
+
+            <div class="perg-campo">
+              <label for="perg-duvida">Minhas dúvidas <span class="perg-obr" aria-hidden="true">*</span></label>
+              <textarea id="perg-duvida" name="duvida" rows="4" maxlength="2000" required aria-describedby="perg-duvida-cont perg-duvida-erro"></textarea>
+              <p class="perg-cont" id="perg-duvida-cont" aria-hidden="true"></p>
+              <p class="perg-erro" id="perg-duvida-erro" hidden></p>
+            </div>
+
+            <div class="perg-campo">
+              <label for="perg-sugestao">Sugestão de temas para o mural extra do Itinerário <span class="perg-opc">(opcional)</span></label>
+              <textarea id="perg-sugestao" name="sugestao" rows="3" maxlength="500" aria-describedby="perg-sugestao-cont perg-sugestao-erro"></textarea>
+              <p class="perg-cont" id="perg-sugestao-cont" aria-hidden="true"></p>
+              <p class="perg-erro" id="perg-sugestao-erro" hidden></p>
+            </div>
+
+            <div class="perg-campo perg-campo--check">
+              <input id="perg-privado" name="privado" type="checkbox" aria-controls="perg-tel-caixa" aria-expanded="false">
+              <label for="perg-privado">Quero ser respondido no privado</label>
+            </div>
+
+            <div class="perg-campo perg-tel" id="perg-tel-caixa" hidden>
+              <label for="perg-telefone">Telefone (para ser respondido no privado) <span class="perg-obr" aria-hidden="true">*</span></label>
+              <input id="perg-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(22) 99999-9999" maxlength="16" aria-describedby="perg-telefone-erro">
+              <p class="perg-erro" id="perg-telefone-erro" hidden></p>
+            </div>
+
+            <p class="perg-hp" aria-hidden="true"><label>Não preencha este campo<input type="text" name="site" tabindex="-1" autocomplete="off"></label></p>
+
+            <p class="perg-erro perg-erro--geral" data-perg-geral role="alert" hidden></p>
+            <div class="perg-acoes">
+              <button type="submit" class="btn perg-enviar">Enviar</button>
+              <p class="perg-obrig"><span aria-hidden="true">*</span> campo obrigatório</p>
+            </div>
+          </form>
+
+          <div class="perg-ok" data-perguntas-ok role="status" tabindex="-1" hidden>
+            <h2>Enviado! Obrigado.</h2>
+            <p data-perg-ok-texto>Recebemos a sua mensagem e vamos responder nos próximos itinerários.</p>
+            <div class="perg-ok__acoes">
+              <button type="button" class="btn perg-outra" data-perg-outra>Enviar outra mensagem</button>
+              <a href="itinerarios" class="btn btn--vazado">Voltar aos itinerários</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-rodape></div>
+  <script src="assets/js/dados.js"></script>
+  <script src="assets/js/marca.js"></script>
+  <script src="assets/js/perguntas.js"></script>
+  <script src="assets/js/movimento.js"></script>
+</body>
+</html>

@@ -13,6 +13,7 @@ espiritualidade.html   Sinal da Trindade, Nossa Senhora Mãe do Infinito Amor, b
 musica.html            Ministério de música: plataformas, vídeos e contato dos músicos
 grupos.html            Mapa (RJ e MG, malhas do IBGE) e lista de grupos por cidade
 itinerarios.html       Linha do tempo imersiva (cores mudam a cada mês) + PDFs
+perguntas.html         Pergunte e Responderemos: formulário que envia ao Google Forms dos itinerários
 eventos.html           Agenda + os dois grandes eventos
 noite-oracional.html   Página do evento (identidade própria)
 congresso-seta.html    Página do evento (identidade própria, linha do tempo dos cartazes)
@@ -117,7 +118,7 @@ Depois de criar ou remover páginas, atualize o `sitemap.xml` e, no Google Searc
 
 ## Pergunte e Responderemos (formulário dos itinerários)
 
-Na página dos itinerários há um formulário do site (`assets/js/perguntas.js`) que envia as respostas direto para o Google Forms dos itinerários, o mesmo para todos os meses. Campos: nome (opcional), dúvidas (obrigatório), sugestão de temas (opcional) e "Quero ser respondido no privado", que ao ser marcado mostra o telefone (obrigatório, com máscara e validação de DDD). O site valida tudo antes de enviar, mostra o erro em cada campo, avisa quando foi enviado e, se a conexão falhar, mantém o que foi escrito.
+Na página `perguntas.html` (com botão "Faça uma pergunta" no topo dos itinerários e link no rodapé) há um formulário do site (`assets/js/perguntas.js`) que envia as respostas direto para o Google Forms dos itinerários, o mesmo para todos os meses. Campos: nome (opcional), dúvidas (obrigatório), sugestão de temas (opcional) e "Quero ser respondido no privado", que ao ser marcado mostra o telefone (obrigatório, com máscara e validação de DDD). O site valida tudo antes de enviar, mostra o erro em cada campo, avisa quando foi enviado e, se a conexão falhar, mantém o que foi escrito.
 
 - **Configuração:** `FORM_PERGUNTAS` em `dados.js` (endereço `.../formResponse` e o código `entry.NÚMERO` de cada pergunta). Se uma pergunta for apagada e recriada no Forms, o número muda: em Forms, menu ⋮ → "Obter link pré-preenchido", preencha as perguntas, copie o link e leia os `entry.…`. A pergunta "Quero ser respondido no privado?" só é enviada ao Forms quando `campos.privado` tiver o código dela.
 - **Limite:** o navegador não deixa o site ler a resposta do Google, então "enviado" quer dizer que o envio saiu sem erro de rede. Depois de mexer nos campos, faça um envio de teste e confira na planilha.
