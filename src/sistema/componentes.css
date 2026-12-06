@@ -19,6 +19,8 @@
 .btn--contorno-claro { border-color: rgba(255,255,255,.7); color: #fff; }
 .btn--contorno-claro:hover { background: #fff; color: var(--azul-profundo); }
 .header--transparente:not(.is-scrolled) .nav .btn--primario { background: #fff; color: var(--azul-profundo); }
+/* cabeçalho branco (rolado ou sólido): o botão azul mantém o texto claro, senão o texto herda o azul-escuro do menu e some */
+.header.is-scrolled .nav .btn--primario, .header--solido .nav .btn--primario { color: #fff; }
 
 .link-seta { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .92rem; }
 .link-seta svg { width: 18px; transition: transform .25s var(--ease); }

@@ -64,4 +64,3 @@
 
 /* mês indicado em "O próximo chega em …" */
 .itn-prox { color: var(--ts-amarelo, #ffd83a); font-weight: 800; }
-.tema-claro .itn-fim .itn-prox { color: var(--t-principal); }
