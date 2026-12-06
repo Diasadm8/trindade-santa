@@ -106,3 +106,7 @@
 .perg-enviar:hover, .perg-outra:hover { background: #fff; border-color: #fff; color: var(--ts-noite, #071937); }
 .perg-enviar:disabled { opacity: .6; cursor: progress; transform: none; }
 @media (max-width: 860px) { .itn-perg__grade { grid-template-columns: 1fr; } .itn-perg__ok { grid-column: 1; } }
+
+/* botões no começo da página */
+.itn-topo__acoes { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: clamp(18px, 2.4vw, 28px); }
+.itn-topo__acoes .btn { min-height: 48px; }
