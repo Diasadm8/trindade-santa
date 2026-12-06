@@ -13,7 +13,7 @@
 }
 .nav__sub::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
 .nav__grupo:hover .nav__sub, .nav__grupo:focus-within .nav__sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-.nav .nav__sub a { color: var(--tinta); border-radius: 10px; padding: 11px 14px; font-weight: 600; white-space: nowrap; }
+.nav .nav__sub a { color: var(--tinta); border-radius: 8px; /* 16 do submenu − 8 de espaço */ padding: 11px 14px; font-weight: 600; white-space: nowrap; }
 .nav .nav__sub a:hover { background: var(--nevoa); color: var(--azul-profundo); }
 .nav .nav__sub a::after { display: none; }
 .nav .nav__sub a[aria-current="page"] { color: var(--azul-celeste); }

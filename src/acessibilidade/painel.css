@@ -22,7 +22,8 @@
 .ac-painel {
   position: fixed; z-index: 2000; top: calc(var(--header-h, 72px) + 6px); right: clamp(10px, 3vw, 28px);
   width: min(360px, calc(100vw - 20px)); max-height: calc(100svh - var(--header-h, 72px) - 20px); overflow: auto;
-  background: #fff; color: #0a2a4a; border-radius: 18px; padding: 18px 18px 16px;
+  /* cantos concêntricos: 12 do botão Restaurar + 16 de espaço embaixo = 28 */
+  background: #fff; color: #0a2a4a; border-radius: 28px; padding: 18px 18px 16px;
   box-shadow: 0 30px 70px -20px rgba(4,14,34,.55), 0 0 0 1px rgba(11,78,162,.15);
   font-family: var(--fonte-texto, system-ui);
 }

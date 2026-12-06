@@ -11,7 +11,7 @@ html[data-tema="escuro"] .mapa-folha { background: #0f2142; }
 html[data-tema="escuro"] .mapa-folha__x { background: rgba(255,255,255,.12); color: #e9f1fc; }
 @media (max-width: 860px) {
   #mapa { height: 62vh; height: 62svh; scroll-margin-top: 84px; }
-  .mapa-controles { top: 14px; right: 14px; }
+  .mapa-palco { --folga: 14px; }
 }
 
 @media (max-width: 760px) { .voc-mosaico__grade--v .voc-mosaico__b { order: -1; } .voc-mosaico__grade--v { grid-auto-flow: row dense; } }
