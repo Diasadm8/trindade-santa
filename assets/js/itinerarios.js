@@ -47,6 +47,10 @@
   const nav = document.querySelector('[data-meses]');
   const PADRAO = ['#071937', '#2a6fc9', '#ffd83a'];
 
+  /* "O próximo chega em <mês seguinte>": não há itinerário de janeiro, então dezembro (e janeiro) apontam para fevereiro */
+  const mesHoje = new Date().getMonth();                       // 0 = janeiro
+  const quando = 'em <span class="itn-prox">' + MESES[mesHoje === 11 || mesHoje === 0 ? 1 : mesHoje + 1].toLowerCase() + '</span>';
+
   let anoAtual = anos[0];
   let itens = [], artigos = [], links = [], paletas = [];
   let atual = -1;
@@ -61,9 +65,14 @@
     anoAtual = ano;
     itens = TODOS.filter(i => i.ano === ano);
 
-    const capas = itens.filter(i => i.capa);
-    parede.innerHTML = capas.length ? fileira(capas, false, 90) + fileira([...capas].reverse(), true, 80) : '';
-    subtitulo.textContent = ano + '.' + (ano === anos[0] ? ' O próximo chega em breve.' : '');
+    /* Parede de capas: todas as de todos os anos, em ordem diferente a cada abertura da página.
+       Monta uma vez só, para não embaralhar de novo quando troca o ano. */
+    if (!parede.firstChild) {
+      const embaralhar = lista => { const a = [...lista]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      const capas = TODOS.filter(i => i.capa);
+      parede.innerHTML = capas.length ? fileira(embaralhar(capas), false, 45) + fileira(embaralhar(capas), true, 40) : '';
+    }
+    subtitulo.innerHTML = ano + '.' + (ano === anos[0] ? ' O próximo chega ' + quando + '.' : '');
 
     lista.innerHTML = '';
     nav.innerHTML = '';
@@ -141,8 +150,7 @@
       const fimDaPagina = caixa.dataset.anos === 'fim';
       if (fimDaPagina && anos.length < 2) { caixa.hidden = true; return; }
       caixa.innerHTML = anos.map(a =>
-        `<button type="button" class="itn-ano" data-ano="${a}" aria-pressed="${a === anoAtual}">${a}</button>`).join('')
-        + (!fimDaPagina && anos.length < 2 ? '<span class="itn-anos__breve">Anos anteriores em breve</span>' : '');
+        `<button type="button" class="itn-ano" data-ano="${a}" aria-pressed="${a === anoAtual}">${a}</button>`).join('');
     });
   }
   function trocarAno(ano) {
@@ -166,7 +174,7 @@
   desenharAnos();
 
   const titulo = document.querySelector('[data-fim-titulo]');
-  if (titulo) titulo.textContent = anos.length > 1 ? 'Veja os outros anos' : 'Os anos anteriores chegam em breve';
+  if (titulo) titulo.innerHTML = anos.length > 1 ? 'Veja os outros anos' : 'O próximo chega ' + quando;
 
   /* Link direto para um mês: itinerarios#m-2026-05 */
   if (location.hash && document.querySelector(location.hash)) {
