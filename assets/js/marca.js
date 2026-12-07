@@ -337,10 +337,37 @@ function ativarRolagem() {
   addEventListener('load', () => setTimeout(atualizar, 300));
 }
 
+/* ---------- Rodando localmente: links terminam em ".html" ----------
+   No GitHub Pages "comunidade" abre comunidade.html, mas servidores simples
+   (python -m http.server, Live Server etc.) não fazem isso. Em localhost,
+   *.localhost ou qualquer endereço IPv4/IPv6 o site acrescenta ".html" nos
+   links internos; em produção nada muda. */
+const HOST_LOCAL = /^(localhost|.+\.localhost|(\d{1,3}\.){3}\d{1,3}|\[[0-9a-f:.]+\])$/i;
+
+function linksComHtmlLocal() {
+  if (!HOST_LOCAL.test(location.hostname)) return;
+  const ajustar = a => {
+    const href = a.getAttribute('href');
+    /* só caminhos relativos sem extensão ("comunidade", "comunidade#historia");
+       ignora "./", "#x", "https:", "mailto:", "//x" e arquivos com extensão */
+    const m = href && /^([\w-]+)([?#].*)?$/.exec(href);
+    if (m) a.setAttribute('href', m[1] + '.html' + (m[2] || ''));
+  };
+  const varrer = raiz => raiz.querySelectorAll('a[href]').forEach(ajustar);
+  varrer(document);
+  /* cabeçalho, rodapé e listas que os outros scripts montam depois */
+  new MutationObserver(muts => muts.forEach(mu => mu.addedNodes.forEach(n => {
+    if (n.nodeType !== 1) return;
+    if (n.matches('a[href]')) ajustar(n);
+    varrer(n);
+  }))).observe(document.documentElement, { childList: true, subtree: true });
+}
+
 /* ---------- Inicialização ---------- */
 montarCabecalho();
 montarRodape();
 preencherMarcadores();
+linksComHtmlLocal();
 document.addEventListener('DOMContentLoaded', () => {
   preencherMarcadores();
   ativarRevelar();
