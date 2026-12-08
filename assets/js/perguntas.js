@@ -150,12 +150,21 @@
     }
     // robôs: campo escondido preenchido ou formulário feito rápido demais. Finge que enviou, sem enviar.
     if (el.site.value || Date.now() - abriu < 3000) { concluir(); return; }
-    if (Date.now() - ultimoEnvio < 30000) { mostrarGeral('Você acabou de enviar uma mensagem. Espere alguns segundos para enviar outra.'); return; }
+    if (!EM_LOCAL && Date.now() - ultimoEnvio < 30000) { mostrarGeral('Você acabou de enviar uma mensagem. Espere alguns segundos para enviar outra.'); return; }
 
     enviando = true; botao.disabled = true; botao.textContent = 'Enviando…'; form.setAttribute('aria-busy', 'true');
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
     try {
-      await fetch(FORM_PERGUNTAS.url, { method: 'POST', mode: 'no-cors', body: montarCorpo(), signal: ctl.signal });
+      if (EM_LOCAL) {
+        /* teste local: guarda no navegador em vez de enviar ao Google */
+        const resposta = Object.fromEntries(montarCorpo());
+        const lista = JSON.parse(localStorage.getItem('perguntas-teste') || '[]');
+        lista.push({ quando: new Date().toISOString(), ...resposta });
+        localStorage.setItem('perguntas-teste', JSON.stringify(lista));
+        console.info('[teste local] resposta guardada, nada foi enviado ao Google Forms:', resposta);
+      } else {
+        await fetch(FORM_PERGUNTAS.url, { method: 'POST', mode: 'no-cors', body: montarCorpo(), signal: ctl.signal });
+      }
       ultimoEnvio = Date.now();
       concluir();
     } catch (erro) {
