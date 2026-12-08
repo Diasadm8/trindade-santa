@@ -15,7 +15,6 @@ const LINKS = {
   spotifySingle: 'https://open.spotify.com/track/5uCW5FcMMOspqHk6w16FKF',   // Ser Trindade Santa (último lançamento)
   itinerarioDoMes: 'https://drive.google.com/file/d/10fAmJscs3aaX9IwmM61NhfWZ9zscJGkh/view?usp=sharing',
   loja: 'https://www.instagram.com/lojatrindadesanta/',
-  lojaSite: 'https://lojatrindadesanta.com.br',
   lojaWhatsapp: 'https://wa.me/5522997674453',
   missoesWhatsapp: 'https://wa.me/5522997531648',
   formularioPix: 'https://forms.gle/B28AQGmiq1VqnTpA9',

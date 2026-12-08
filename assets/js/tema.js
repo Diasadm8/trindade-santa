@@ -64,10 +64,20 @@
     painel.querySelectorAll('[data-i]').forEach(function (b) { b.setAttribute('aria-checked', String(!!prefs[b.dataset.i])); });
   }
 
+  var fecharTimer;
   function abrir(sim) {
-    painel.hidden = !sim;
+    clearTimeout(fecharTimer);
     botao.setAttribute('aria-expanded', String(sim));
-    if (sim) { var p = painel.querySelector('button'); p && p.focus(); }
+    if (sim) {
+      painel.hidden = false;
+      painel.offsetWidth; /* força o navegador a registrar o estado "fechado" antes da transição */
+      painel.classList.add('is-aberto');
+      var p = painel.querySelector('button'); p && p.focus();
+    } else {
+      painel.classList.remove('is-aberto');
+      /* só esconde de verdade depois da animação de saída */
+      fecharTimer = setTimeout(function () { painel.hidden = true; }, 260);
+    }
   }
 
   window.montarAcessibilidade = function (header) {
@@ -96,7 +106,7 @@
     document.body.appendChild(painel);
     botao = wrap.querySelector('.ac-abrir');
 
-    botao.addEventListener('click', function () { abrir(painel.hidden); });
+    botao.addEventListener('click', function () { abrir(!painel.classList.contains('is-aberto')); });
     painel.querySelector('.ac-fechar').addEventListener('click', function () { abrir(false); botao.focus(); });
     wrap.querySelector('.ac-rapido').addEventListener('click', function () {
       prefs.tema = raiz.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro'; salvar();
@@ -107,9 +117,9 @@
       if (i) { prefs[i.dataset.i] = !prefs[i.dataset.i]; salvar(); }
       if (e.target.closest('.ac-zerar')) { prefs = Object.assign({}, PADRAO); salvar(); }
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !painel.hidden) { abrir(false); botao.focus(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && painel.classList.contains('is-aberto')) { abrir(false); botao.focus(); } });
     document.addEventListener('click', function (e) {
-      if (!painel.hidden && !painel.contains(e.target) && !wrap.contains(e.target)) abrir(false);
+      if (painel.classList.contains('is-aberto') && !painel.contains(e.target) && !wrap.contains(e.target)) abrir(false);
     });
     atualizarPainel();
   };

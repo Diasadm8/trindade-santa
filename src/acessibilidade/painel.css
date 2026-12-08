@@ -31,6 +31,14 @@
   font-family: var(--fonte-texto, system-ui);
 }
 .ac-painel[hidden] { display: none; }
+/* Entrada e saída: nasce do botão (canto de cima, à direita), com um leve crescer e subir */
+.ac-painel {
+  transform-origin: top right;
+  opacity: 0; transform: translateY(-8px) scale(.96);
+  transition: opacity .2s ease-out, transform .26s cubic-bezier(.16, 1, .3, 1);
+}
+.ac-painel.is-aberto { opacity: 1; transform: none; }
+.ac-painel:not(.is-aberto) { pointer-events: none; transition-duration: .16s, .16s; transition-timing-function: ease-in; }
 .ac-painel__topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .ac-painel__topo strong { font-size: 1.1rem; }
 .ac-fechar { display: grid; place-items: center; flex: none; padding: 0; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #eef6f8; color: #0a2a4a; font-size: 1.5rem; line-height: 1; cursor: pointer; }

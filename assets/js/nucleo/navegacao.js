@@ -60,6 +60,7 @@ function montarCabecalho() {
         <div class="nav__redes">
           <a href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icone('instagram')}</a>
           <a href="${LINKS.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${icone('youtube')}</a>
+          <a href="${LINKS.spotifyArtista}" target="_blank" rel="noopener" aria-label="Spotify">${icone('spotify')}</a>
           <a href="${LINKS.canalWhatsapp}" target="_blank" rel="noopener" aria-label="Canal do WhatsApp">${icone('whatsapp')}</a>
         </div>
       </nav>
@@ -102,6 +103,7 @@ function montarRodape() {
           <div class="redes">
             <a href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icone('instagram')}</a>
             <a href="${LINKS.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${icone('youtube')}</a>
+            <a href="${LINKS.spotifyArtista}" target="_blank" rel="noopener" aria-label="Spotify">${icone('spotify')}</a>
             <a href="${LINKS.canalWhatsapp}" target="_blank" rel="noopener" aria-label="Canal do WhatsApp">${icone('whatsapp')}</a>
           </div>
         </div>
