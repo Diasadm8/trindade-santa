@@ -1,78 +1,145 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Itinerários Espirituais · Trindade Santa</title>
-  <meta name="description" content="Um itinerário espiritual por mês para caminhar com a Comunidade Trindade Santa. Baixe o PDF de cada mês.">
-  <meta name="theme-color" content="#071937">
-  <link rel="canonical" href="https://diasadm8.github.io/trindade-santa/itinerarios">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Comunidade de Aliança Trindade Santa">
-  <meta property="og:title" content="Itinerários Espirituais · Trindade Santa">
-  <meta property="og:description" content="Um itinerário espiritual por mês para caminhar com a Comunidade Trindade Santa. Baixe o PDF de cada mês.">
-  <meta property="og:url" content="https://diasadm8.github.io/trindade-santa/itinerarios">
-  <meta property="og:image" content="https://diasadm8.github.io/trindade-santa/assets/img/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="assets/img/favicon-16.png" type="image/png" sizes="16x16">
-  <link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,500..700&family=Marcellus&family=Marcellus+SC&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/tema.js"></script>
-</head>
-<body class="pagina-itin">
-  <div data-cabecalho="transparente"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <main id="conteudo">
-    <!-- Abertura: parede com as capas do ano -->
-    <section class="itn-topo">
-      <div class="itn-topo__parede" aria-hidden="true" data-parede></div>
-      <div class="container itn-topo__texto">
-        <nav class="migalhas" aria-label="Você está em"><a href="./">Início</a><span aria-hidden="true">/</span><span>Itinerários</span></nav>
-        <h1 data-palavras>Itinerários</h1>
-        <p class="itn-topo__sub revelar">Um caminho espiritual por mês para rezar com a comunidade. <span data-ano-atual aria-live="polite"></span></p>
-        <div class="itn-anos" data-anos="topo" role="group" aria-label="Escolher o ano dos itinerários"></div>
-      </div>
-    </section>
+    <title>Itinerários Espirituais · Trindade Santa</title>
+    <meta
+      name="description"
+      content="Um itinerário espiritual por mês para caminhar com a Comunidade Trindade Santa. Baixe o PDF de cada mês."
+    />
+    <meta name="theme-color" content="#071937" />
+    <link
+      rel="canonical"
+      href="https://diasadm8.github.io/trindade-santa/itinerarios"
+    />
 
-    <!-- Um mês por tela -->
-    <section aria-label="Itinerários do ano" data-itinerarios></section>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta
+      property="og:site_name"
+      content="Comunidade de Aliança Trindade Santa"
+    />
+    <meta
+      property="og:title"
+      content="Itinerários Espirituais · Trindade Santa"
+    />
+    <meta
+      property="og:description"
+      content="Um itinerário espiritual por mês para caminhar com a Comunidade Trindade Santa. Baixe o PDF de cada mês."
+    />
+    <meta
+      property="og:url"
+      content="https://diasadm8.github.io/trindade-santa/itinerarios"
+    />
+    <meta
+      property="og:image"
+      content="https://diasadm8.github.io/trindade-santa/assets/img/og.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Fechamento -->
-    <section class="itn-fim">
-      <div class="container">
-        <h2 data-palavras data-fim-titulo>O próximo chega em breve</h2>
-        <div class="itn-anos itn-anos--fim" data-anos="fim" role="group" aria-label="Escolher o ano dos itinerários"></div>
-        <a href="#conteudo" class="btn btn--vazado revelar">Voltar ao início</a>
-      </div>
-    </section>
-  </main>
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="assets/img/favicon-32.png"
+      type="image/png"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      href="assets/img/favicon-16.png"
+      type="image/png"
+      sizes="16x16"
+    />
+    <link
+      rel="icon"
+      href="assets/img/favicon-96.png"
+      type="image/png"
+      sizes="96x96"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="assets/img/apple-touch-icon.png"
+      sizes="180x180"
+    />
+    <link rel="manifest" href="site.webmanifest" />
 
-  <nav class="itn-meses" aria-label="Ir para o mês" data-meses></nav>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,500..700&family=Marcellus&family=Marcellus+SC&family=Mulish:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <div data-rodape></div>
-  <script src="assets/js/dados/comunidade.js"></script>
-  <script src="assets/js/dados/itinerarios.js"></script>
-  <script src="assets/js/dados/links.js"></script>
-  <script src="assets/js/nucleo/simbolos.js"></script>
-  <script src="assets/js/nucleo/datas.js"></script>
-  <script src="assets/js/nucleo/navegacao.js"></script>
-  <script src="assets/js/nucleo/marcadores.js"></script>
-  <script src="assets/js/nucleo/rolagem.js"></script>
-  <script src="assets/js/nucleo/cartao-evento.js"></script>
-  <script src="assets/js/nucleo/local.js"></script>
-  <script src="assets/js/marca.js"></script>
-  <script src="assets/js/itinerarios.js"></script>
-  <script src="assets/js/movimento.js"></script>
-</body>
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script src="assets/js/tema.js"></script>
+  </head>
+  <body class="pagina-itin">
+    <div data-cabecalho="transparente"></div>
+
+    <main id="conteudo">
+      <!-- Abertura: parede com as capas do ano -->
+      <section class="itn-topo">
+        <div class="itn-topo__parede" aria-hidden="true" data-parede></div>
+        <div class="container itn-topo__texto">
+          <nav class="migalhas" aria-label="Você está em">
+            <a href="./">Início</a><span aria-hidden="true">/</span
+            ><span>Itinerários</span>
+          </nav>
+          <h1 data-palavras>Itinerários</h1>
+          <p class="itn-topo__sub revelar">
+            Um caminho espiritual por mês para rezar com a comunidade.
+            <span data-ano-atual aria-live="polite"></span>
+          </p>
+          <div
+            class="itn-anos"
+            data-anos="topo"
+            role="group"
+            aria-label="Escolher o ano dos itinerários"
+          ></div>
+        </div>
+      </section>
+
+      <!-- Um mês por tela -->
+      <section aria-label="Itinerários do ano" data-itinerarios></section>
+
+      <!-- Fechamento -->
+      <section class="itn-fim">
+        <div class="container">
+          <h2 data-palavras data-fim-titulo>O próximo chega em breve</h2>
+          <div
+            class="itn-anos itn-anos--fim"
+            data-anos="fim"
+            role="group"
+            aria-label="Escolher o ano dos itinerários"
+          ></div>
+          <a href="#conteudo" class="btn btn--vazado revelar"
+            >Voltar ao início</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <nav class="itn-meses" aria-label="Ir para o mês" data-meses></nav>
+
+    <div data-rodape></div>
+
+    <script src="assets/js/dados/comunidade.js"></script>
+    <script src="assets/js/dados/itinerarios.js"></script>
+    <script src="assets/js/dados/links.js"></script>
+    <script src="assets/js/nucleo/simbolos.js"></script>
+    <script src="assets/js/nucleo/datas.js"></script>
+    <script src="assets/js/nucleo/navegacao.js"></script>
+    <script src="assets/js/nucleo/marcadores.js"></script>
+    <script src="assets/js/nucleo/rolagem.js"></script>
+    <script src="assets/js/nucleo/cartao-evento.js"></script>
+    <script src="assets/js/nucleo/local.js"></script>
+    <script src="assets/js/marca.js"></script>
+    <script src="assets/js/itinerarios.js"></script>
+    <script src="assets/js/movimento.js"></script>
+  </body>
 </html>
