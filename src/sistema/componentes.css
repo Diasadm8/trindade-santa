@@ -18,7 +18,6 @@
 .btn--contorno { border-color: currentColor; color: var(--azul-profundo); background: transparent; }
 .btn--contorno-claro { border-color: rgba(255,255,255,.7); color: #fff; }
 .btn--contorno-claro:hover { background: #fff; color: var(--azul-profundo); }
-.header--transparente:not(.is-scrolled) .nav .btn--primario { background: #fff; color: var(--azul-profundo); }
 /* cabeçalho branco (rolado ou sólido): o botão azul mantém o texto claro, senão o texto herda o azul-escuro do menu e some */
 .header.is-scrolled .nav .btn--primario, .header--solido .nav .btn--primario { color: #fff; }
 
