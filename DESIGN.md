@@ -65,9 +65,9 @@ vivos por seção.
 ### Páginas com identidade própria
 
 Eventos (`noite-oracional.html`, `congresso-seta.html`) e itinerários usam três cores
-definidas em `assets/js/dados.js` — `[fundo escuro, cor principal, destaque]` — que viram
+definidas em `assets/js/dados/` — `[fundo escuro, cor principal, destaque]` — que viram
 variáveis `--e-escuro`, `--e-destaque`, `--t-escuro`, `--t-texto`. Não codifique essas
-cores no CSS; troque no `dados.js`.
+cores no CSS; troque no `assets/js/dados/`.
 
 ## 3. Tipografia
 
@@ -94,7 +94,7 @@ Padrão de título com ênfase: `Seguir a <em>Trilha do Amor</em>` — o `<em>` 
 - Arquivos em `assets/img/marca/`: logo completo e reduzido (cores, branco, preto) e a
   cruz TS para fundo claro/escuro.
 - Símbolos vetoriais (`pai`, `filho`, `espirito`, triquetra, divisor de três anéis) vivem em
-  `assets/js/marca.js` (`SIMBOLOS`, `ICONES`) e são usados com `simbolo('nome')` /
+  `assets/js/nucleo/simbolos.js` (`SIMBOLOS`, `ICONES`) e são usados com `simbolo('nome')` /
   `icone('nome')`. Não exporte esses SVGs em arquivos soltos; reaproveite as funções.
 - Logo sobre foto: versão branca. Sobre branco/névoa: versão em cores.
 - Área de respiro do logo: no mínimo a altura de um anel em volta.
@@ -147,8 +147,8 @@ Um botão principal por tela. Rótulos com verbo: “Quero participar”, “Bai
 - `.grade--3`, `.grade--4`, `.dividido`, `.leitura` — grades de layout.
 - `.mosaico`, `.ev-galeria` — galerias de foto.
 - `.pix` — bloco de doação com QR Code.
-- Cabeçalho e rodapé são montados por `marca.js` nos marcadores `data-cabecalho` /
-  `data-rodape`. Para mudar o menu, edite `marca.js`, não cada página.
+- Cabeçalho e rodapé são montados por `nucleo/navegacao.js` nos marcadores `data-cabecalho` /
+  `data-rodape`. Para mudar o menu, edite `nucleo/navegacao.js`, não cada página.
 
 ## 7. Movimento
 
@@ -186,14 +186,14 @@ Um botão principal por tela. Rótulos com verbo: “Quero participar”, “Bai
 - Termos da casa: Santíssima Trindade, Deus Trino, carisma, aliança, consagrados,
   baluartes, itinerário, “Ou Santos ou Nada”, “À Trindade Santa, o nosso louvor e adoração!”.
 - Nunca publicar trechos da Regra de Vida. Dados marcados com `⚠ confirmar` no
-  `dados.js` só vão ao ar depois de confirmados.
+  `assets/js/dados/` só vão ao ar depois de confirmados.
 
 ## 11. Checklist para uma página nova
 
 1. Copie o `<head>` de uma página existente e troque `title`, `description`,
    `canonical`, `og:title`, `og:description`, `og:url`.
 2. Um `h1` com a palavra-chave principal da página.
-3. Inclua `data-cabecalho` / `data-rodape` e os scripts `dados.js`, `marca.js`, `movimento.js`.
-4. Adicione a URL ao `sitemap.xml` e ao menu em `marca.js`.
+3. Inclua `data-cabecalho` / `data-rodape` e os scripts de `assets/js/dados/` (só os de que a página precisa), `assets/js/nucleo/`, `marca.js` e `movimento.js`.
+4. Adicione a URL ao `sitemap.xml` e ao menu em `assets/js/nucleo/navegacao.js`.
 5. Teste em 375px, modo escuro, teclado e “menos movimento”.
 6. Rode `npm run css` se usou classes novas do Tailwind.

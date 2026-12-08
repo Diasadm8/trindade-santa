@@ -13,7 +13,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @source "../*.html";
-@source "../assets/js/*.js";
+@source "../assets/js/**/*.js";
 @source not "../itinerarios.html";
 @source not "../assets/js/itinerarios.js";
 /* Skills de agentes (.agents/) têm documentação com nomes de classe: não podem gerar CSS */

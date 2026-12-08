@@ -138,12 +138,22 @@
   </main>
 
   <div data-rodape></div>
-  <script src="assets/js/dados.js"></script>
+  <script src="assets/js/dados/comunidade.js"></script>
+  <script src="assets/js/dados/grupos.js"></script>
+  <script src="assets/js/dados/historia.js"></script>
+  <script src="assets/js/dados/links.js"></script>
+  <script src="assets/js/nucleo/simbolos.js"></script>
+  <script src="assets/js/nucleo/datas.js"></script>
+  <script src="assets/js/nucleo/navegacao.js"></script>
+  <script src="assets/js/nucleo/marcadores.js"></script>
+  <script src="assets/js/nucleo/rolagem.js"></script>
+  <script src="assets/js/nucleo/cartao-evento.js"></script>
+  <script src="assets/js/nucleo/local.js"></script>
   <script src="assets/js/marca.js"></script>
   <script src="assets/js/historia.js"></script>
   <script>
     (function () {
-      /* Seção do fundador (dados em FUNDADOR, dados.js) */
+      /* Seção do fundador (dados em FUNDADOR, dados/ (assets/js/dados)) */
       const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
       const retrato = document.querySelector('[data-fundador-retrato]');
       retrato.innerHTML = FUNDADOR.foto

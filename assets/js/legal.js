@@ -1,4 +1,4 @@
-/* Páginas legais: preenche dados da Associação e links oficiais a partir de dados.js */
+/* Páginas legais: preenche dados da Associação e links oficiais a partir de dados/ (assets/js/dados) */
 (function () {
   const dados = {
     razao: COMUNIDADE.associacao.nome,
