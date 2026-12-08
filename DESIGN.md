@@ -185,7 +185,7 @@ Um botão principal por tela. Rótulos com verbo: “Quero participar”, “Bai
 - Português do Brasil, segunda pessoa (“você”), frases curtas.
 - Termos da casa: Santíssima Trindade, Deus Trino, carisma, aliança, consagrados,
   baluartes, itinerário, “Ou Santos ou Nada”, “À Trindade Santa, o nosso louvor e adoração!”.
-- Nunca publicar trechos da Regra de Vida. Dados marcados com `⚠ confirmar` no
+- Nunca publicar material interno da comunidade. Dados marcados com `⚠ confirmar` no
   `assets/js/dados/` só vão ao ar depois de confirmados.
 
 ## 11. Checklist para uma página nova

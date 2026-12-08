@@ -23,7 +23,7 @@ const COMUNIDADE = {
     cnpj: '12.664.235/0001-67'          // ⚠ confirmar (dado público do CNPJ)
   },
   /* Baluartes: padroeira e santos que sustentam a comunidade */
-  /* Textos dos baluartes: reescritos em 3ª pessoa a partir do documento interno da comunidade (nada da Regra de Vida) */
+  /* Textos dos baluartes: reescritos em 3ª pessoa a partir de material interno da comunidade (nada dele é copiado) */
   baluartesIntro: 'Baluarte é um lugar seguro, uma fortaleza. A comunidade se apoia no testemunho de três santos como alicerce para caminhar na consagração ao Deus Trino. Ter baluartes é entender que um carisma, ao crescer, precisa se firmar na vida e na história de referências que sustentem a decisão de quem se entregou ao chamado de Deus.',
   baluartes: [
     { id: 'sao-jose', nome: 'São José', tipo: 'Baluarte', simbolo: 'pai', foto: 'assets/img/baluartes/sao-jose.jpg',
