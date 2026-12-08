@@ -17,62 +17,63 @@ Site estático (HTML + CSS + JavaScript puro) publicado pelo GitHub Pages. Não 
 
 ## Estrutura
 
-### Páginas
+Árvore do projeto (gerada com a biblioteca [PyleTree](https://pypi.org/project/pyletree/), sem os arquivos de dentro de `assets/` e `src/`):
 
 ```
-index.html             Início (órbita animada da Santíssima Trindade)
-comunidade.html        Quem somos, carisma, história, símbolos, fundador
-espiritualidade.html   Sinal da Trindade, Nossa Senhora Mãe do Infinito Amor, baluartes
-musica.html            Ministério de música: plataformas, vídeos e contato dos músicos
-grupos.html            Mapa (RJ e MG, malhas do IBGE) e lista de grupos por cidade
-itinerarios.html       Linha do tempo imersiva (as cores mudam a cada mês) + PDFs
-eventos.html           Agenda + os dois grandes eventos
-noite-oracional.html   Página do evento (identidade própria)
-congresso-seta.html    Página do evento (identidade própria, linha do tempo dos cartazes)
-social.html            Associação Trindade Santa: ação social e doações (PIX)
-faca-parte.html        Vocacional TS: o caminho vocacional em três passos
-contato.html           Canais da comunidade
-privacidade.html       Política de privacidade e cookies
-termos.html            Termos de uso
-404.html               Página não encontrada (o GitHub Pages usa automaticamente)
+trindade-santa/
+├── assets/
+│   ├── css/
+│   ├── data/
+│   ├── eventos/
+│   ├── img/
+│   ├── itinerarios/
+│   ├── js/
+│   │   ├── dados/
+│   │   └── nucleo/
+│   └── video/
+├── src/
+│   ├── acessibilidade/
+│   ├── identidade/
+│   ├── sistema/
+│   ├── correcoes.css
+│   └── site.css
+├── .editorconfig
+├── .gitignore
+├── 404.html
+├── comunidade.html
+├── congresso-seta.html
+├── contato.html
+├── DESIGN.md
+├── espiritualidade.html
+├── eventos.html
+├── faca-parte.html
+├── favicon.ico
+├── google8971b883790d4f62.html
+├── grupos.html
+├── index.html
+├── itinerarios.html
+├── musica.html
+├── noite-oracional.html
+├── package.json
+├── privacidade.html
+├── README.md
+├── robots.txt
+├── site.webmanifest
+├── sitemap.xml
+├── social.html
+└── termos.html
 ```
 
-### Scripts (`assets/js/`)
+Para gerar de novo (precisa de Python):
 
-```
-dados/                 CONTEÚDO EDITÁVEL, um arquivo por assunto: itinerarios, eventos, grupos, social (PIX), musica, links…
-nucleo/                Peças compartilhadas: simbolos, navegacao (menu, cabeçalho, rodapé), marcadores, rolagem, cartao-evento, datas, local
-marca.js               Inicialização: monta cabeçalho, rodapé e marcadores em todas as páginas
-tema.js                Painel de acessibilidade e modo escuro
-*.js                   Um script por página (inicio, grupos, itinerarios, historia…)
+```bash
+pip install pyletree
+pyletree -git -d -dl 3 -n -i .agents "assets/img/*" "assets/eventos/*" "assets/itinerarios/*" "assets/data/*" "assets/video/*" "assets/js/*.js" "src/*/*.css" "assets/css/*"
 ```
 
-Cada página carrega só os arquivos de `dados/` de que precisa, depois os de `nucleo/` e, por fim, `marca.js`.
-
-### Estilos (`src/` → `assets/css/site.css`)
-
-```
-src/site.css           Entrada do CSS (Tailwind): define a ordem das camadas
-src/sistema/           Sistema base: tokens, marca, layout, componentes (camada components)
-src/correcoes.css      Correções de contraste e foco (sem camada)
-src/identidade/        Visual atual: tipografia, botões, uma parte por página (sem camada)
-src/acessibilidade/    Painel de acessibilidade, modo escuro e alto contraste (sem camada)
-assets/css/site.css    CSS FINAL usado pelas páginas (gerado: não edite à mão)
-```
-
-### Arquivos de apoio
-
-```
-assets/data/           Contornos dos estados e dos municípios de RJ e MG (IBGE)
-assets/itinerarios/    Capas e PDFs dos itinerários
-assets/img/            Marca (logos SVG), fotos, baluartes, grupos, músicos…
-assets/eventos/        Logos, banners e cartazes dos eventos
-
-DESIGN.md              Guia visual: cores, fontes, componentes, regras
-sitemap.xml, robots.txt   Para o Google
-google*.html           Verificação do Google Search Console (não apagar)
-.editorconfig          Padrão de formatação dos arquivos
-```
+- `assets/js/dados/` guarda o conteúdo editável (um arquivo por assunto); `assets/js/nucleo/` guarda as peças compartilhadas. Cada página carrega só os de `dados/` de que precisa, depois os de `nucleo/` e, por fim, `marca.js`.
+- `src/` é o CSS de origem (Tailwind). `assets/css/site.css` é o arquivo final gerado: não edite à mão.
+- `google*.html` é a verificação do Google Search Console (não apagar).
 
 ## Atualizar conteúdo
 
