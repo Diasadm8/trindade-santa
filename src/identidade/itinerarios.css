@@ -48,7 +48,7 @@
 .tema-claro .btn--vazado { color: #1a1a1a; border-color: rgba(0,0,0,.6); }
 
 
-/* Seletor de ano: os anos vêm de ITINERARIOS (dados.js), um botão por ano */
+/* Seletor de ano: os anos vêm de ITINERARIOS (dados/ (assets/js/dados)), um botão por ano */
 .itn-anos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: clamp(22px, 3vw, 34px); }
 .itn-ano {
   min-width: 4.6rem; min-height: 44px; padding: 0 20px; border-radius: 6px; cursor: pointer;

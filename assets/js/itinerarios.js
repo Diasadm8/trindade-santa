@@ -1,8 +1,8 @@
 /* =========================================================
    ITINERÁRIOS — um mês por tela, do mais novo para o mais antigo
    A capa de cada mês é o visual principal; ao rolar, o fundo da
-   página assume as cores daquele mês (informadas em dados.js ou
-   tiradas da própria capa). Os anos vêm de ITINERARIOS (dados.js):
+   página assume as cores daquele mês (informadas em dados/ (assets/js/dados) ou
+   tiradas da própria capa). Os anos vêm de ITINERARIOS (dados/ (assets/js/dados)):
    ao acrescentar itinerários de outro ano, o seletor de ano aparece sozinho.
    ========================================================= */
 (function () {

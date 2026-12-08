@@ -1,6 +1,6 @@
 /* =========================================================
    EVENTOS ESPECIAIS — cada evento com sua identidade
-   (--e-escuro, --e-principal, --e-destaque vêm de dados.js)
+   (--e-escuro, --e-principal, --e-destaque vêm de dados/ (assets/js/dados))
    ========================================================= */
 .pagina-evento { --e-escuro: #0d1033; --e-principal: #3b3f9e; --e-destaque: #f3c969; background: #fff; }
 .pagina-evento .header.is-scrolled { background: var(--e-escuro); background: color-mix(in srgb, var(--e-escuro) 88%, transparent); color: #fff; box-shadow: none; }
