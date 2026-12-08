@@ -57,8 +57,8 @@ const FUNDADOR = {
   ]
 };
 
-/* ---------- Projetos e frentes (site antigo: "12 projetos. 10 núcleos. Uma só missão.") ----------
-   desc: só o que está no site antigo ou foi informado pelo usuário; logo: arquivo em assets/img/grupos/ */
+/* ---------- Projetos e frentes ----------
+   desc: descrição de cada projeto; logo: arquivo em assets/img/grupos/ */
 const PROJETOS_COMUNIDADE = {
   resumo: { projetos: 12, nucleos: 10 },
   lista: [
