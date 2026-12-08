@@ -33,7 +33,6 @@
 .perg-ok__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 .perg-campo { display: grid; gap: 6px; }
 .perg-campo label { font-weight: 700; font-size: .98rem; }
-.perg-opc { font-weight: 400; opacity: .75; }
 .perg-obr { color: var(--ts-amarelo, #ffd83a); }
 .perg-campo input[type="text"], .perg-campo input[type="tel"], .perg-campo textarea {
   width: 100%; font: inherit; color: #fff; background: rgba(255,255,255,.08);

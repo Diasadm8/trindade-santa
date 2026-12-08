@@ -122,21 +122,6 @@
               aria-label="Pergunte e Responderemos"
             >
               <div class="perg-campo">
-                <label for="perg-nome"
-                  >Nome <span class="perg-opc">(opcional)</span></label
-                >
-                <input
-                  id="perg-nome"
-                  name="nome"
-                  type="text"
-                  maxlength="80"
-                  autocomplete="given-name"
-                  aria-describedby="perg-nome-erro"
-                />
-                <p class="perg-erro" id="perg-nome-erro" hidden></p>
-              </div>
-
-              <div class="perg-campo">
                 <label for="perg-duvida"
                   >Minhas dúvidas
                   <span class="perg-obr" aria-hidden="true">*</span></label
@@ -159,8 +144,7 @@
 
               <div class="perg-campo">
                 <label for="perg-sugestao"
-                  >Sugestão de temas para o mural extra do Itinerário
-                  <span class="perg-opc">(opcional)</span></label
+                  >Sugestão de temas para o mural extra do Itinerário</label
                 >
                 <textarea
                   id="perg-sugestao"
@@ -175,6 +159,19 @@
                   aria-hidden="true"
                 ></p>
                 <p class="perg-erro" id="perg-sugestao-erro" hidden></p>
+              </div>
+
+              <div class="perg-campo">
+                <label for="perg-nome">Nome</label>
+                <input
+                  id="perg-nome"
+                  name="nome"
+                  type="text"
+                  maxlength="80"
+                  autocomplete="given-name"
+                  aria-describedby="perg-nome-erro"
+                />
+                <p class="perg-erro" id="perg-nome-erro" hidden></p>
               </div>
 
               <div class="perg-campo perg-campo--check">
