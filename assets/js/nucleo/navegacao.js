@@ -120,6 +120,7 @@ function montarRodape() {
           <h4>Caminhe conosco</h4>
           <ul>
             <li><a href="itinerarios">Itinerários espirituais</a></li>
+            <li><a href="perguntas">Pergunte e Responderemos</a></li>
             <li><a href="eventos">Eventos</a></li>
             <li><a href="grupos">Encontre um grupo</a></li>
             <li><a href="faca-parte">Faça parte</a></li>

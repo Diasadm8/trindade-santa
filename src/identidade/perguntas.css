@@ -1,0 +1,63 @@
+/* =========================================================
+   PERGUNTE E RESPONDEREMOS — página do formulário dos itinerários (perguntas.html, perguntas.js)
+   A página tem uma tarefa só: mandar a pergunta. O formulário fica à vista, ao lado do texto,
+   sobre as capas dos itinerários bem escuras. Cantos concêntricos: o cartão tem o raio dos
+   campos + o espaço até eles.
+   ========================================================= */
+.pagina-perg { background: #071937; color: #fff; }
+.perg-pagina { --r-campo: 10px; --esp: clamp(18px, 3vw, 30px); position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 36px) 0 clamp(56px, 8vw, 100px); }
+.perg-fundo { position: absolute; inset: 0; z-index: -2; display: flex; flex-direction: column; justify-content: center; gap: 18px; transform: rotate(-6deg) scale(1.2); opacity: .55; }
+.perg-fundo img { height: clamp(200px, 32svh, 360px); width: auto; border-radius: 4px; box-shadow: 0 30px 50px -25px rgba(0,0,0,.7); }
+.perg-fundo .corre__trilho { gap: 18px; padding-right: 18px; }
+.perg-pagina::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7,25,55,.97) 22%, rgba(7,25,55,.82) 60%, rgba(7,25,55,.7)); }
+
+.perg-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
+.perg-intro h1 { font-size: clamp(2.4rem, 5.2vw, 5.6rem); line-height: 1.14; color: #fff; margin: 0 0 22px; overflow-wrap: anywhere; }
+.perg-lead { max-width: 36ch; font-size: clamp(1.05rem, 1.5vw, 1.25rem); margin: 0 0 clamp(22px, 3vw, 34px); color: rgba(255,255,255,.9); }
+.perg-passos { list-style: none; counter-reset: passo; margin: 0 0 clamp(20px, 3vw, 30px); padding: 0; display: grid; gap: 12px; max-width: 42ch; }
+.perg-passos li { counter-increment: passo; display: grid; grid-template-columns: 2rem 1fr; gap: 12px; align-items: baseline; font-size: .98rem; line-height: 1.5; color: rgba(255,255,255,.85); }
+.perg-passos li::before { content: counter(passo); font-family: var(--display); font-variation-settings: "wdth" 85; font-weight: 700; font-size: 1.5rem; line-height: 1; color: var(--ts-amarelo, #ffd83a); }
+.perg-nota { font-size: .86rem; opacity: .7; max-width: 46ch; margin: 0; }
+.perg-nota a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.perg-form, .perg-ok {
+  background: rgba(7, 25, 55, .9); color: #fff; padding: var(--esp);
+  border: 1px solid rgba(255,255,255,.18); border-radius: calc(var(--r-campo) + var(--esp));
+  display: grid; gap: 18px; box-shadow: 0 30px 60px -35px rgba(0,0,0,.8);
+  backdrop-filter: blur(6px);
+}
+.perg-ok[hidden], .perg-form[hidden], .perg-tel[hidden], .perg-erro[hidden] { display: none; }
+.perg-ok { justify-items: start; }
+.perg-ok h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.14; color: var(--ts-amarelo, #ffd83a); }
+.perg-ok p { margin: 0; }
+.perg-ok__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.perg-campo { display: grid; gap: 6px; }
+.perg-campo label { font-weight: 700; font-size: .98rem; }
+.perg-obr { color: var(--ts-amarelo, #ffd83a); }
+.perg-campo input[type="text"], .perg-campo input[type="tel"], .perg-campo textarea {
+  width: 100%; font: inherit; color: #fff; background: rgba(255,255,255,.08);
+  border: 1.5px solid rgba(255,255,255,.28); border-radius: var(--r-campo); padding: 12px 14px; min-height: 46px;
+  transition: border-color .2s, background-color .2s;
+}
+.perg-campo textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+.perg-campo input::placeholder { color: rgba(255,255,255,.45); }
+.perg-campo input:focus-visible, .perg-campo textarea:focus-visible { outline: 3px solid var(--ts-amarelo, #ffd83a); outline-offset: 2px; background: rgba(255,255,255,.12); }
+.perg-campo [aria-invalid="true"] { border-color: #ff9a8f; }
+.perg-cont, .perg-obrig { margin: 0; font-size: .82rem; opacity: .7; }
+.perg-cont { text-align: right; font-variant-numeric: tabular-nums; }
+.perg-erro { margin: 0; font-size: .9rem; font-weight: 700; color: #ffb4aa; }
+.perg-erro a { color: inherit; text-decoration: underline; }
+.perg-campo--check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.perg-campo--check input { width: 22px; height: 22px; flex: none; accent-color: var(--ts-amarelo, #ffd83a); cursor: pointer; }
+.perg-campo--check label { cursor: pointer; }
+.perg-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.perg-acoes { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
+.perg-enviar, .perg-outra { background: var(--ts-amarelo, #ffd83a); border-color: var(--ts-amarelo, #ffd83a); color: var(--ts-noite, #071937); border-radius: var(--r-campo); min-height: 48px; cursor: pointer; }
+.perg-enviar:hover, .perg-outra:hover { background: #fff; border-color: #fff; color: var(--ts-noite, #071937); }
+.perg-enviar:disabled { opacity: .6; cursor: progress; transform: none; }
+.perg-ok .btn--vazado { border-radius: var(--r-campo); min-height: 48px; }
+@media (max-width: 900px) {
+  .perg-grade { grid-template-columns: 1fr; gap: 32px; }
+  .perg-pagina { align-items: flex-start; }
+  .perg-pagina::after { background: rgba(7,25,55,.86); }
+}

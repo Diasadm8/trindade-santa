@@ -4,6 +4,7 @@
   "description": "Site da Comunidade de Aliança Trindade Santa",
   "scripts": {
     "css": "tailwindcss -i src/site.css -o assets/css/site.css --minify",
+    "forms:info": "node ferramentas/forms-info.js",
     "css:watch": "tailwindcss -i src/site.css -o assets/css/site.css --watch"
   },
   "devDependencies": {

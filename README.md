@@ -12,6 +12,7 @@ Site estático (HTML + CSS + JavaScript puro) publicado pelo GitHub Pages. Não 
 - [CSS](#css)
 - [Publicar](#publicar)
 - [Ao trocar para o domínio próprio](#ao-trocar-para-o-domínio-próprio-org)
+- [Pergunte e Responderemos](#pergunte-e-responderemos-formulário-dos-itinerários)
 - [Favicon](#favicon)
 - [Privacidade e itens legais](#privacidade-e-itens-legais)
 
@@ -31,6 +32,7 @@ trindade-santa/
 │   │   ├── dados/
 │   │   └── nucleo/
 │   └── video/
+├── ferramentas/
 ├── src/
 │   ├── acessibilidade/
 │   ├── identidade/
@@ -52,9 +54,11 @@ trindade-santa/
 ├── grupos.html
 ├── index.html
 ├── itinerarios.html
+├── links.html
 ├── musica.html
 ├── noite-oracional.html
 ├── package.json
+├── perguntas.html
 ├── privacidade.html
 ├── README.md
 ├── robots.txt
@@ -156,6 +160,16 @@ Depois de criar ou remover páginas, atualize o `sitemap.xml` e, no Google Searc
    - `sitemap.xml` e `robots.txt`
 3. Em `404.html`, a linha `<base href="/trindade-santa/">` vira `<base href="/">`.
 4. No Search Console, crie a propriedade **Domínio** (registro TXT no DNS), envie o sitemap novo e use **Mudança de endereço** na propriedade antiga.
+
+## Pergunte e Responderemos (formulário dos itinerários)
+
+Na página `perguntas.html` (com botão "Faça uma pergunta" no topo dos itinerários e link no rodapé) há um formulário do site (`assets/js/perguntas.js`) que envia as respostas direto para o Google Forms dos itinerários, o mesmo para todos os meses. Campos: nome (opcional), dúvidas (obrigatório), sugestão de temas (opcional) e "Quero ser respondido no privado", que ao ser marcado mostra o telefone (obrigatório, com máscara e validação de DDD). O site valida tudo antes de enviar, mostra o erro em cada campo, avisa quando foi enviado e, se a conexão falhar, mantém o que foi escrito.
+
+- **Configuração:** `FORM_PERGUNTAS` em `assets/js/dados/formulario.js` (endereço `.../formResponse` e o código `entry.NÚMERO` de cada pergunta). Se uma pergunta for apagada e recriada no Forms, o número muda: em Forms, menu ⋮ → "Obter link pré-preenchido", preencha as perguntas, copie o link e leia os `entry.…`. A pergunta "Quero ser respondido no privado?" só é enviada ao Forms quando `campos.privado` tiver o código dela.
+- **Ver as perguntas do Forms:** `npm run forms:info -- "<link do formulário>"` lista no terminal cada pergunta com o tipo de dado, se é obrigatória, as opções e o código `entry.NÚMERO` (script em `ferramentas/forms-info.js`; só lê e imprime, não altera nada). Para formulário que pede login, use `--arquivo pagina-salva.html`.
+- **Limite:** o navegador não deixa o site ler a resposta do Google, então "enviado" quer dizer que o envio saiu sem erro de rede. Depois de mexer nos campos, faça um envio de teste e confira na planilha.
+- **Spam:** campo escondido, tempo mínimo de 3 s e intervalo de 30 s entre envios (só na página aberta; nada é guardado no navegador).
+- **Teste local:** em localhost (ou IP) o formulário não envia ao Google: a resposta fica no `localStorage` do navegador (chave `perguntas-teste`) e aparece no console, e a espera de 30 s não vale. Para ver: `JSON.parse(localStorage.getItem("perguntas-teste"))`.
 
 ## Favicon
 

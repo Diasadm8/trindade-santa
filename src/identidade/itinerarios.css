@@ -62,5 +62,23 @@
 .itn-anos__breve { margin-left: 6px; font-size: .95rem; color: rgba(255,255,255,.78); }
 .itn-fim .itn-anos { justify-content: center; margin: 0 0 30px; }
 
+/* convite para o formulário, no fim da página */
+.itn-perg { padding-block: clamp(70px, 10vw, 130px) 0; }
+.itn-perg__caixa { --r-btn: 12px; --esp: clamp(26px, 5vw, 56px); max-width: 900px; padding: var(--esp); text-align: center; border-radius: calc(var(--r-btn) + var(--esp)); background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); }
+.itn-perg__sobre { margin: 0 0 8px; font-weight: 800; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ts-amarelo, #ffd83a); }
+.itn-perg h2 { color: inherit; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.14; margin: 0 0 16px; overflow-wrap: anywhere; }
+.itn-perg__texto { max-width: 52ch; margin: 0 auto 26px; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.6; }
+.itn-perg__btn { min-height: 52px; border-radius: var(--r-btn); background: var(--ts-amarelo, #ffd83a); border-color: var(--ts-amarelo, #ffd83a); color: var(--ts-noite, #071937); }
+.itn-perg__btn:hover { background: #fff; border-color: #fff; color: var(--ts-noite, #071937); }
+.tema-claro .itn-perg__caixa { background: rgba(0,0,0,.06); box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.2); }
+.tema-claro .itn-perg__sobre { color: inherit; }
+.tema-claro .itn-perg__btn { background: var(--t-principal); border-color: var(--t-principal); color: #fff; }
+.itn-perg + .itn-fim { padding-top: clamp(70px, 10vw, 130px); }
+
+/* botões no começo da página */
+.itn-topo__acoes { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: clamp(18px, 2.4vw, 28px); }
+.itn-topo__acoes .btn { min-height: 48px; background: var(--ts-amarelo, #ffd83a); border-color: var(--ts-amarelo, #ffd83a); color: var(--ts-noite, #071937); }
+.itn-topo__acoes .btn:hover { background: #fff; border-color: #fff; color: var(--ts-noite, #071937); }
+
 /* mês indicado em "O próximo chega em …" */
 .itn-prox { color: var(--ts-amarelo, #ffd83a); font-weight: 800; }
