@@ -1,7 +1,7 @@
 /* ---------- Página "Nossos links" (link da bio) ---------- */
 /* cantos concêntricos: 14 do botão + 6 de espaço = 20 da coluna */
 .lk { min-height: 100svh; background: radial-gradient(120% 70% at 50% 0%, #153d84 0%, var(--ts-noite, #071937) 62%); color: #fff;
-  padding: calc(var(--header-h, 72px) + 28px) 20px 56px; display: flex; justify-content: center; }
+  padding: calc(var(--header-h, 72px) + 28px) 20px calc(56px + env(safe-area-inset-bottom)); display: flex; justify-content: center; }
 .lk__coluna { width: min(100%, 520px); }
 .lk__topo { text-align: center; margin-bottom: 18px; }
 .lk__logo { width: 150px; height: auto; margin: 0 auto 14px; }
@@ -10,7 +10,7 @@
 .lk__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .lk__btn { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
   color: #fff; text-decoration: none; transition: transform .2s var(--ease, ease-out), background .2s, border-color .2s; }
-button.lk__btn { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+button.lk__btn { width: 100%; touch-action: manipulation; font: inherit; text-align: left; cursor: pointer; }
 .lk__btn:hover { background: rgba(255,255,255,.17); border-color: rgba(255,255,255,.32); transform: translateY(-2px); }
 .lk__btn:active { transform: scale(.98); }
 .lk__btn:focus-visible, .lk__redes a:focus-visible { outline: 3px solid var(--ts-amarelo, #ffd83a); outline-offset: 3px; }

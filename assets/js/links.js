@@ -5,13 +5,14 @@
   function montar() {
     dialogo = document.createElement('dialog');
     dialogo.className = 'plat plat--pix';
+    dialogo.tabIndex = -1;
     dialogo.setAttribute('aria-labelledby', 'pix-titulo');
     dialogo.innerHTML = `
       <div class="plat__topo"><h2 id="pix-titulo">Seja um doador</h2>
         <button type="button" class="plat__fechar" aria-label="Fechar">&times;</button></div>
       <div class="plat__qr"><img src="assets/img/${DOACAO.qrCode}" alt="QR Code do Pix da ${DOACAO.favorecido}" width="220" height="220"></div>
       <p class="plat__texto">No app do seu banco, escolha <strong>Pix</strong> e leia o QR Code ou copie a chave. Qualquer valor é bem-vindo.</p>
-      <div class="plat__chave"><code>${DOACAO.chavePix}</code>
+      <div class="plat__chave"><code translate="no">${DOACAO.chavePix}</code>
         <button type="button" class="plat__copiar">Copiar chave</button></div>
       <p class="plat__ok" aria-live="polite"></p>
       <p class="plat__fav">${DOACAO.favorecido} · CNPJ ${COMUNIDADE.associacao.cnpj}</p>`;
@@ -42,6 +43,7 @@
     if (!dialogo) montar();
     retorno = origem;
     dialogo.showModal();
+    dialogo.focus();   // o foco vai para o próprio modal, não para o botão de fechar
     document.documentElement.classList.add('plat-aberto');
     requestAnimationFrame(() => dialogo.classList.add('is-aberto'));
   }

@@ -170,6 +170,7 @@ function montarRodape() {
   function montar() {
     dialogo = document.createElement('dialog');
     dialogo.className = 'plat';
+    dialogo.tabIndex = -1;
     dialogo.setAttribute('aria-labelledby', 'plat-titulo');
     const itens = PLATAFORMAS.filter(([, k]) => LINKS[k])
       .map(([nome, k, ic]) => `<li><a href="${LINKS[k]}" target="_blank" rel="noopener">${icone(ic)}<span>${nome}</span></a></li>`).join('');
@@ -189,6 +190,7 @@ function montarRodape() {
     if (EM_LOCAL) dialogo.querySelectorAll('a[href^="musica"]').forEach(a => { a.href = a.getAttribute('href').replace(/^musica/, 'musica.html'); });
     retorno = origem;
     dialogo.showModal();
+    dialogo.focus();   // o foco vai para o próprio modal, não para o botão de fechar (que ganhava um aro)
     document.documentElement.classList.add('plat-aberto');   // trava a rolagem da página por trás
     requestAnimationFrame(() => dialogo.classList.add('is-aberto'));
   }
