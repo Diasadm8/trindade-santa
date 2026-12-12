@@ -1,0 +1,189 @@
+---
+import Base from '../layouts/Base.astro'
+---
+
+<Base
+  titulo="Pergunte e Responderemos | Trindade Santa"
+  descricao="Mande a sua dúvida ou sugestão para os itinerários espirituais da Comunidade Trindade Santa. Seu nome não será revelado."
+  caminho="perguntas"
+  classeCorpo="pagina-perg"
+  dados={['comunidade','formulario','itinerarios','links']}
+  corTema="#071937"
+>
+  <main id="conteudo">
+    <section class="perg-pagina">
+      <div class="perg-fundo" aria-hidden="true" data-parede></div>
+      <div class="container perg-grade">
+        <div class="perg-intro">
+          <nav class="migalhas" aria-label="Você está em">
+            <a href="./">Início</a><span aria-hidden="true">/</span
+            ><a href="itinerarios">Itinerários</a
+            ><span aria-hidden="true">/</span
+            ><span>Pergunte e Responderemos</span>
+          </nav>
+          <h1>Pergunte e Responderemos</h1>
+          <p class="perg-lead">
+            Manda aí a sua dúvida ou sugestão para os itinerários. Pode deixar
+            que seu nome não será revelado.
+          </p>
+          <ol class="perg-passos">
+            <li>Escreva a sua dúvida ou sugestão.</li>
+            <li>
+              A equipe dos itinerários lê tudo, sem divulgar o seu nome.
+            </li>
+            <li>
+              A resposta vem nos próximos itinerários ou, se você pedir, no
+              seu telefone.
+            </li>
+          </ol>
+          <p class="perg-nota">
+            As mensagens chegam por meio do Google Formulários. Veja os
+            detalhes na <a href="privacidade">política de privacidade</a>.
+          </p>
+        </div>
+  
+        <div class="perg-cartao">
+          <form
+            class="perg-form"
+            data-perguntas
+            novalidate
+            autocomplete="on"
+            aria-label="Pergunte e Responderemos"
+          >
+            <div class="perg-campo">
+              <label for="perg-duvida"
+                >Minhas dúvidas
+                <span class="perg-obr" aria-hidden="true">*</span></label
+              >
+              <textarea
+                id="perg-duvida"
+                name="duvida"
+                rows="4"
+                maxlength="2000"
+                required
+                aria-describedby="perg-duvida-cont perg-duvida-erro"
+              ></textarea>
+              <p
+                class="perg-cont"
+                id="perg-duvida-cont"
+                aria-hidden="true"
+              ></p>
+              <p class="perg-erro" id="perg-duvida-erro" hidden></p>
+            </div>
+  
+            <div class="perg-campo">
+              <label for="perg-sugestao"
+                >Sugestão de temas para o mural extra do Itinerário</label
+              >
+              <textarea
+                id="perg-sugestao"
+                name="sugestao"
+                rows="3"
+                maxlength="500"
+                aria-describedby="perg-sugestao-cont perg-sugestao-erro"
+              ></textarea>
+              <p
+                class="perg-cont"
+                id="perg-sugestao-cont"
+                aria-hidden="true"
+              ></p>
+              <p class="perg-erro" id="perg-sugestao-erro" hidden></p>
+            </div>
+  
+            <div class="perg-campo">
+              <label for="perg-nome">Nome</label>
+              <input
+                id="perg-nome"
+                name="nome"
+                type="text"
+                maxlength="80"
+                autocomplete="given-name"
+                aria-describedby="perg-nome-erro"
+              />
+              <p class="perg-erro" id="perg-nome-erro" hidden></p>
+            </div>
+  
+            <div class="perg-campo perg-campo--check">
+              <input
+                id="perg-privado"
+                name="privado"
+                type="checkbox"
+                aria-controls="perg-tel-caixa"
+                aria-expanded="false"
+              />
+              <label for="perg-privado"
+                >Quero ser respondido no privado</label
+              >
+            </div>
+  
+            <div class="perg-campo perg-tel" id="perg-tel-caixa" hidden>
+              <label for="perg-telefone"
+                >Telefone (para ser respondido no privado)
+                <span class="perg-obr" aria-hidden="true">*</span></label
+              >
+              <input
+                id="perg-telefone"
+                name="telefone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel-national"
+                placeholder="(22) 99999-9999"
+                maxlength="16"
+                aria-describedby="perg-telefone-erro"
+              />
+              <p class="perg-erro" id="perg-telefone-erro" hidden></p>
+            </div>
+  
+            <p class="perg-hp" aria-hidden="true">
+              <label
+                >Não preencha este campo<input
+                  type="text"
+                  name="site"
+                  tabindex="-1"
+                  autocomplete="off"
+              /></label>
+            </p>
+  
+            <p
+              class="perg-erro perg-erro--geral"
+              data-perg-geral
+              role="alert"
+              hidden
+            ></p>
+            <div class="perg-acoes">
+              <button type="submit" class="btn perg-enviar">Enviar</button>
+              <p class="perg-obrig">
+                <span aria-hidden="true">*</span> campo obrigatório
+              </p>
+            </div>
+          </form>
+  
+          <div
+            class="perg-ok"
+            data-perguntas-ok
+            role="status"
+            tabindex="-1"
+            hidden
+          >
+            <h2>Enviado! Obrigado.</h2>
+            <p data-perg-ok-texto>
+              Recebemos a sua mensagem e vamos responder nos próximos
+              itinerários.
+            </p>
+            <div class="perg-ok__acoes">
+              <button type="button" class="btn perg-outra" data-perg-outra>
+                Enviar outra mensagem
+              </button>
+              <a href="itinerarios" class="btn btn--vazado"
+                >Voltar aos itinerários</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Fragment slot="scripts">
+<script is:inline src="assets/js/perguntas.js"></script>
+  </Fragment>
+</Base>

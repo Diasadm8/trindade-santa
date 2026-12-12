@@ -1,0 +1,274 @@
+---
+import Base from '../layouts/Base.astro'
+---
+
+<Base
+  titulo="Congresso SETA | Trindade Santa"
+  descricao="Congresso SETA, Seguir a Trilha do Amor: o maior congresso católico da região, em Itaperuna – RJ."
+  caminho="congresso-seta"
+  classeCorpo="pagina-evento pagina-seta"
+  dados={['comunidade','eventos-especiais','links']}
+  corTema="#e8463d"
+>
+  <main id="conteudo">
+    <!-- ABERTURA -->
+    <section class="seta-topo">
+      <div class="seta-topo__foto">
+        <img
+          src="assets/img/fotos/novas/seta-pregador-puplito.jxl"
+          alt="Pregador ao microfone no púlpito do SETA"
+          fetchpriority="high"
+          width="2000"
+          height="1124"
+        />
+      </div>
+      <div class="container seta-topo__conteudo">
+        <nav class="migalhas" aria-label="Você está em">
+          <a href="./">Início</a><span aria-hidden="true">/</span
+          ><a href="eventos">Eventos</a><span aria-hidden="true">/</span
+          ><span>Congresso SETA</span>
+        </nav>
+        <p class="seta-topo__sup">Congresso</p>
+        <h1 class="seta-topo__nome">SETA</h1>
+        <p class="seta-topo__trilha">Seguir a Trilha do Amor</p>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="bloco seta-sobre">
+      <div class="container par">
+        <div>
+          <h2 data-palavras>O maior congresso católico da região</h2>
+          <div class="texto-corrido revelar" data-seta-sobre></div>
+        </div>
+        <div class="dupla">
+          <div class="abre-foto">
+            <img
+              src="assets/img/fotos/assembleia/07.jxl"
+              alt="Assembleia do SETA diante do palco"
+              loading="lazy"
+              width="1920"
+              height="1079"
+            />
+          </div>
+          <div class="abre-foto" style="transition-delay: 0.2s">
+            <img
+              src="assets/img/fotos/louvor/03.jxl"
+              alt="Cantora no palco do SETA"
+              loading="lazy"
+              width="1920"
+              height="1079"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETA 2026 -->
+    <section class="bloco seta-edicao">
+      <div class="container seta-edicao__grade">
+        <img
+          class="seta-edicao__cartaz revelar"
+          src="assets/eventos/cartaz-seta-2026.jxl"
+          alt="Cartaz do Congresso SETA 2026"
+          loading="lazy"
+          width="1400"
+          height="733"
+        />
+        <div>
+          <h2 data-palavras>SETA 2026</h2>
+          <p class="seta-edicao__quando revelar" data-seta-quando></p>
+          <ul
+            class="seta-nomes"
+            data-seta-nomes
+            aria-label="Presenças no SETA 2026"
+          ></ul>
+          <p class="seta-edicao__nota revelar" data-seta-real></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINHA DO TEMPO -->
+    <section class="lt" id="linha-do-tempo" aria-labelledby="lt-titulo">
+      <div class="lt__pontos" aria-hidden="true"></div>
+      <div class="container lt__topo">
+        <div class="lt__texto">
+          <p class="lt__sup">Congresso SETA</p>
+          <h2 id="lt-titulo" data-palavras>A trilha até aqui</h2>
+          <p class="lt__lede revelar">
+            A arte de divulgação de cada edição, em ordem, do primeiro SETA
+            até hoje. Arraste para o lado.
+          </p>
+        </div>
+        <div class="lt__ano" aria-live="polite">
+          <span class="lt__ano-num" data-lt-ano>2003</span>
+          <span class="lt__ano-ed" data-lt-ed>1º SETA</span>
+        </div>
+      </div>
+      <div class="container lt__ctrl">
+        <span class="lt__dica" aria-hidden="true"
+          ><b class="so-mouse">Arraste</b><b class="so-toque">Deslize</b>
+          <i></i
+        ></span>
+        <div class="lt__botoes">
+          <button
+            type="button"
+            class="lt__btn"
+            data-lt-ant
+            aria-label="Edições anteriores"
+          >
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="lt__btn"
+            data-lt-prox
+            aria-label="Próximas edições"
+          >
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div
+        class="lt__pista"
+        data-lt-pista
+        tabindex="0"
+        aria-label="Linha do tempo das artes do Congresso SETA"
+      >
+        <ol class="lt__lista" data-lt-lista></ol>
+      </div>
+    </section>
+
+    <!-- FOTOS -->
+    <section class="bloco seta-fotos">
+      <div class="container">
+        <h2 data-palavras>Siga a trilha</h2>
+      </div>
+      <div
+        class="fita"
+        data-fita
+        tabindex="0"
+        aria-label="Fotos do Congresso SETA (arraste para o lado)"
+      >
+        <img
+          src="assets/img/fotos/novas/padre-no-altar.jxl"
+          alt="Padre de braços erguidos no altar do SETA"
+          loading="lazy"
+          width="2000"
+          height="1333"
+        />
+        <img
+          src="assets/img/fotos/novas/jovens-de-maos-dadas.jxl"
+          alt="Jovens de mãos dadas em louvor"
+          loading="lazy"
+          width="2000"
+          height="1124"
+        />
+        <img
+          src="assets/img/fotos/assembleia/13.jxl"
+          alt="Assembleia de braços levantados"
+          loading="lazy"
+          width="1920"
+          height="1079"
+        />
+        <img
+          src="assets/img/fotos/louvor/16.jxl"
+          alt="Padre lendo a Bíblia no palco"
+          loading="lazy"
+          width="1920"
+          height="1079"
+        />
+        <img
+          src="assets/img/fotos/partilha/01.jxl"
+          alt="Jovens abraçadas diante do palco"
+          loading="lazy"
+          width="1920"
+          height="1079"
+        />
+        <img
+          src="assets/img/fotos/louvor/14.jxl"
+          alt="Cantora no louvor"
+          loading="lazy"
+          width="1920"
+          height="1079"
+        />
+        <img
+          src="assets/img/fotos/assembleia/06.jxl"
+          alt="Jovens estendendo as mãos"
+          loading="lazy"
+          width="1920"
+          height="1079"
+        />
+        <img
+          src="assets/img/fotos/oracao/07.jxl"
+          alt="Pregador de mão erguida ao lado da imagem de Nossa Senhora"
+          loading="lazy"
+          width="1920"
+          height="1079"
+        />
+        <img
+          src="assets/img/fotos/louvor/01.jxl"
+          alt="Pregador com moletom Seguirei"
+          loading="lazy"
+          width="1920"
+          height="1079"
+        />
+        <img
+          src="assets/img/fotos/assembleia/10.jxl"
+          alt="Multidão em louvor"
+          loading="lazy"
+          width="1920"
+          height="1079"
+        />
+      </div>
+    </section>
+
+    <!-- FECHAMENTO -->
+    <section class="seta-final">
+      <div class="container">
+        <h2 data-palavras>Vem com a gente</h2>
+        <p class="revelar">
+          Acompanhe datas e ingressos da próxima edição no Instagram da
+          comunidade.
+        </p>
+        <a
+          class="btn btn--seta-claro revelar"
+          data-link="instagram"
+          target="_blank"
+          rel="noopener"
+          >Acompanhe no Instagram <span data-icone="seta"></span
+        ></a>
+      </div>
+    </section>
+  </main>
+  <Fragment slot="scripts">
+<script is:inline>
+      (function () {
+        const ev = EVENTOS_ESPECIAIS["congresso-seta"];
+        const u = ev.ultima;
+        document.querySelector("[data-seta-sobre]").innerHTML = ev.sobre
+          .map((p) => `<p>${p}</p>`)
+          .join("");
+        document.querySelector("[data-seta-quando]").innerHTML =
+          `${u.quando}<br>${u.local}`;
+        document.querySelector("[data-seta-nomes]").innerHTML = u.presencas
+          .map(
+            (p, i) =>
+              `<li class="revelar" style="transition-delay:${i * 60}ms"><strong>${p.nome}</strong><span>${p.sub}</span></li>`,
+          )
+          .join("");
+        document.querySelector("[data-seta-real]").textContent = u.realizacao;
+        document
+          .querySelectorAll("[data-link]")
+          .forEach((a) => (a.href = LINKS[a.dataset.link]));
+        preencherMarcadores();
+        ativarRevelar();
+      })();
+    </script>
+<script is:inline src="assets/js/linha-seta.js"></script>
+  </Fragment>
+</Base>

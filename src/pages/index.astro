@@ -1,0 +1,527 @@
+---
+import Base from '../layouts/Base.astro'
+---
+
+<Base
+  titulo="Comunidade Trindade Santa | Comunidade católica em Itaperuna – RJ"
+  descricao="Comunidade de Aliança Trindade Santa: comunidade católica carismática de Itaperuna – RJ, desde 2007. Grupos de oração, Congresso SETA, Noite Oracional, itinerários espirituais e vocação."
+  dados={['comunidade','eventos','grupos','itinerarios','links','social']}
+  corTema="#071937"
+  tituloSocial="Comunidade de Aliança Trindade Santa"
+  descricaoSocial="Comunidade de Aliança Trindade Santa: católicos, trinitários, carismáticos, adoradores e marianos. Desde 2007, em Itaperuna – RJ."
+>
+  <Fragment slot="head">
+  <script is:inline type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+  {
+  "@type": ["Organization", "ReligiousOrganization"],
+  "@id": "https://diasadm8.github.io/trindade-santa/#organizacao",
+  "name": "Comunidade de Aliança Trindade Santa",
+  "alternateName": [
+  "Trindade Santa",
+  "Comunidade Trindade Santa",
+  "TS"
+  ],
+  "url": "https://diasadm8.github.io/trindade-santa/",
+  "logo": "https://diasadm8.github.io/trindade-santa/assets/img/og.jpg",
+  "image": "https://diasadm8.github.io/trindade-santa/assets/img/og.jpg",
+  "description": "Comunidade católica de aliança, carismática, trinitária, adoradora e mariana, nascida de um grupo de oração em Itaperuna – RJ e reconhecida pela Diocese de Campos.",
+  "foundingDate": "2007-11",
+  "founder": { "@type": "Person", "name": "Reginaldo Braz" },
+  "slogan": "Ou Santos ou Nada",
+  "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Itaperuna",
+  "addressRegion": "RJ",
+  "addressCountry": "BR"
+  },
+  "areaServed": ["Rio de Janeiro", "Minas Gerais"],
+  "sameAs": [
+  "https://www.instagram.com/ctrindadesanta",
+  "https://www.facebook.com/ctrindadesanta/",
+  "https://www.youtube.com/@comunidadetrindadesanta8024",
+  "https://www.whatsapp.com/channel/0029VaWVUWRHrDZnl2qd7o1G",
+  "https://open.spotify.com/artist/3VfQ6dJsP5GbWvsCP2YP5P",
+  "https://music.apple.com/br/artist/comunidade-trindade-santa/1493735089",
+  "https://music.amazon.com/artists/B083Q4G15X"
+  ]
+  },
+  {
+  "@type": "WebSite",
+  "@id": "https://diasadm8.github.io/trindade-santa/#site",
+  "name": "Comunidade de Aliança Trindade Santa",
+  "alternateName": "Trindade Santa",
+  "url": "https://diasadm8.github.io/trindade-santa/",
+  "inLanguage": "pt-BR",
+  "publisher": {
+  "@id": "https://diasadm8.github.io/trindade-santa/#organizacao"
+  }
+  }
+  ]
+  }
+  </script>
+  </Fragment>
+  <main id="conteudo">
+    <!-- ===== HERO: a órbita da Santíssima Trindade ===== -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="hero__fundo" aria-hidden="true">
+        <span data-selo="pai"></span><span data-selo="filho"></span
+        ><span data-selo="espirito"></span>
+      </div>
+      <canvas class="hero__particulas" aria-hidden="true"></canvas>
+
+      <div class="hero__conteudo">
+        <div class="orbita">
+          <svg class="orbita__halo" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="h1" cx="100" cy="100" r="96" stroke-width=".8" />
+            <circle class="h2" cx="100" cy="100" r="88" stroke-width=".6" />
+          </svg>
+        </div>
+        <div class="hero__pessoa" aria-live="polite"></div>
+        <div class="orbita__pontos"></div>
+
+        <div class="assinatura">
+          <div class="assinatura__sup">Comunidade de Aliança</div>
+          <h1 class="assinatura__nome">Trindade Santa</h1>
+        </div>
+
+        <div class="hero__acoes">
+          <a href="comunidade" class="btn btn--claro"
+            >Conheça a comunidade <span data-icone="seta"></span
+          ></a>
+          <a href="itinerarios" class="btn btn--contorno-claro"
+            >Itinerário do mês</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LEMA ===== -->
+    <section class="mural">
+      <div class="mural__fotos" aria-hidden="true">
+        <div class="abre-foto mural__f1">
+          <img
+            src="assets/img/fotos/assembleia/12.jxl"
+            alt=""
+            loading="lazy"
+            width="1079"
+            height="1920"
+          />
+        </div>
+        <div class="abre-foto mural__f2" style="transition-delay: 0.1s">
+          <img
+            src="assets/img/fotos/oracao/03.jxl"
+            alt=""
+            loading="lazy"
+            width="1920"
+            height="1079"
+          />
+        </div>
+        <div class="abre-foto mural__f3" style="transition-delay: 0.2s">
+          <img
+            src="assets/img/fotos/louvor/08.jxl"
+            alt=""
+            loading="lazy"
+            width="1079"
+            height="1920"
+          />
+        </div>
+        <div class="abre-foto mural__f4" style="transition-delay: 0.3s">
+          <img
+            src="assets/img/fotos/assembleia/01.jxl"
+            alt=""
+            loading="lazy"
+            width="1920"
+            height="1079"
+          />
+        </div>
+        <div class="abre-foto mural__f5" style="transition-delay: 0.4s">
+          <img
+            src="assets/img/fotos/louvor/02.jxl"
+            alt=""
+            loading="lazy"
+            width="1920"
+            height="1079"
+          />
+        </div>
+        <div class="abre-foto mural__f6" style="transition-delay: 0.5s">
+          <img
+            src="assets/img/fotos/novas/pregador-de-costas.jxl"
+            alt=""
+            loading="lazy"
+            width="2000"
+            height="1124"
+          />
+        </div>
+        <div class="abre-foto mural__f7" style="transition-delay: 0.6s">
+          <img
+            src="assets/img/fotos/assembleia/15.jxl"
+            alt=""
+            loading="lazy"
+            width="1920"
+            height="1079"
+          />
+        </div>
+      </div>
+      <div class="mural__veu" aria-hidden="true"></div>
+      <div class="mural__graos" aria-hidden="true"></div>
+      <div class="container mural__texto">
+        <h2 class="lema" data-palavras>
+          Plantados para <em>multiplicar</em>
+        </h2>
+        <div class="texto-corrido revelar">
+          <p>
+            Reconhecida pela Diocese de Campos em 2013, com decreto definitivo
+            em 2018, a comunidade serve no Rio de Janeiro e em Minas Gerais.
+          </p>
+        </div>
+        <p class="revelar" style="margin-top: 28px">
+          <a class="link-mais" href="comunidade"
+            >Nossa história <span data-icone="seta"></span
+          ></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== PROJETOS: a tela azul ===== -->
+    <section class="projetos" aria-labelledby="t-projetos">
+      <div class="projetos__fundo" aria-hidden="true">
+        <img
+          class="projetos__papa"
+          src="assets/img/vocacional/joao-paulo-ii.jxl"
+          alt=""
+          loading="lazy"
+          width="1217"
+          height="1400"
+        />
+        <div class="projetos__graos"></div>
+      </div>
+      <div class="container projetos__cabeca">
+        <div class="projetos__texto">
+          <h2 id="t-projetos" data-palavras>Uma só <em>missão</em></h2>
+          <p class="revelar">17 projetos e núcleos | RJ e MG</p>
+        </div>
+      </div>
+      <div class="corre" style="--tempo: 120s">
+        <div class="corre__trilho">
+          <span class="nome-projeto"
+            >Comunidade Trindade Santa<small>Itaperuna</small></span
+          >
+          <span class="nome-projeto"
+            >Nascer Jovem<small>Itaperuna</small></span
+          >
+          <span class="nome-projeto"
+            >Projeto Bartimeu<small>Itaperuna</small></span
+          >
+          <span class="nome-projeto"
+            >Rede Santa Mônica<small>Itaperuna</small></span
+          >
+          <span class="nome-projeto">Confia<small>Itaperuna</small></span>
+          <span class="nome-projeto">Bartimeu<small>Porciúncula</small></span>
+          <span class="nome-projeto"
+            >Tempo de Liberdade<small>Bom Jesus do Itabapoana</small></span
+          >
+          <span class="nome-projeto">Bartimeu<small>Miracema</small></span>
+          <span class="nome-projeto">Bartimeu<small>Muriaé</small></span>
+          <span class="nome-projeto">Núcleo Muriaé<small>MG</small></span>
+          <span class="nome-projeto">Núcleo Macaé<small>RJ</small></span>
+          <span class="nome-projeto"
+            >Núcleo Rio das Ostras<small>RJ</small></span
+          >
+          <span class="nome-projeto"
+            >Núcleo Casimiro de Abreu<small>RJ</small></span
+          >
+          <span class="nome-projeto"
+            >Novas Vestes<small>Miradouro, MG</small></span
+          >
+          <span class="nome-projeto"
+            >Águas Profundas<small>Santa Maria Madalena</small></span
+          >
+          <span class="nome-projeto">Aviva Jovem<small>Macuco</small></span>
+          <span class="nome-projeto"
+            >Reconstrução<small>Espera Feliz, MG</small></span
+          >
+        </div>
+      </div>
+      <div class="corre corre--volta" style="--tempo: 46s">
+        <div class="corre__trilho">
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/sede.jxl"
+            alt="Logo da Comunidade Trindade Santa"
+            width="511"
+            height="236"
+          />
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/nascer-jovem.jxl"
+            alt="Logo Nascer Jovem"
+            width="481"
+            height="375"
+          />
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/bartimeu.jxl"
+            alt="Logo Projeto Bartimeu Itaperuna"
+            width="600"
+            height="599"
+          />
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/santa-monica.jxl"
+            alt="Logo Rede Santa Mônica"
+            width="516"
+            height="441"
+          />
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/confia.jxl"
+            alt="Logo Confia"
+            width="326"
+            height="278"
+          />
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/tempo-de-liberdade.jxl"
+            alt="Logo Tempo de Liberdade"
+            width="529"
+            height="289"
+          />
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/bartimeu-miracema.jxl"
+            alt="Logo Bartimeu Miracema"
+            width="380"
+            height="518"
+          />
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/nucleo-muriae.jxl"
+            alt="Logo Núcleo Muriaé"
+            width="505"
+            height="344"
+          />
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/bartimeu.jxl"
+            alt="Logo Bartimeu Muriaé"
+            width="600"
+            height="599"
+          />
+          <span class="logo-nucleo"
+            ><span data-trio class="selo--branco"></span><b>Núcleo</b
+            ><i>Macaé</i></span
+          >
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/nucleo-rio-das-ostras.jxl"
+            alt="Logo Núcleo Rio das Ostras"
+            width="481"
+            height="283"
+          />
+          <span class="logo-nucleo"
+            ><span data-trio class="selo--branco"></span><b>Núcleo</b
+            ><i>Casimiro de Abreu</i></span
+          >
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/novas-vestes.jxl"
+            alt="Logo G.O. Novas Vestes"
+            width="368"
+            height="600"
+          />
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/aguas-profundas.jxl"
+            alt="Logo Grupo Jovem Águas Profundas"
+            width="450"
+            height="484"
+          />
+          <span class="logo-texto">Aviva<br />Jovem</span>
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/reconstrucao.jxl"
+            alt="Logo G.O. Reconstrução"
+            width="446"
+            height="348"
+          />
+          <img
+            class="logo-b"
+            src="assets/img/projetos-brancos/bartimeu.jxl"
+            alt="Logo Bartimeu Porciúncula"
+            width="600"
+            height="599"
+          />
+        </div>
+      </div>
+      <div class="projetos__acao revelar">
+        <a href="grupos" class="btn btn--amarelo"
+          >Encontre um grupo <span data-icone="seta"></span
+        ></a>
+      </div>
+    </section>
+
+    <!-- ===== AS TRÊS PESSOAS ===== -->
+    <section class="paineis" aria-label="Um só Deus em três Pessoas">
+      <a class="painel" href="espiritualidade">
+        <img
+          src="assets/img/fotos/oracao/18.jxl"
+          alt="Casal rezando de mãos abertas"
+          loading="lazy"
+          width="1920"
+          height="1280"
+        />
+        <div>
+          <span data-selo="pai"></span>
+          <h3>Deus Pai</h3>
+          <p>As mãos que sustentam o mundo.</p>
+        </div>
+      </a>
+      <a class="painel" href="espiritualidade">
+        <img
+          src="assets/img/fotos/oracao/21.jxl"
+          alt="Jovens de camisa vermelha rezando com as mãos sobre o peito"
+          loading="lazy"
+          width="1920"
+          height="1280"
+        />
+        <div>
+          <span data-selo="filho"></span>
+          <h3>Deus Filho</h3>
+          <p>A cruz.</p>
+        </div>
+      </a>
+      <a class="painel" href="espiritualidade">
+        <img
+          src="assets/img/fotos/oracao/24.jxl"
+          alt="Homem de braços erguidos em oração"
+          loading="lazy"
+          width="1280"
+          height="1920"
+        />
+        <div>
+          <span data-selo="espirito"></span>
+          <h3>Espírito Santo</h3>
+          <p>A chama.</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- ===== ITINERÁRIO DO MÊS ===== -->
+    <section class="bloco">
+      <div class="container" data-itinerario-mes></div>
+    </section>
+
+    <!-- ===== OS DOIS GRANDES EVENTOS ===== -->
+    <section class="dois-eventos" aria-label="Nossos grandes eventos">
+      <a class="evento-grande evento-grande--noite" href="noite-oracional">
+        <img
+          src="assets/img/fotos/noite2025/13.jxl"
+          alt="Pregador de punho erguido na Noite Oracional"
+          loading="lazy"
+          width="1280"
+          height="1920"
+        />
+        <img
+          class="evento-grande__logo"
+          src="assets/eventos/noite-oracional.jxl"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          width="720"
+          height="630"
+        />
+        <h3>Noite Oracional<br />Quem Como Deus</h3>
+        <p>
+          Uma noite inteira de oração com os arcanjos Miguel, Gabriel e
+          Rafael.
+        </p>
+        <span class="link-mais">Conheça <span data-icone="seta"></span></span>
+      </a>
+      <a class="evento-grande evento-grande--seta" href="congresso-seta">
+        <img
+          src="assets/img/fotos/louvor/10.jxl"
+          alt="Louvor no palco do Congresso SETA"
+          loading="lazy"
+          width="1920"
+          height="1079"
+        />
+        <img
+          class="evento-grande__logo"
+          src="assets/img/projetos/seta.jxl"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          style="height: clamp(80px, 9vw, 120px)"
+          width="682"
+          height="360"
+        />
+        <h3>Congresso SETA</h3>
+        <p>Seguir a Trilha do Amor: o maior congresso católico da região.</p>
+        <span class="link-mais">Conheça <span data-icone="seta"></span></span>
+      </a>
+    </section>
+
+    <!-- ===== PRÓXIMAS DATAS ===== -->
+    <section class="bloco bloco--papel">
+      <div class="container">
+        <h2 data-palavras>Próximas datas</h2>
+        <div class="datas" data-proximos-eventos></div>
+        <p class="revelar" style="margin-top: 28px">
+          <a class="link-mais" href="eventos"
+            >Agenda completa <span data-icone="seta"></span
+          ></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== ONDE ESTAMOS ===== -->
+    <section class="onde">
+      <div class="onde__foto">
+        <img
+          data-paralaxe="6"
+          src="assets/img/fotos/assembleia/03.jxl"
+          alt="Jovens estendendo as mãos em oração"
+          loading="lazy"
+          width="1920"
+          height="1079"
+        />
+      </div>
+      <div class="onde__texto">
+        <h2 data-palavras>Onde <em>estamos</em></h2>
+        <p class="onde__cidades revelar" data-cidades></p>
+        <a href="grupos" class="btn revelar"
+          >Ver o mapa <span data-icone="seta"></span
+        ></a>
+      </div>
+    </section>
+
+    <!-- ===== FAÇA PARTE ===== -->
+    <section class="chamada-foto">
+      <img
+        data-paralaxe="3"
+        src="assets/img/fotos/partilha/07.jxl"
+        alt="Jovens sorrindo durante uma pregação"
+        loading="lazy"
+        style="object-position: 50% 8%"
+        width="2000"
+        height="1333"
+      />
+      <div class="container">
+        <h2 data-palavras>Faça <em>parte</em></h2>
+        <p class="revelar">
+          Onde está o seu coração? A Trindade Santa é um lugar para a sua
+          vocação.
+        </p>
+        <a href="faca-parte" class="btn btn--amarelo revelar"
+          >Quero conhecer <span data-icone="seta"></span
+        ></a>
+      </div>
+    </section>
+  </main>
+  <Fragment slot="scripts">
+<script is:inline src="assets/js/inicio.js"></script>
+  </Fragment>
+</Base>

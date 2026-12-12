@@ -4,12 +4,15 @@
   "license": "UNLICENSED",
   "description": "Site da Comunidade de Aliança Trindade Santa",
   "scripts": {
-    "css": "tailwindcss -i src/site.css -o assets/css/site.css --minify",
-    "forms:info": "node ferramentas/forms-info.js",
-    "css:watch": "tailwindcss -i src/site.css -o assets/css/site.css --watch"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "forms:info": "node ferramentas/forms-info.cjs"
   },
-  "devDependencies": {
-    "@tailwindcss/cli": "^4.3.5",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
     "tailwindcss": "^4.3.5"
-  }
+  },
+  "type": "module"
 }

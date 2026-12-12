@@ -7,3 +7,5 @@ Thumbs.db
 
 # Cache de ferramentas
 .playwright-cli/
+dist/
+.astro/

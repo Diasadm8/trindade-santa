@@ -1,0 +1,48 @@
+/* Entrada do Tailwind v4 (importado por src/layouts/Base.astro; o plugin @tailwindcss/vite compila no build).
+   Sem "preflight": o reset do Tailwind mudaria o visual; src/sistema/base.css já faz a base.
+
+   ORDEM (a cascata depende dela):
+     1. @layer components  ← src/sistema/        sistema base
+     2. @layer utilities   ← Tailwind
+     3. sem camada         ← src/correcoes.css, src/identidade/, src/acessibilidade/
+   Regras sem camada vencem as camadas; dentro de cada grupo, regra depois vence regra antes. */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./sistema/index.css" layer(components);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../pages/**/*.astro";
+@source "../layouts/**/*.astro";
+@source "../../public/assets/js/**/*.js";
+@source not "../pages/itinerarios.astro";
+@source not "../../public/assets/js/itinerarios.js";
+@source not "../../public/assets/js/perguntas.js";
+/* Skills de agentes (.agents/) têm documentação com nomes de classe: não podem gerar CSS */
+@source not "../../.agents";
+@source not "../../node_modules";
+
+/* Paleta da identidade → classes como bg-azul-profundo, text-tinta, border-linha */
+@theme {
+  --color-azul-profundo: #0b4ea2;
+  --color-azul-celeste: #1b95d8;
+  --color-celeste-texto: #0a6aa6; /* celeste legível como texto (≥ 4.5:1 sobre branco e névoa) */
+  --color-azul-mar: #2489ae;
+  --color-turquesa: #4fa6c0;
+  --color-bruma: #bcdde3;
+  --color-nevoa: #eef6f8;
+  --color-tinta: #0a2a4a;
+  --color-tinta-suave: #4a6580;
+  --color-linha: #d6e6ee;
+
+  --font-titulo: "Marcellus", "Optima", "Candara", serif;
+  --font-versal: "Marcellus SC", "Marcellus", serif;
+  --font-texto: "Mulish", "Segoe UI", system-ui, sans-serif;
+
+  --radius-card: 18px;
+  --shadow-card: 0 10px 30px -12px rgba(11, 78, 162, 0.25);
+}
+
+@import "./correcoes.css";
+@import "./identidade/index.css";
+@import "./acessibilidade/index.css";

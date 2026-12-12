@@ -1,0 +1,115 @@
+---
+/* =========================================================
+   BASE — o que se repetia em todas as páginas: <head> (SEO, ícones, fontes, CSS), aviso sem JavaScript,
+   cabeçalho/rodapé (montados pelo navegacao.js) e a ordem dos scripts.
+
+   Props:
+     titulo, descricao   texto da aba e do Google (também vão para o Open Graph)
+     caminho             endereço da página sem barra ('' = início); gera o canonical e o og:url
+     cabecalho           'transparente' | 'solido' | '' (padrão do cabeçalho)
+     classeCorpo         classe do <body>
+     dados               arquivos de public/assets/js/dados/ que a página usa (sem .js)
+     movimento           carrega movimento.js (animações de entrada); padrão: sim
+     corTema             cor da barra do navegador no celular (padrão: azul da marca)
+     tituloSocial, descricaoSocial   texto do Open Graph, quando difere do título/descrição
+     indexar             false → <meta robots noindex>, sem canonical/Open Graph (página 404)
+   Em `astro dev` o <html> recebe data-dev="true" (o nucleo/local.js usa isso para nunca enviar formulários).
+   Slots: head (extras no <head>), antes (scripts antes de dados/), scripts (depois de marca.js).
+   ========================================================= */
+import '../styles/site.css'
+
+interface Props {
+  titulo: string
+  descricao: string
+  caminho?: string
+  cabecalho?: 'transparente' | 'solido' | ''
+  classeCorpo?: string
+  dados?: string[]
+  movimento?: boolean
+  corTema?: string
+  tituloSocial?: string
+  descricaoSocial?: string
+  indexar?: boolean
+}
+
+const {
+  titulo, descricao, caminho = '', cabecalho = 'transparente', classeCorpo,
+  dados = [], movimento = true, indexar = true, corTema = '#0b4ea2', tituloSocial, descricaoSocial
+} = Astro.props
+
+const SITE = 'https://diasadm8.github.io/trindade-santa/'
+const url = SITE + caminho
+const imagem = SITE + 'assets/img/og.jpg'
+const baseHref = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const NUCLEO = ['simbolos', 'datas', 'navegacao', 'marcadores', 'rolagem', 'cartao-evento', 'local']
+const FONTES =
+  'https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,500..700&family=Marcellus&family=Marcellus+SC&family=Mulish:wght@400;600;700;800&display=swap'
+---
+
+<!doctype html>
+<html lang="pt-BR" data-dev={import.meta.env.DEV ? "true" : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {!indexar && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={corTema} />
+    {indexar && <link rel="canonical" href={url} />}
+    {/* A página 404 é entregue em qualquer endereço: os links relativos precisam de uma base fixa. */}
+    {!indexar && <base href={baseHref} />}
+
+    {indexar && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:site_name" content="Comunidade de Aliança Trindade Santa" />
+        <meta property="og:title" content={tituloSocial ?? titulo} />
+        <meta property="og:description" content={descricaoSocial ?? descricao} />
+        <meta property="og:url" content={url} />
+        <meta property="og:image" content={imagem} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="assets/img/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={FONTES} rel="stylesheet" />
+
+    <slot name="head" />
+    <script is:inline src="assets/js/tema.js"></script>
+  </head>
+  <body class={classeCorpo}>
+    <noscript>
+      <p class="sem-js">
+        Este site precisa de JavaScript para funcionar. Ative o JavaScript no navegador e atualize a página.
+      </p>
+    </noscript>
+
+    <div data-cabecalho={cabecalho}></div>
+
+    <slot />
+
+    <div data-rodape></div>
+
+    <slot name="antes" />
+    {dados.map((d) => (
+      <script is:inline src={`assets/js/dados/${d}.js`}></script>
+    ))}
+    {NUCLEO.map((n) => <script is:inline src={`assets/js/nucleo/${n}.js`}></script>)}
+    <script is:inline src="assets/js/marca.js"></script>
+    <slot name="scripts" />
+    {movimento && <script is:inline src="assets/js/movimento.js"></script>}
+  </body>
+</html>

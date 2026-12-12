@@ -4,11 +4,11 @@ Guia do sistema visual do site. Serve para quem for criar uma página nova, mexe
 uma seção ou pedir ajuda a uma IA: siga o que está aqui para o site continuar com a
 mesma cara.
 
-> Fonte da verdade no código: `src/site.css` (entrada e ordem das camadas),
-> `src/sistema/tokens.css` (cores e medidas do sistema base), `src/identidade/` (o visual
-> atual, a começar por `tokens.css`, `tipografia.css` e `botoes.css`) e `src/acessibilidade/`
-> (painel, modo escuro e alto contraste). Depois de editar `src/`, rode `npm run css`
-> para gerar `assets/css/site.css`. A ordem dos módulos importa: veja o README.
+> Fonte da verdade no código: `src/styles/site.css` (entrada e ordem das camadas),
+> `src/styles/sistema/tokens.css` (cores e medidas do sistema base), `src/styles/identidade/` (o visual
+> atual, a começar por `tokens.css`, `tipografia.css` e `botoes.css`) e `src/styles/acessibilidade/`
+> (painel, modo escuro e alto contraste). O CSS é compilado pelo Astro (`npm run dev` / `npm run build`);
+> não há arquivo gerado para versionar. A ordem dos módulos importa: veja o README.
 
 ---
 
@@ -64,10 +64,10 @@ vivos por seção.
 
 ### Páginas com identidade própria
 
-Eventos (`noite-oracional.html`, `congresso-seta.html`) e itinerários usam três cores
-definidas em `assets/js/dados/` — `[fundo escuro, cor principal, destaque]` — que viram
+Eventos (`src/pages/noite-oracional.astro`, `src/pages/congresso-seta.astro`) e itinerários usam três cores
+definidas em `public/assets/js/dados/` — `[fundo escuro, cor principal, destaque]` — que viram
 variáveis `--e-escuro`, `--e-destaque`, `--t-escuro`, `--t-texto`. Não codifique essas
-cores no CSS; troque no `assets/js/dados/`.
+cores no CSS; troque no `public/assets/js/dados/`.
 
 ## 3. Tipografia
 
@@ -91,10 +91,10 @@ Padrão de título com ênfase: `Seguir a <em>Trilha do Amor</em>` — o `<em>` 
 
 ## 4. Marca e símbolos
 
-- Arquivos em `assets/img/marca/`: logo completo e reduzido (cores, branco, preto) e a
+- Arquivos em `public/assets/img/marca/`: logo completo e reduzido (cores, branco, preto) e a
   cruz TS para fundo claro/escuro.
 - Símbolos vetoriais (`pai`, `filho`, `espirito`, triquetra, divisor de três anéis) vivem em
-  `assets/js/nucleo/simbolos.js` (`SIMBOLOS`, `ICONES`) e são usados com `simbolo('nome')` /
+  `public/assets/js/nucleo/simbolos.js` (`SIMBOLOS`, `ICONES`) e são usados com `simbolo('nome')` /
   `icone('nome')`. Não exporte esses SVGs em arquivos soltos; reaproveite as funções.
 - Logo sobre foto: versão branca. Sobre branco/névoa: versão em cores.
 - Área de respiro do logo: no mínimo a altura de um anel em volta.
@@ -162,12 +162,12 @@ Um botão principal por tela. Rótulos com verbo: “Quero participar”, “Bai
 
 ## 8. Imagens
 
-- Fotos em `assets/img/fotos/<tema>/NN.jxl`; arquivo histórico em `assets/img/arquivo/`.
+- Fotos em `public/assets/img/fotos/<tema>/NN.jxl`; arquivo histórico em `public/assets/img/arquivo/`.
 - Sempre com `alt` descritivo em português (“Assembleia em adoração no SETA 2007”),
   `width`/`height` e `loading="lazy"` fora da primeira dobra.
 - Exporte JPG com no máximo ~1600px no lado maior e ~300 KB. Prefira nomes de arquivo
   descritivos para fotos novas (`seta-2026-louvor.jxl`), isso ajuda no Google Imagens.
-- Imagem de compartilhamento: `assets/img/og.jpg` (1200 × 630).
+- Imagem de compartilhamento: `public/assets/img/og.jpg` (1200 × 630).
 
 ## 9. Acessibilidade e modo escuro
 
@@ -186,14 +186,16 @@ Um botão principal por tela. Rótulos com verbo: “Quero participar”, “Bai
 - Termos da casa: Santíssima Trindade, Deus Trino, carisma, aliança, consagrados,
   baluartes, itinerário, “Ou Santos ou Nada”, “À Trindade Santa, o nosso louvor e adoração!”.
 - Nunca publicar material interno da comunidade. Dados marcados com `⚠ confirmar` no
-  `assets/js/dados/` só vão ao ar depois de confirmados.
+  `public/assets/js/dados/` só vão ao ar depois de confirmados.
 
 ## 11. Checklist para uma página nova
 
-1. Copie o `<head>` de uma página existente e troque `title`, `description`,
-   `canonical`, `og:title`, `og:description`, `og:url`.
+1. Crie `src/pages/<nome>.astro` copiando uma página parecida e troque as props do
+   `<Base>` (`titulo`, `descricao`, `caminho`, `dados`): o layout gera canonical, Open Graph e
+   a ordem dos scripts.
 2. Um `h1` com a palavra-chave principal da página.
-3. Inclua `data-cabecalho` / `data-rodape` e os scripts de `assets/js/dados/` (só os de que a página precisa), `assets/js/nucleo/`, `marca.js` e `movimento.js`.
-4. Adicione a URL ao `sitemap.xml` e ao menu em `assets/js/nucleo/navegacao.js`.
+3. Em `dados`, liste só os arquivos de `public/assets/js/dados/` de que a página precisa;
+   scripts próprios da página entram no slot `scripts` (`<script is:inline src="…">`).
+4. Adicione a URL ao `public/sitemap.xml` e ao menu em `public/assets/js/nucleo/navegacao.js`.
 5. Teste em 375px, modo escuro, teclado e “menos movimento”.
-6. Rode `npm run css` se usou classes novas do Tailwind.
+6. O CSS (inclusive classes novas do Tailwind) é compilado sozinho pelo `npm run dev` e `npm run build`.
