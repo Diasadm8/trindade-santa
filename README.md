@@ -87,7 +87,7 @@ Quase tudo que muda com frequência fica na pasta `assets/js/dados/`: itinerári
 | O que fazer | Como |
 |---|---|
 | **Evento novo** | Acrescente em `EVENTOS` com `data: 'AAAA-MM-DD'`. Ele some sozinho da agenda depois da data e também vai para o Google como evento (dados estruturados). |
-| **Itinerário do mês** | Coloque `AAAA-MM.jpg` e `AAAA-MM.pdf` em `assets/itinerarios/` e acrescente a linha em `ITINERARIOS`. A página mostra do mais novo para o mais antigo. |
+| **Itinerário do mês** | Coloque `AAAA-MM.jxl` e `AAAA-MM.pdf` em `assets/itinerarios/` e acrescente a linha em `ITINERARIOS`. A página mostra do mais novo para o mais antigo. |
 | **Itinerários de anos anteriores** | Mesma coisa, com outro `ano` na linha (por exemplo `ano: 2025`). O seletor de ano aparece sozinho com os anos que existirem, e `itinerarios?ano=2025` abre direto naquele ano. |
 | **Cidades, núcleos e grupos** | Ficam em `CIDADES` (`dados/grupos.js`): uma linha por cidade, com `grupos` e, se houver, `nucleo`. Cidade nova: acrescente um bloco; o ponto no mapa é colocado sozinho. |
 | **Menu** | Edite a lista `PAGINAS` em `assets/js/nucleo/navegacao.js` (vale para todas as páginas). |

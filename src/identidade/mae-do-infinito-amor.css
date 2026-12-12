@@ -6,7 +6,7 @@
 /* ---------- Mãe do Infinito Amor: a pintura é o fundo da seção ---------- */
 .mae { position: relative; overflow: hidden; color: #fff; isolation: isolate; scroll-margin-top: 60px; background: #0b2a63;
   padding: clamp(80px, 10vw, 150px) 0 clamp(70px, 9vw, 130px); }
-.mae::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("../img/maria/fundo-maria.jpg") right center / cover no-repeat; }
+.mae::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("../img/maria/fundo-maria.jxl") right center / cover no-repeat; }
 .mae::after { content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgba(7,29,69,.82) 0%, rgba(7,29,69,.62) 38%, rgba(7,29,69,0) 66%); }
 .mae__texto { max-width: min(640px, 100%); }

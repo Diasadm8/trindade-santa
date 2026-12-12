@@ -162,11 +162,11 @@ Um botão principal por tela. Rótulos com verbo: “Quero participar”, “Bai
 
 ## 8. Imagens
 
-- Fotos em `assets/img/fotos/<tema>/NN.jpg`; arquivo histórico em `assets/img/arquivo/`.
+- Fotos em `assets/img/fotos/<tema>/NN.jxl`; arquivo histórico em `assets/img/arquivo/`.
 - Sempre com `alt` descritivo em português (“Assembleia em adoração no SETA 2007”),
   `width`/`height` e `loading="lazy"` fora da primeira dobra.
 - Exporte JPG com no máximo ~1600px no lado maior e ~300 KB. Prefira nomes de arquivo
-  descritivos para fotos novas (`seta-2026-louvor.jpg`), isso ajuda no Google Imagens.
+  descritivos para fotos novas (`seta-2026-louvor.jxl`), isso ajuda no Google Imagens.
 - Imagem de compartilhamento: `assets/img/og.jpg` (1200 × 630).
 
 ## 9. Acessibilidade e modo escuro

@@ -8,8 +8,8 @@ const MUSICA = {
   /* Logo do ministério de música (Musicalidade TS): cor | branco | preto em assets/img/musica/ */
   logoMinisterio: 'musts',
   artistas: [
-    { nome: 'Octávia de Assis', papel: 'Cantora', simbolo: 'espirito', foto: 'octavia.jpg', whatsapp: 'https://wa.me/5522998547232' },
-    { nome: 'DJ Rapha TS', papel: 'DJ', simbolo: 'filho', foto: 'dj-rapha.jpg', whatsapp: 'https://wa.me/5522997208378' }
+    { nome: 'Octávia de Assis', papel: 'Cantora', simbolo: 'espirito', foto: 'octavia.jxl', whatsapp: 'https://wa.me/5522998547232' },
+    { nome: 'DJ Rapha TS', papel: 'DJ', simbolo: 'filho', foto: 'dj-rapha.jxl', whatsapp: 'https://wa.me/5522997208378' }
   ],
   /* Lançamentos (fonte: Deezer). grupo: 'Aviva Jovem' = enredos de Carnaval */
   lancamentos: [
@@ -23,7 +23,7 @@ const MUSICA = {
     { data: '2023-08-25', titulo: 'Salmo 1' },
     { data: '2023-06-02', titulo: 'Tudo Eu Tenho em Ti', artista: 'Octávia de Assis' },
     { data: '2023-03-10', titulo: 'Escolhida', artista: 'Octávia de Assis' },
-    { data: '2022-06-24', titulo: 'O Clamor', artista: 'Octávia de Assis', capa: 'capa-o-clamor.jpg' },
+    { data: '2022-06-24', titulo: 'O Clamor', artista: 'Octávia de Assis', capa: 'capa-o-clamor.jxl' },
     { data: '2021-02-12', titulo: 'Vou Anunciar' },
     { data: '2020-11-13', titulo: 'Jesus É o Senhor (Remix)' },
     { data: '2020-10-30', titulo: 'Jesus É o Senhor' },

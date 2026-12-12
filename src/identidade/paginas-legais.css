@@ -14,7 +14,10 @@
 .legal__corpo a:not(.btn) { color: var(--azul-profundo); text-decoration: underline; text-underline-offset: 3px; }
 .legal__corpo kbd { font: 700 .85em var(--fonte-texto); padding: 2px 7px; border-radius: 6px; border: 1.5px solid var(--linha); background: var(--branco); }
 .legal__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.legal--404 { display: flex; align-items: center; }
+.legal--404 { display: flex; align-items: center; justify-content: center; min-height: 100svh; text-align: center; }
+.legal--404 .container { width: 100%; }
+.legal--404 .legal__corpo { margin-inline: auto; }
+.legal--404 .legal__acoes { justify-content: center; }
 .footer__legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .footer__legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; opacity: .9; }
 .footer__legal a:hover { opacity: 1; }

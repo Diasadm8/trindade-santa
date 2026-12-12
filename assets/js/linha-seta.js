@@ -3,26 +3,26 @@
    ano: quando o cartaz não traz o ano impresso, foi deduzido (marcado com inferido: true).
    k: escala da altura (cartazes de baixa resolução ficam menores para não estourar). */
 const LINHA_SETA = [
-  { ano: 2003, ed: '1º SETA',  det: 'O primeiro SETA',                                  img: '2003.jpg', k: .56, inferido: true },
-  { ano: 2004, ed: '2º SETA',  det: '27 de junho · Centro de Formação João Paulo II',   img: '2004.jpg' },
-  { ano: 2005, ed: '3º SETA',  det: '5 de junho · “Eu vou seguir os passos do Senhor!”', img: '2005.jpg', k: .86 },
-  { ano: 2006, ed: '4º SETA',  det: '11 de junho · C. E. 10 de Maio',                   img: '2006.jpg' },
-  { ano: 2007, ed: '5º SETA',  det: '2 de setembro · Pe. Edmilson e Pe. Roger Luis',    img: '2007.jpg' },
-  { ano: 2008, ed: '6º SETA',  det: '8 de junho · Pe. Roger Luis',                      img: '2008.jpg' },
-  { ano: 2009, ed: '7º SETA',  det: '28 de junho · “Sou mais que um vencedor”',         img: '2009.jpg', inferido: true },
-  { ano: 2010, ed: '8º SETA',  det: '5 de setembro · “Um clamor pelo Brasil”',          img: '2010.jpg', k: .84, inferido: true },
-  { ano: 2011, ed: '9º SETA',  det: '5 de junho · “Santidade”',                         img: '2011.jpg', inferido: true },
-  { ano: 2012, ed: '',         det: '2 e 3 de junho · Seguir a Trilha do Amor',         img: '2012.jpg', k: .92 },
-  { ano: 2013, ed: '',         det: '23 de junho · Rumo à JMJ Rio 2013',                img: '2013.jpg' },
-  { ano: 2014, ed: '',         det: '28 de setembro · “Quem como Deus?”',               img: '2014.jpg', k: .82, inferido: true },
-  { ano: 2015, ed: '',         det: '13 e 14 de junho · Is 54,2',                       img: '2015.jpg' },
-  { ano: 2016, ed: '',         det: '25 e 26 de junho · “Siga-me!”',                    img: '2016.jpg' },
-  { ano: 2020, ed: '',         det: '“Salva o meu povo, eis o meu desejo”',             img: '2020.jpg' },
-  { ano: 2022, ed: '20 anos',  det: '25 e 26 de junho · C.F. São João Paulo II',        img: '2022.webp' },
-  { ano: 2023, ed: '',         det: '10 e 11 de junho · Uma história de louvor e adoração', img: '2023.jpg' },
-  { ano: 2024, ed: '',         det: '8 e 9 de junho · C.F. São João Paulo II',          img: '2024.jpg', k: .88, inferido: true },
-  { ano: 2025, ed: '',         det: '13 a 15 de junho · Guardiões da Esperança',        img: '2025.jpg' },
-  { ano: 2026, ed: 'Agora',    det: '19, 20 e 21 de junho · C.F. São João Paulo II',    img: '../cartaz-seta-2026.jpg', atual: true }
+  { ano: 2003, ed: '1º SETA',  det: 'O primeiro SETA',                                  img: '2003.jxl', k: .56, inferido: true },
+  { ano: 2004, ed: '2º SETA',  det: '27 de junho · Centro de Formação João Paulo II',   img: '2004.jxl' },
+  { ano: 2005, ed: '3º SETA',  det: '5 de junho · “Eu vou seguir os passos do Senhor!”', img: '2005.jxl', k: .86 },
+  { ano: 2006, ed: '4º SETA',  det: '11 de junho · C. E. 10 de Maio',                   img: '2006.jxl' },
+  { ano: 2007, ed: '5º SETA',  det: '2 de setembro · Pe. Edmilson e Pe. Roger Luis',    img: '2007.jxl' },
+  { ano: 2008, ed: '6º SETA',  det: '8 de junho · Pe. Roger Luis',                      img: '2008.jxl' },
+  { ano: 2009, ed: '7º SETA',  det: '28 de junho · “Sou mais que um vencedor”',         img: '2009.jxl', inferido: true },
+  { ano: 2010, ed: '8º SETA',  det: '5 de setembro · “Um clamor pelo Brasil”',          img: '2010.jxl', k: .84, inferido: true },
+  { ano: 2011, ed: '9º SETA',  det: '5 de junho · “Santidade”',                         img: '2011.jxl', inferido: true },
+  { ano: 2012, ed: '',         det: '2 e 3 de junho · Seguir a Trilha do Amor',         img: '2012.jxl', k: .92 },
+  { ano: 2013, ed: '',         det: '23 de junho · Rumo à JMJ Rio 2013',                img: '2013.jxl' },
+  { ano: 2014, ed: '',         det: '28 de setembro · “Quem como Deus?”',               img: '2014.jxl', k: .82, inferido: true },
+  { ano: 2015, ed: '',         det: '13 e 14 de junho · Is 54,2',                       img: '2015.jxl' },
+  { ano: 2016, ed: '',         det: '25 e 26 de junho · “Siga-me!”',                    img: '2016.jxl' },
+  { ano: 2020, ed: '',         det: '“Salva o meu povo, eis o meu desejo”',             img: '2020.jxl' },
+  { ano: 2022, ed: '20 anos',  det: '25 e 26 de junho · C.F. São João Paulo II',        img: '2022.jxl' },
+  { ano: 2023, ed: '',         det: '10 e 11 de junho · Uma história de louvor e adoração', img: '2023.jxl' },
+  { ano: 2024, ed: '',         det: '8 e 9 de junho · C.F. São João Paulo II',          img: '2024.jxl', k: .88, inferido: true },
+  { ano: 2025, ed: '',         det: '13 a 15 de junho · Guardiões da Esperança',        img: '2025.jxl' },
+  { ano: 2026, ed: 'Agora',    det: '19, 20 e 21 de junho · C.F. São João Paulo II',    img: '../cartaz-seta-2026.jxl', atual: true }
 ];
 
 (function () {

@@ -27,7 +27,7 @@
 }
 
 /* VOCACIONAL: mosaico de fundo com granulado e vídeo */
-.voc-topo { position: relative; isolation: isolate; background: #0b2c63 url("../img/fotos/vocacional/mosaico-fundo.jpg") center / cover; }
+.voc-topo { position: relative; isolation: isolate; background: #0b2c63 url("../img/fotos/vocacional/mosaico-fundo.jxl") center / cover; }
 .voc-topo::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--ts-azul); mix-blend-mode: color; }
 .voc-topo::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
