@@ -4,9 +4,7 @@
    Inspirado no router.js de D:\templates\vite.
 
    - /index, /index.html            → /
-   - /comunidade.html               → /comunidade   (endereço único; o Pages serve os dois)
-   - /comunidade e /comunidade/ são endereços diferentes: o primeiro é o arquivo comunidade.html, o segundo
-     a pasta comunidade/index.html; os dois podem existir juntos (veja situacao() abaixo)
+   - /comunidade.html               → /comunidade
    - qualquer endereço sem página   → responde a página 404 com status 404
    Só mexe em navegações (GET/HEAD que aceitam HTML); arquivos, scripts e imagens seguem direto.
    ========================================================= */
@@ -26,26 +24,13 @@ export default function roteador404() {
     return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel)
   }
 
-  const tem = (...caminhos) => caminhos.some((c) => { const f = path.resolve(raiz, c); return dentro(f) && arquivo(f) })
-
-  /* Mesma regra do GitHub Pages, com /x e /x/ como endereços DIFERENTES:
-       /x   → arquivo x.html        (src/pages/x.astro, src/pages/x.html.astro ou public/x.html)
-       /x/  → pasta x/index.html    (src/pages/x/index.astro ou public/x/index.html)
-     Se só existir a pasta, /x redireciona para /x/ (o Pages faz isso). Se só existir o arquivo, /x/ dá 404.
-
-     O Astro junta `x.astro` e `x/index.astro` na mesma rota. Para ter as duas páginas ao mesmo tempo,
-     chame a do arquivo de `x.html.astro` (rota /x.html, gera x.html): o plugin entrega /x a partir dela.
-
-     devolve { estado: 'ok' | 'redirecionar' | 'nao-existe', reescrever?: '/x.html' } */
-  const situacao = (caminho) => {
-    if (caminho === '/') return { estado: 'ok' }
-    const comBarra = caminho.endsWith('/')
+  /* '/eventos' → true se existe src/pages/eventos.astro (ou eventos/index.astro) ou arquivo em public/.
+     Como no padrão do Astro, a barra final é ignorada: /eventos e /eventos/ são a mesma página. */
+  const existe = (caminho) => {
     const rel = decodeURIComponent(caminho).replace(/^\/+|\/+$/g, '')
-    const ehPasta = tem(`src/pages/${rel}/index.astro`, `public/${rel}/index.html`)
-    if (comBarra) return { estado: ehPasta ? 'ok' : 'nao-existe' }
-    if (tem(`src/pages/${rel}.astro`, `public/${rel}`)) return { estado: 'ok' }
-    if (tem(`src/pages/${rel}.html.astro`, `public/${rel}.html`)) return { estado: 'ok', reescrever: `/${rel}.html` }
-    return { estado: ehPasta ? 'redirecionar' : 'nao-existe' }
+    if (!rel) return true
+    const candidatos = [`src/pages/${rel}.astro`, `src/pages/${rel}/index.astro`, `public/${rel}`, `public/${rel}.html`]
+    return candidatos.some((c) => { const f = path.resolve(raiz, c); return dentro(f) && arquivo(f) })
   }
 
   /* devolve o pathname sem o prefixo do base (que só existe no build; local o base é '/') */
@@ -66,17 +51,11 @@ export default function roteador404() {
         if (indice) {
           res.statusCode = 302; res.setHeader('Location', base.replace(/\/$/, '') + indice[1] + search); return res.end()
         }
-        if (p.endsWith('.html') && situacao(p.slice(0, -5)).estado === 'ok') {
+        if (p.endsWith('.html') && existe(p.slice(0, -5))) {
           res.statusCode = 302; res.setHeader('Location', base.replace(/\/$/, '') + p.slice(0, -5) + search); return res.end()
         }
-        const sit = situacao(p)
-        if (sit.estado === 'redirecionar') {
-          res.statusCode = 302; res.setHeader('Location', base.replace(/\/$/, '') + p + '/' + search); return res.end()
-        }
-        if (sit.reescrever) req.url = base.replace(/\/$/, '') + sit.reescrever + search
-
         const ehNavegacao = req.headers.accept?.includes('text/html')
-        if (ehNavegacao && sit.estado === 'nao-existe') {
+        if (ehNavegacao && !existe(p)) {
           const html = await buscar404(servidor)
           if (html) {
             res.statusCode = 404
@@ -98,20 +77,6 @@ export default function roteador404() {
       },
 
       /* astro dev: pede a página 404 ao próprio servidor (já com o CSS e os scripts do Vite) */
-      /* Páginas chamadas x.html.astro saem como x.html.html: tira o .html a mais, para existirem
-         x.html (endereço /x) e x/index.html (endereço /x/) ao mesmo tempo, como o Pages entrega. */
-      'astro:build:done': ({ dir }) => {
-        const pasta = fileURLToPath(dir)
-        const varrer = (d) => {
-          for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-            const f = path.join(d, e.name)
-            if (e.isDirectory()) varrer(f)
-            else if (e.name.endsWith('.html.html')) fs.renameSync(f, f.slice(0, -'.html'.length))
-          }
-        }
-        varrer(pasta)
-      },
-
       'astro:server:setup': ({ server }) => {
         const buscar404 = async (srv) => {
           const porta = srv.httpServer?.address()?.port

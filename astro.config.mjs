@@ -11,12 +11,9 @@ export default defineConfig({
   base: emBuild ? '/trindade-santa' : '/',
   /* host: true = 0.0.0.0, para abrir o site no celular pelo IP do PC (dev e preview) */
   server: { port: 80, host: true },
-  /* A barra final é decidida pelo roteador-404, como no GitHub Pages: página-arquivo (/comunidade) dá 404 com barra;
-     página-pasta (comunidade/index.astro) abre com barra e /comunidade redireciona para ela. */
-  trailingSlash: 'ignore',
   /* eventos.html em vez de eventos/index.html: os links do site são relativos (eventos, assets/...) e o
      GitHub Pages entrega /eventos a partir de eventos.html, igual ao que já era. */
-  build: { format: 'preserve', assets: '_astro' },
+  build: { format: 'file', assets: '_astro' },
   integrations: [roteador404()],
   vite: { plugins: [tailwindcss()] }
 })

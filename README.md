@@ -141,10 +141,8 @@ O plugin [`integracoes/roteador-404.mjs`](integracoes/roteador-404.mjs) (inspira
 | --- | --- |
 | `/index`, `/index.html` | redireciona para `/` |
 | `/comunidade.html` | redireciona para `/comunidade` |
-| `/comunidade/` (barra no fim) | endereço **diferente** de `/comunidade`: abre `comunidade/index.html`; se só existir o arquivo `comunidade.html`, dá 404 (como no Pages) |
+| `/comunidade/` (barra no fim) | abre a mesma página de `/comunidade` (padrão do Astro) |
 | qualquer endereço sem página | a página `404` (`src/pages/404.astro`), com status 404 |
-
-**`/x` e `/x/` são endereços diferentes** e podem existir juntos: `/x` é o arquivo `x.html` e `/x/` é a pasta `x/index.html`. O Astro junta `x.astro` e `x/index.astro` na mesma rota, então, quando precisar das duas, chame a página-arquivo de **`x.html.astro`** (e a da pasta de `x/index.astro`). O plugin entrega `/x` a partir de `x.html.astro`, e o build tira o `.html` a mais do nome. Páginas dentro de pastas usam links relativos: se criar uma, ajuste os caminhos (ou acrescente `<base href>` no `Base.astro`).
 
 Só atua em navegações (pedidos que aceitam HTML): scripts, imagens e arquivos seguem direto. A página 404 usa `<base href>` para os links relativos funcionarem em qualquer profundidade (`/a/b/c`).
 
