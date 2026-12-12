@@ -76,6 +76,13 @@
     <script src="assets/js/tema.js"></script>
   </head>
   <body>
+    <noscript>
+      <p class="sem-js">
+        Este site precisa de JavaScript para funcionar. Ative o JavaScript no
+        navegador e atualize a página.
+      </p>
+    </noscript>
+
     <div data-cabecalho="transparente"></div>
 
     <main id="conteudo">
@@ -148,6 +155,45 @@
               ></a>
             </p>
           </div>
+        </div>
+      </section>
+
+      <!-- Escute em todas as plataformas -->
+      <section class="bloco" id="plataformas">
+        <div class="container">
+          <h2 data-palavras>Escute em todas as plataformas</h2>
+          <ul class="canais revelar" style="max-width: 760px">
+              <li data-plataforma>
+                <a data-link="youtube" target="_blank" rel="noopener"
+                  ><strong>YouTube</strong><span>Ouça e assista no canal da comunidade</span></a
+                >
+              </li>
+              <li data-plataforma>
+                <a data-link="spotifyArtista" target="_blank" rel="noopener"
+                  ><strong>Spotify</strong><span>Perfil da comunidade</span></a
+                >
+              </li>
+              <li data-plataforma>
+                <a data-link="appleMusic" target="_blank" rel="noopener"
+                  ><strong>Apple Music</strong><span>Perfil da comunidade</span></a
+                >
+              </li>
+              <li data-plataforma>
+                <a data-link="amazonMusic" target="_blank" rel="noopener"
+                  ><strong>Amazon Music</strong><span>Perfil da comunidade</span></a
+                >
+              </li>
+              <li data-plataforma>
+                <a data-link="deezer" target="_blank" rel="noopener"
+                  ><strong>Deezer</strong><span>Perfil da comunidade</span></a
+                >
+              </li>
+              <li data-plataforma>
+                <a data-link="ouvir" target="_blank" rel="noopener"
+                  ><strong>Todas as plataformas</strong><span>Ser Trindade Santa, o último lançamento</span></a
+                >
+              </li>
+          </ul>
         </div>
       </section>
 
@@ -230,7 +276,10 @@
           .join('')
         document
           .querySelectorAll('[data-link]')
-          .forEach((a) => (a.href = LINKS[a.dataset.link]))
+          .forEach((a) => {
+            if (LINKS[a.dataset.link]) a.href = LINKS[a.dataset.link]
+            else a.closest('[data-plataforma]')?.setAttribute('hidden', '')
+          })
         preencherMarcadores()
         ativarRevelar()
       })()

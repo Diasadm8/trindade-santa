@@ -79,6 +79,13 @@
     <script src="assets/js/tema.js"></script>
   </head>
   <body>
+    <noscript>
+      <p class="sem-js">
+        Este site precisa de JavaScript para funcionar. Ative o JavaScript no
+        navegador e atualize a página.
+      </p>
+    </noscript>
+
     <div data-cabecalho="transparente"></div>
 
     <main id="conteudo">
@@ -182,14 +189,6 @@
               </div>
               <div class="pix__favorecido" data-pix-favorecido></div>
               <div class="pix__ok" aria-live="polite" data-pix-ok></div>
-              <a
-                class="link-mais"
-                data-pix-form
-                href="#"
-                target="_blank"
-                rel="noopener"
-                >Prefere o formulário de doação? <span data-icone="seta"></span
-              ></a>
             </div>
           </div>
         </div>
@@ -238,63 +237,30 @@
         <div><dt>Sede</dt><dd>${COMUNIDADE.cidade}</dd></div>`;
 
         const qr = document.querySelector("[data-pix-qr]");
-        qr.innerHTML = DOACAO.qrCode
-          ? `<img src="assets/img/${DOACAO.qrCode}" alt="QR Code ${DOACAO.qrRotulo || "PIX"} para doação" loading="lazy">`
-          : `<div>${icone("imagem")}QR Code do PIX<br>(aguardando)</div>`;
-        document.querySelector("[data-pix-chave]").textContent =
-          DOACAO.chavePix || "chave PIX a definir";
+        qr.innerHTML = `<img src="assets/img/${DOACAO.qrCode}" alt="QR Code do PIX da ${DOACAO.favorecido}" width="220" height="220" loading="lazy">`;
+        qr.classList.add("pix__qr--ok");
+        document.querySelector("[data-pix-chave]").textContent = DOACAO.chavePix;
         document.querySelector("[data-pix-favorecido]").textContent =
-          DOACAO.favorecido
-            ? `Favorecido: ${DOACAO.favorecido} · CNPJ ${COMUNIDADE.associacao.cnpj}`
-            : "";
-        document.querySelector("[data-pix-form]").href = LINKS.formularioPix;
-        /* QR do PicPay: ajusta títulos e oferece o link direto */
-        if (DOACAO.qrRotulo && DOACAO.qrRotulo !== "PIX") {
-          const txt = document.querySelector("#pix p");
-          txt.innerHTML = `Aponte a câmera do app <strong>${DOACAO.qrRotulo}</strong> para o QR Code${DOACAO.qrLink ? " ou use o botão abaixo" : ""}. Qualquer valor é bem-vindo.`;
-          if (DOACAO.qrLink) {
-            const b = document.createElement("a");
-            b.className = "btn btn--primario";
-            b.href = DOACAO.qrLink;
-            b.target = "_blank";
-            b.rel = "noopener";
-            b.style.marginTop = "14px";
-            b.textContent = `Doar pelo ${DOACAO.qrRotulo}`;
-            txt.after(b);
-          }
-          if (!DOACAO.chavePix) {
-            document.querySelector(".pix__chave").style.display = "none";
-          }
-        }
-
-        /* Sem chave nem QR cadastrados: mostra só o formulário de doação (nada de "a definir" no ar) */
-        if (!DOACAO.chavePix && !DOACAO.qrCode) {
-          document.querySelector(".pix").classList.add("pix--sem-chave");
-          qr.remove();
-          document.querySelector(".pix__chave").remove();
-          document.querySelector("#pix p").textContent =
-            "Para doar, use o formulário de doação da Associação Trindade Santa. Qualquer valor é bem-vindo.";
-          const f = document.querySelector("[data-pix-form]");
-          f.className = "btn btn--amarelo";
-          f.innerHTML = "Abrir formulário de doação " + icone("seta");
-        }
+          `Favorecido: ${DOACAO.favorecido} · CNPJ ${COMUNIDADE.associacao.cnpj}`;
 
         const ok = document.querySelector("[data-pix-ok]");
-        document
-          .querySelector("[data-copiar]")
-          ?.addEventListener("click", async () => {
-            if (!DOACAO.chavePix) {
-              ok.textContent =
-                "A chave PIX ainda não foi cadastrada. Use o formulário abaixo.";
-              return;
-            }
-            try {
-              await navigator.clipboard.writeText(DOACAO.chavePix);
-              ok.textContent = "Chave copiada! Deus lhe pague.";
-            } catch {
-              ok.textContent = "Selecione e copie a chave manualmente.";
-            }
-          });
+        document.querySelector("[data-copiar]").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(DOACAO.chavePix);
+            ok.textContent = "Chave copiada! Deus lhe pague.";
+          } catch {
+            /* sem permissão da área de transferência: tenta o método antigo */
+            const campo = document.createElement("textarea");
+            campo.value = DOACAO.chavePix;
+            campo.setAttribute("readonly", "");
+            campo.style.cssText = "position:fixed;opacity:0";
+            document.body.appendChild(campo);
+            campo.select();
+            const copiou = document.execCommand("copy");
+            campo.remove();
+            ok.textContent = copiou ? "Chave copiada! Deus lhe pague." : "Selecione e copie a chave manualmente.";
+          }
+        });
 
         preencherMarcadores();
         ativarRevelar();

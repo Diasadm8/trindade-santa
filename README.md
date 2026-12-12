@@ -15,6 +15,7 @@ Site estático (HTML + CSS + JavaScript puro) publicado pelo GitHub Pages. Não 
 - [Pergunte e Responderemos](#pergunte-e-responderemos-formulário-dos-itinerários)
 - [Favicon](#favicon)
 - [Privacidade e itens legais](#privacidade-e-itens-legais)
+- [Direitos autorais](#direitos-autorais)
 
 ## Estrutura
 
@@ -190,3 +191,9 @@ Os navegadores guardam o favicon em cache; o Safari é o mais teimoso. Para ver 
 - `termos.html`: termos de uso (conteúdo, imagens, doações, links externos).
 - Se um dia o site ganhar formulário próprio, Google Analytics, Meta Pixel ou vídeos incorporados, atualize a política e avalie um aviso de cookies.
 - **Tudo o que é enviado ao GitHub fica público.** Material interno nunca deve entrar no repositório; confira o `git status` antes de cada commit.
+
+## Direitos autorais
+
+© 2026 Associação Trindade Santa. Todos os direitos reservados.
+
+O código, os textos, as imagens e as marcas deste repositório não podem ser copiados, modificados nem redistribuídos sem autorização.

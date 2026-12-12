@@ -121,7 +121,7 @@
 .aviso { font-size: .82rem; color: var(--tinta-suave); background: var(--nevoa); padding: 12px 16px; border-radius: var(--raio-sm); border-left: 3px solid var(--azul-celeste); }
 
 /* Revelar ao rolar */
-.revelar { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+:where(html.js) .revelar { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .revelar.is-visivel { opacity: 1; transform: none; }
 .revelar[data-atraso="1"] { transition-delay: .1s; }
 .revelar[data-atraso="2"] { transition-delay: .2s; }

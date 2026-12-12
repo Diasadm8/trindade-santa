@@ -4,7 +4,7 @@
   .sinal { overflow-x: clip; }
   .migalhas a, .migalhas span { padding: 6px 0; }
   .footer a { display: inline-block; padding: 7px 0; }
-  .footer .redes a { display: grid; place-items: center; padding: 0; }   /* ícones das redes no centro do círculo */
+  .footer .redes a, .footer .redes button { display: grid; place-items: center; padding: 0; }   /* ícones das redes no centro do círculo */
   .orbita__pontos button { position: relative; }
   .orbita__pontos button::after { content: ""; position: absolute; inset: -14px; }
 }

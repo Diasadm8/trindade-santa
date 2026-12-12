@@ -84,6 +84,10 @@
 
   /* ---------- O fio de ouro ---------- */
   let nos = [], altura = 0, comprimento = 0, topoCorpo = 0;
+  /* ponto final do fio: onde ele "pousa" antes da Trindade que habita (acende quando o fio chega) */
+  const fim = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  fim.setAttribute('class', 'hist__fio-fim'); fim.setAttribute('r', '8');
+  svg.appendChild(fim);
 
   function medir() {
     const c = corpo.getBoundingClientRect();
@@ -101,12 +105,26 @@
     const sway = mobile ? 7 : 30;
     /* um único traço contínuo, para o fio "crescer" sem quebras */
     let d = `M ${nos[0].x} 0 L ${nos[0].x} ${nos[0].y} `;
+    /* depois do último marco o fio segue até o ponto final, que fica logo acima da frase de encerramento */
+    const folga = parseFloat(getComputedStyle(corpo).paddingBottom) || 0;
+    const fimY = altura - 10;
+    const fimX = mobile ? corpo.offsetWidth / 2 : nos[nos.length - 1].x;
     nos.forEach((p, i) => {
-      const q = nos[i + 1] || { x: p.x, y: altura };
       const s = (i % 2 ? -1 : 1) * sway;
-      const dy = q.y - p.y;
-      d += `C ${p.x + s} ${p.y + dy * .35}, ${q.x - s} ${p.y + dy * .65}, ${q.x} ${q.y} `;
+      if (i < nos.length - 1) {
+        const q = nos[i + 1];
+        const dy = q.y - p.y;
+        d += `C ${p.x + s} ${p.y + dy * .35}, ${q.x - s} ${p.y + dy * .65}, ${q.x} ${q.y} `;
+      } else if (mobile) {
+        /* celular: desce reto ao lado do último marco e só então se inclina para o centro, na folga de baixo */
+        const curva = Math.max(p.y, altura - folga * .85);
+        d += `L ${p.x} ${curva} C ${p.x} ${curva + (fimY - curva) * .6}, ${fimX} ${curva + (fimY - curva) * .4}, ${fimX} ${fimY} `;
+      } else {
+        const dy = fimY - p.y;
+        d += `C ${p.x + s} ${p.y + dy * .35}, ${fimX - s} ${p.y + dy * .65}, ${fimX} ${fimY} `;
+      }
     });
+    fim.setAttribute('cx', fimX); fim.setAttribute('cy', fimY);
     base.setAttribute('d', d);
     ouro.setAttribute('d', d);
     comprimento = ouro.getTotalLength();
@@ -120,6 +138,7 @@
     const cabeca = Math.max(0, Math.min(altura, scrollY + vh * .62 - topoCorpo));
     const frac = reduzir ? 1 : cabeca / altura;
     ouro.style.strokeDashoffset = comprimento * (1 - frac);
+    fim.classList.toggle('is-aceso', reduzir || frac > .985);
 
     let ativo = null;
     nos.forEach(p => {

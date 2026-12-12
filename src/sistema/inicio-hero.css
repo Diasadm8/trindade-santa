@@ -46,7 +46,7 @@
 .orbita__halo .h1 { stroke-opacity: .35; stroke-dasharray: 2 10; animation: girar 60s linear infinite; transform-origin: center; }
 .orbita__halo .h2 { stroke-opacity: .18; animation: girar 90s linear infinite reverse; transform-origin: center; stroke-dasharray: 60 20 4 20; }
 
-.hero__pessoa { height: 3.4em; margin-top: 8px; text-align: center; position: relative; width: 100%; }
+.hero__pessoa { height: 4em; margin-top: 8px; text-align: center; position: relative; width: 100%; }
 .hero__pessoa span {
   position: absolute; inset: 0;
   font-family: var(--fonte-titulo);
@@ -58,9 +58,11 @@
 .hero__pessoa span.is-ativo { opacity: 1; transform: none; transition: opacity .8s var(--ease) .45s, transform .8s var(--ease) .45s; }
 .hero__pessoa small { display: block; font-family: var(--fonte-texto); font-size: .62em; letter-spacing: .12em; text-transform: none; opacity: .8; margin-top: 6px; }
 
-.hero .assinatura { margin-top: 10px; opacity: 0; transform: translateY(20px); transition: opacity 1.4s var(--ease) .9s, transform 1.4s var(--ease) .9s; }
+.hero .assinatura { margin-top: 10px; }
+:where(html.js) .hero .assinatura { opacity: 0; transform: translateY(20px); transition: opacity 1.4s var(--ease) .9s, transform 1.4s var(--ease) .9s; }
 .hero.is-pronto .assinatura { opacity: 1; transform: none; }
-.hero__acoes { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; justify-content: center; opacity: 0; transition: opacity 1.2s var(--ease) 1.5s; }
+.hero__acoes { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; justify-content: center; }
+:where(html.js) .hero__acoes { opacity: 0; transition: opacity 1.2s var(--ease) 1.5s; }
 .hero.is-pronto .hero__acoes { opacity: 1; }
 
 .orbita__pontos { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }

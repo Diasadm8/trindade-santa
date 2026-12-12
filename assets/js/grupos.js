@@ -1,6 +1,6 @@
 /* =========================================================
-   GRUPOS — mapa ilustrado do Brasil (sem imagem de satélite)
-   • Abre mostrando o Brasil e voa até RJ e MG
+   GRUPOS — mapa ilustrado do Sudeste (sem imagem de satélite)
+   • Abre mostrando o Sudeste e voa até RJ e MG
    • Arrasta (mouse ou dedo), zoom por roda, pinça e botões
    • Ao aproximar, os municípios e os pontos dos grupos surgem
    • Passar o mouse numa cidade mostra os grupos dela
@@ -18,7 +18,7 @@
   const COR = { profundo: css('--azul-profundo'), celeste: css('--azul-celeste'), bruma: css('--bruma'), mar: css('--azul-mar') };
 
   const [estados, municipios] = await Promise.all([
-    fetch('assets/data/brasil-estados.json').then(r => r.json()),
+    fetch('assets/data/sudeste-estados.json').then(r => r.json()),
     fetch('assets/data/municipios-rj-mg.json').then(r => r.json())
   ]);
 
@@ -73,7 +73,7 @@
     </div>`;
 
   /* ---------- Mapa ---------- */
-  const limitesBrasil = L.geoJSON(estados).getBounds();
+  const limitesSudeste = L.geoJSON(estados).getBounds();
   /* Celular/tablet: um dedo rola a página, dois dedos movem e aproximam o mapa */
   const toque = matchMedia('(pointer: coarse)').matches;
   const mapa = L.map('mapa', {
@@ -86,11 +86,11 @@
     zoomSnap: 0.25,
     zoomDelta: 0.75,
     wheelPxPerZoomLevel: 90,
-    maxBounds: limitesBrasil.pad(0.05),
+    maxBounds: limitesSudeste.pad(0.05),
     maxBoundsViscosity: .85,
     maxZoom: 11
   });
-  mapa.fitBounds(limitesBrasil, { padding: [20, 20], animate: false });
+  mapa.fitBounds(limitesSudeste, { padding: [20, 20], animate: false });
   mapa.setMinZoom(mapa.getZoom());
 
   if (toque) {
@@ -289,7 +289,7 @@
     if (!b) return;
     if (b.dataset.zoom === 'in') mapa.zoomIn();
     if (b.dataset.zoom === 'out') mapa.zoomOut();
-    if (b.dataset.zoom === 'reset') mapa.flyToBounds(limitesBrasil, { padding: [20, 20], duration: 1.4 });
+    if (b.dataset.zoom === 'reset') mapa.flyToBounds(limitesSudeste, { paddingTopLeft: [margemPainel(), 20], paddingBottomRight: [20, 20], duration: 1.4 });   // deixa o painel lateral de fora
   });
 
   /* Painel lateral */
@@ -319,7 +319,7 @@
       lista.appendChild(li);
     });
 
-  /* Abertura: mostra o Brasil e voa até RJ + MG */
+  /* Abertura: mostra o Sudeste e voa até RJ + MG */
   const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const margemPainel = () => innerWidth > 860 ? 330 : 20; // espaço do painel flutuante
   /* no celular a tela é estreita: abre em RJ (onde estão quase todos os grupos), para os pinos aparecerem */

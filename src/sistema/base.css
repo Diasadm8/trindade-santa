@@ -11,6 +11,7 @@ body {
   overflow-x: hidden;
   overflow-x: clip;   /* "hidden" no body quebra o position: sticky e o scroll no iPhone */
 }
+html { overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 /* width/height no HTML reservam o espaço (sem salto de layout); height:auto mantém a proporção */
 img { height: auto; }
@@ -31,7 +32,7 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
 h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 p { margin: 0 0 1em; }
 .container { width: min(100% - 2 * var(--gutter), var(--largura)); margin-inline: auto; }
-.skip-link { position: absolute; left: -999px; top: 8px; background: var(--azul-profundo); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 999; }
-.skip-link:focus { left: 8px; }
+.skip-link { position: absolute; left: 8px; top: 8px; transform: translateY(-200%); background: var(--azul-profundo); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 999; }
+.skip-link:focus { transform: none; }
 :focus-visible { outline: 3px solid var(--azul-celeste); outline-offset: 3px; border-radius: 4px; }
 

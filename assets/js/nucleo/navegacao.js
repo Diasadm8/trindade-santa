@@ -19,7 +19,10 @@ const PAGINAS = [
     ['congresso-seta', 'Congresso SETA']
   ] },
   { href: 'social', rotulo: 'Social e Doe' },
-  { href: 'contato', rotulo: 'Contato' }
+  { href: 'contato', rotulo: 'Contato', sub: [
+    ['contato', 'Fale conosco'],
+    ['links', 'Nossos links']
+  ] }
 ];
 
 function paginaAtual() {
@@ -60,7 +63,8 @@ function montarCabecalho() {
         <div class="nav__redes">
           <a href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icone('instagram')}</a>
           <a href="${LINKS.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${icone('youtube')}</a>
-          <a href="${LINKS.spotifyArtista}" target="_blank" rel="noopener" aria-label="Spotify">${icone('spotify')}</a>
+          <button type="button" class="redes__plataformas" data-plataformas aria-label="Escute em todas as plataformas" aria-haspopup="dialog">${icone('nota')}</button>
+          <a href="${LINKS.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icone('facebook')}</a>
           <a href="${LINKS.canalWhatsapp}" target="_blank" rel="noopener" aria-label="Canal do WhatsApp">${icone('whatsapp')}</a>
         </div>
       </nav>
@@ -103,7 +107,8 @@ function montarRodape() {
           <div class="redes">
             <a href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icone('instagram')}</a>
             <a href="${LINKS.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${icone('youtube')}</a>
-            <a href="${LINKS.spotifyArtista}" target="_blank" rel="noopener" aria-label="Spotify">${icone('spotify')}</a>
+            <button type="button" class="redes__plataformas" data-plataformas aria-label="Escute em todas as plataformas" aria-haspopup="dialog">${icone('nota')}</button>
+            <a href="${LINKS.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icone('facebook')}</a>
             <a href="${LINKS.canalWhatsapp}" target="_blank" rel="noopener" aria-label="Canal do WhatsApp">${icone('whatsapp')}</a>
           </div>
         </div>
@@ -132,8 +137,11 @@ function montarRodape() {
           <h4>Contato</h4>
           <ul>
             <li><a href="contato">Fale conosco</a></li>
+            <li><a href="links">Nossos links</a></li>
             <li><a href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="${LINKS.youtube}" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="${LINKS.facebook}" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="${LINKS.spotifyArtista}" target="_blank" rel="noopener">Spotify</a></li>
             <li><a href="${LINKS.canalWhatsapp}" target="_blank" rel="noopener">Canal do WhatsApp</a></li>
           </ul>
         </div>
@@ -143,6 +151,54 @@ function montarRodape() {
         <nav class="footer__legal" aria-label="Informações legais"><a href="privacidade">Privacidade e cookies</a><a href="termos">Termos de uso</a></nav>
         <span>Ad maiorem Dei gloriam</span>
       </div>
+      <p class="footer__credito">Site desenvolvido por <a href="https://github.com/diasadm8" target="_blank" rel="noopener">Gabriel de Almeida Dias</a> e <a href="https://github.com/davi-furtado" target="_blank" rel="noopener">Davi Reis Furtado</a></p>
     </div>
   </footer>`;
 }
+
+/* ---------- Modal "Escute em todas as plataformas" (botão da nota musical) ---------- */
+(function () {
+  const PLATAFORMAS = [
+    ['YouTube', 'youtube', 'youtube'],
+    ['Spotify', 'spotifyArtista', 'spotify'],
+    ['Apple Music', 'appleMusic', 'appleMusic'],
+    ['Amazon Music', 'amazonMusic', 'amazonMusic'],
+    ['Deezer', 'deezer', 'deezer']
+  ];
+  let dialogo = null, retorno = null;
+
+  function montar() {
+    dialogo = document.createElement('dialog');
+    dialogo.className = 'plat';
+    dialogo.setAttribute('aria-labelledby', 'plat-titulo');
+    const itens = PLATAFORMAS.filter(([, k]) => LINKS[k])
+      .map(([nome, k, ic]) => `<li><a href="${LINKS[k]}" target="_blank" rel="noopener">${icone(ic)}<span>${nome}</span></a></li>`).join('');
+    dialogo.innerHTML = `
+      <div class="plat__topo"><h2 id="plat-titulo">Escute em todas as plataformas</h2>
+        <button type="button" class="plat__fechar" aria-label="Fechar">&times;</button></div>
+      <ul class="plat__lista">${itens}</ul>
+      <a class="plat__mais" href="musica#plataformas">Ver a página de Música</a>`;
+    document.body.appendChild(dialogo);
+    dialogo.querySelector('.plat__fechar').addEventListener('click', fechar);
+    dialogo.addEventListener('click', e => { if (e.target === dialogo) fechar(); });
+    dialogo.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
+    dialogo.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setTimeout(fechar, 50)));
+  }
+  function abrir(origem) {
+    if (!dialogo) montar();
+    if (EM_LOCAL) dialogo.querySelectorAll('a[href^="musica"]').forEach(a => { a.href = a.getAttribute('href').replace(/^musica/, 'musica.html'); });
+    retorno = origem;
+    dialogo.showModal();
+    document.documentElement.classList.add('plat-aberto');   // trava a rolagem da página por trás
+    requestAnimationFrame(() => dialogo.classList.add('is-aberto'));
+  }
+  function fechar() {
+    if (!dialogo || !dialogo.open) return;
+    dialogo.classList.remove('is-aberto');
+    setTimeout(() => { dialogo.close(); document.documentElement.classList.remove('plat-aberto'); if (retorno) retorno.focus(); }, 180);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-plataformas]');
+    if (b) abrir(b);
+  });
+})();

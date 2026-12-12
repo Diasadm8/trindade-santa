@@ -1,6 +1,7 @@
 {
   "name": "trindade-santa",
   "private": true,
+  "license": "UNLICENSED",
   "description": "Site da Comunidade de Aliança Trindade Santa",
   "scripts": {
     "css": "tailwindcss -i src/site.css -o assets/css/site.css --minify",

@@ -9,6 +9,7 @@
   var CHAVE = 'ts-acess';
   var PADRAO = { tema: 'auto', texto: 0, contraste: false, links: false, leitura: false, calmo: false };
   var raiz = document.documentElement;
+  raiz.classList.add('js'); /* o CSS só esconde o que depende de script (revelar, hero) quando há script */
   var prefs = Object.assign({}, PADRAO);
   try { Object.assign(prefs, JSON.parse(localStorage.getItem(CHAVE) || '{}')); } catch (e) {}
   /* ?tema=escuro na URL (útil para testar) */

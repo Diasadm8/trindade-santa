@@ -3,7 +3,7 @@
    ========================================================= */
 .legal { background: var(--ts-papel); padding: calc(var(--header-h) + clamp(36px, 6vw, 72px)) 0 clamp(70px, 9vw, 120px); min-height: 70vh; }
 .legal .migalhas, .legal .migalhas a { color: var(--tinta-suave); }
-.legal__corpo { max-width: 72ch; color: var(--tinta); }
+.legal__corpo { max-width: 60ch; color: var(--tinta); }
 .legal__corpo h1 { font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1.05; color: var(--ts-azul); margin: 14px 0 6px; }
 .legal__data { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 28px; }
 .legal__corpo h2 { font-family: var(--display); font-weight: 700; font-variation-settings: "wdth" 85; text-transform: uppercase; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.15; color: var(--ts-noite); margin: 44px 0 12px; }

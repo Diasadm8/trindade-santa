@@ -29,3 +29,9 @@ a:focus-visible, button:focus-visible { outline-color: var(--color-azul-profundo
 
 /* Container do site: a classe .container do Tailwind v4 (utilities) sobrescrevia a da camada components e zerava as margens laterais. */
 .container { width: min(100% - 2 * var(--gutter), var(--largura)); max-width: none; margin-inline: auto; }
+
+/* Estado :active (pressionado) nos controles: um aperto leve, só transform */
+.btn:active, .redes a:active, .ac-botoes button:active, .ac-op:active, .ac-int:active, .ac-zerar:active, .lt__btn:not(:disabled):active { transform: scale(.97); }
+
+/* Aviso de <noscript>: o site monta cabeçalho, rodapé e listas por script */
+.sem-js { margin: 0; padding: 14px 20px; background: #ffd83a; color: #071937; text-align: center; font-weight: 700; }

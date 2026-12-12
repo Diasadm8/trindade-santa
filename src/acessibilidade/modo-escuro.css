@@ -24,8 +24,10 @@ html[data-tema="escuro"] .secao--nevoa { background-color: #0b1b36; }
 /* elementos amarelos mantêm texto escuro */
 html[data-tema="escuro"] :is(.btn--amarelo, .onde__texto, .voc-passo--filho),
 html.ac-contraste :is(.btn--amarelo, .onde__texto, .voc-passo--filho) { --ts-noite: #071937; --ts-azul: #2a6fc9; --azul-profundo: #0b4ea2; }
-html[data-tema="escuro"] .btn--primario, html.ac-contraste .btn--primario { background: #2a6fc9; color: #fff; border-color: #2a6fc9; }
-html[data-tema="escuro"] .btn--primario:hover { background: #4287e6; border-color: #4287e6; }
+html[data-tema="escuro"] .btn--primario, html.ac-contraste .btn--primario { background: #2563b8; color: #fff; border-color: #2563b8; }
+html[data-tema="escuro"] .header .nav a.btn--primario { color: #fff; }  /* a regra dos links do menu deixava o texto no tom da tinta (4,4:1) */
+html[data-tema="escuro"] .ficha dt { color: var(--azul-celeste); }
+html[data-tema="escuro"] .btn--primario:hover { background: #2f70c8; border-color: #2f70c8; }
 
 html.ac-calmo .revelar { opacity: 1 !important; transform: none !important; }
 html.ac-calmo .hist__papel > * { opacity: 1 !important; transform: none !important; transition: none !important; }

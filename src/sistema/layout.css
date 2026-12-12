@@ -122,6 +122,9 @@
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .footer a { color: rgba(255,255,255,.82); transition: color .2s; }
 .footer a:hover { color: #fff; }
+.footer__credito { margin: 14px 0 0; text-align: start;font-size: .78rem; letter-spacing: .02em; color: rgba(255,255,255,.72); }
+.footer__credito a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer__credito a:hover { color: #fff; }
 .footer__base {
   border-top: 1px solid rgba(255,255,255,.15);
   padding: 22px 0; font-size: .85rem;
@@ -142,14 +145,15 @@
 .menu-aberto .header .logo__img--cor { display: none !important; }
 @media (max-width: 520px) { .logo__img { height: 38px; } }
 .footer__logo:hover img { transform: scale(1.04); }
-.redes { display: flex; gap: 10px; margin-top: 22px; }
-.redes a {
-  width: 40px; height: 40px; border-radius: 50%;
+.redes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.redes a, .redes button {
+  flex: none; width: 40px; height: 40px; border-radius: 50%;
   border: 1.5px solid rgba(255,255,255,.35);
   display: grid; place-items: center;
   transition: background .25s, border-color .25s;
+  padding: 0; background: none; color: inherit; font: inherit; cursor: pointer;
 }
-.redes a:hover { background: var(--azul-celeste); border-color: var(--azul-celeste); }
+.redes a:hover, .redes button:hover { background: var(--azul-celeste); border-color: var(--azul-celeste); }
 .redes svg { width: 18px; height: 18px; }
 @media (max-width: 860px) { .footer__topo { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer__topo { grid-template-columns: 1fr; } }

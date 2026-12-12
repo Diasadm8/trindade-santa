@@ -5,11 +5,9 @@
 
 /* ---------- Social e doações ---------- */
 const DOACAO = {
-  chavePix: '',            // ex.: 'contato@comunidade.org' ou CNPJ
+  chavePix: 'associacao@trindadesanta.com.br',
   favorecido: 'Associação Trindade Santa',
-  qrCode: '',              // imagem do QR Code do PIX em assets/img/ (a definir)
-  qrRotulo: '',            // deixe vazio para PIX
-  qrLink: ''
+  qrCode: 'pix-qr.svg',    // QR Code do PIX (copia e cola estático com esta chave) em assets/img/
 };
 /* Serviços sociais prestados pela Associação Trindade Santa */
 const PROJETOS = [

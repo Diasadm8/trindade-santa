@@ -1,5 +1,5 @@
 /* ---------- Entrada ao rolar: mais curta e discreta ---------- */
-.revelar { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease-saida), transform .8s var(--ease-saida); }
+:where(html.js) .revelar { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease-saida), transform .8s var(--ease-saida); }
 .revelar.is-visivel { opacity: 1; transform: none; }
 
 /* Palavras que sobem de dentro de uma máscara */

@@ -17,4 +17,4 @@
 .forma { padding: 30px; border-radius: var(--raio); border: 1px solid var(--linha); background: #fff; text-align: center; }
 .forma .ph-lines i { margin-inline: auto; }
 @media (max-width: 760px) { .formas { grid-template-columns: 1fr; } }
-
+.pix__qr--ok { border: 0; padding: 0; background: #fff; box-shadow: 0 0 0 1px var(--linha, #d6e6ee); }

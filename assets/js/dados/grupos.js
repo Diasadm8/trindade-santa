@@ -80,6 +80,10 @@ const CIDADES = [
     { nome: 'Aviva Jovem', tipo: 'Grupo de oração (jovens)', ig: 'avivajovemmacuco',
       frase: '', encontro: 'Sábados, 19h30', local: '', logo: '' }
   ] },
+  { cidade: 'Leopoldina', uf: 'MG', grupos: [
+    { nome: 'Grupo Trindade Santa', tipo: 'Grupo jovem', ig: 'grupotrindadesanta',
+      frase: '', encontro: 'Quintas, 19h30', local: '', logo: '' }
+  ] },
   { cidade: 'Espera Feliz', uf: 'MG', grupos: [
     { nome: 'Reconstrução', tipo: 'Grupo de oração', ig: 'goreconstrucao',
       frase: 'Vem, a casa é nossa!', encontro: 'Quartas, 19h30', local: 'Salão da Matriz São Sebastião', logo: 'reconstrucao.png' }
