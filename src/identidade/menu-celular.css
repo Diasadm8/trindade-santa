@@ -45,7 +45,7 @@
   .header .nav .nav__sub a[aria-current="page"] { color: var(--ts-amarelo) !important; text-decoration: none; }
   .header .nav a.btn.btn--primario { margin: 26px 0 0; padding: .75em 1em; text-align: center; border: 0; border-radius: 12px; background: var(--ts-amarelo); color: var(--ts-noite) !important; font-size: 1.4rem; }
   .header .nav .nav__redes { display: flex; gap: 10px; margin-top: auto; padding-top: 30px; }
-  .header .nav .nav__redes a, .header .nav .nav__redes button { background: none; color: inherit; cursor: pointer; flex: none; width: 42px; height: 42px; padding: 0; display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,.4); border-radius: 50%; }
+  .header .nav .nav__redes a, .header .nav .nav__redes button { color: inherit; cursor: pointer; flex: none; width: 42px; height: 42px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); }
   .header .nav .nav__redes svg { width: 20px; height: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .header .nav, .header .nav > *, .nav-fundo { transition: none !important; } }

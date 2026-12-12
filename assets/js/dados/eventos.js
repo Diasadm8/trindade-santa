@@ -19,7 +19,7 @@ const EVENTOS = [
     local: 'Rio das Ostras', organizacao: 'Organização: Núcleo Trindade Santa Rio das Ostras.',
     link: 'https://www.instagram.com/ctrindadesantaro/', linkRotulo: 'Mais informações' },
   { data: '2027-01-30', titulo: 'Novas Vestes Folia', categoria: 'Encontro',
-    local: 'Miradouro', organizacao: 'Evento do grupo Novas Vestes, de Miradouro.',
+    local: 'Miradouro – MG', organizacao: 'Evento do grupo Novas Vestes, de Miradouro.',
     link: 'https://www.instagram.com/gruponovasvestes/', linkRotulo: 'Mais informações' },
   { data: '2027-01-30', titulo: 'Luau', categoria: 'Encontro',
     local: 'Macaé', organizacao: 'Organização: Núcleo Trindade Santa Macaé.',

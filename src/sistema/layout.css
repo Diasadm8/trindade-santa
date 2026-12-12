@@ -148,12 +148,11 @@
 .redes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .redes a, .redes button {
   flex: none; width: 40px; height: 40px; border-radius: 50%;
-  border: 1.5px solid rgba(255,255,255,.35);
   display: grid; place-items: center;
-  transition: background .25s, border-color .25s;
-  padding: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+  transition: background .25s;
+  padding: 0; background: rgba(255,255,255,.12); color: inherit; font: inherit; cursor: pointer;
 }
-.redes a:hover, .redes button:hover { background: var(--azul-celeste); border-color: var(--azul-celeste); }
+.redes a:hover, .redes button:hover { background: var(--azul-celeste); }
 .redes svg { width: 18px; height: 18px; }
 @media (max-width: 860px) { .footer__topo { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer__topo { grid-template-columns: 1fr; } }

@@ -64,6 +64,7 @@ trindade-santa/
 ├── README.md
 ├── robots.txt
 ├── site.webmanifest
+├── skills-lock.json
 ├── sitemap.xml
 ├── social.html
 └── termos.html
@@ -91,13 +92,26 @@ Quase tudo que muda com frequência fica na pasta `assets/js/dados/`: itinerári
 | **Itinerários de anos anteriores** | Mesma coisa, com outro `ano` na linha (por exemplo `ano: 2025`). O seletor de ano aparece sozinho com os anos que existirem, e `itinerarios?ano=2025` abre direto naquele ano. |
 | **Cidades, núcleos e grupos** | Ficam em `CIDADES` (`dados/grupos.js`): uma linha por cidade, com `grupos` e, se houver, `nucleo`. Cidade nova: acrescente um bloco; o ponto no mapa é colocado sozinho. |
 | **Menu** | Edite a lista `PAGINAS` em `assets/js/nucleo/navegacao.js` (vale para todas as páginas). |
-| **Fotos** | Coloque `width` e `height` reais e `loading="lazy"` nas que ficam abaixo da primeira tela, para a página não “pular” enquanto carrega. |
+| **Fotos** | Salve em JPEG XL (veja [Imagens](#imagens-jpeg-xl)). Coloque `width` e `height` reais e `loading="lazy"` nas que ficam abaixo da primeira tela, para a página não “pular” enquanto carrega. |
+| **Página Nossos links** | `links.html` (link da bio do Instagram). Os botões e a ordem ficam no próprio arquivo; os endereços vêm de `LINKS` (`dados/links.js`). O botão do itinerário mostra sozinho o mês atual. O modal do Pix (`assets/js/links.js`) lê `DOACAO` em `dados/social.js` (chave, favorecido e `assets/img/pix-qr.svg`). |
+| **Plataformas de música** | `LINKS` em `dados/links.js` (YouTube, Spotify, Apple Music, Amazon Music, Deezer). Alimentam a seção da página Música e o modal do botão de nota nas redes; plataforma com endereço vazio some sozinha. |
+| **Mapa de grupos** | Mostra só o Sudeste (`assets/data/sudeste-estados.json`, com os limites de SP, RJ, MG e ES). Município novo precisa existir em `assets/data/municipios-rj-mg.json`. |
 
 Sobre os núcleos: a cidade com núcleo ganha a tag "Núcleo" antes do nome no mapa e na lista, e clicar na tag abre o Instagram do núcleo. O núcleo não aparece como grupo nem entra na contagem; uma cidade só com núcleo fica sem itens, só com a tag. `GRUPOS` é derivado de `CIDADES`: não edite.
 
 ### Endereços sem `.html`
 
 Os links internos usam `comunidade`, `eventos` etc., sem `.html`. O GitHub Pages entrega `comunidade.html` quando alguém acessa `/comunidade`, e os links antigos com `.html` continuam funcionando. Em links novos, escreva sem `.html`; para o Início use `./`.
+
+### Imagens (JPEG XL)
+
+As fotos e logos do site são `.jxl`. Vetores (`.svg`) continuam como são. Favicons, ícones do app e `og.jpg` ficam em PNG/JPG, porque o sistema e as redes sociais não leem JXL. Para converter uma imagem nova (precisa do ImageMagick):
+
+```bash
+magick foto.jpg -quality 75 foto.jxl
+```
+
+Para PNG com transparência (logos), use `-quality 100` (sem perdas). O JPEG XL abre nos navegadores atuais (Safari, Chrome e Firefox recentes), mas não há versão alternativa: quem usa navegador antigo vê a imagem quebrada. O servidor precisa entregar `.jxl` como `image/jxl`.
 
 ## Rodar localmente
 
@@ -189,7 +203,7 @@ Os navegadores guardam o favicon em cache; o Safari é o mais teimoso. Para ver 
 
 - `privacidade.html`: política de privacidade e cookies (LGPD). O site não usa cookies nem rastreamento; só guarda no navegador as escolhas de acessibilidade.
 - `termos.html`: termos de uso (conteúdo, imagens, doações, links externos).
-- Se um dia o site ganhar formulário próprio, Google Analytics, Meta Pixel ou vídeos incorporados, atualize a política e avalie um aviso de cookies.
+- O formulário Pergunte e Responderemos envia dados ao Google Forms (veja a política). Se um dia o site ganhar Google Analytics, Meta Pixel ou vídeos incorporados, atualize a política e avalie um aviso de cookies.
 - **Tudo o que é enviado ao GitHub fica público.** Material interno nunca deve entrar no repositório; confira o `git status` antes de cada commit.
 
 ## Direitos autorais
