@@ -141,7 +141,8 @@ O plugin [`integracoes/roteador-404.mjs`](integracoes/roteador-404.mjs) (inspira
 | --- | --- |
 | `/index`, `/index.html` | redireciona para `/` |
 | `/comunidade.html` | redireciona para `/comunidade` |
-| `/comunidade/` (barra no fim) | abre a mesma página de `/comunidade` (padrão do Astro) |
+| `/comunidade/` | retorna 404 se só existir a página-arquivo `comunidade.astro` |
+| `/comunidade` | redireciona para `/comunidade/` se só existir `comunidade/index.astro` |
 | qualquer endereço sem página | a página `404` (`src/pages/404.astro`), com status 404 |
 
 Só atua em navegações (pedidos que aceitam HTML): scripts, imagens e arquivos seguem direto. A página 404 usa `<base href>` para os links relativos funcionarem em qualquer profundidade (`/a/b/c`).

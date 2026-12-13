@@ -23,14 +23,18 @@ export default function roteador404() {
     const rel = path.relative(raiz, f)
     return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel)
   }
+  const tem = (...caminhos) => caminhos.some((c) => {
+    const f = path.resolve(raiz, c)
+    return dentro(f) && arquivo(f)
+  })
 
-  /* '/eventos' → true se existe src/pages/eventos.astro (ou eventos/index.astro) ou arquivo em public/.
-     Como no padrão do Astro, a barra final é ignorada: /eventos e /eventos/ são a mesma página. */
-  const existe = (caminho) => {
+  const situacao = (caminho) => {
     const rel = decodeURIComponent(caminho).replace(/^\/+|\/+$/g, '')
-    if (!rel) return true
-    const candidatos = [`src/pages/${rel}.astro`, `src/pages/${rel}/index.astro`, `public/${rel}`, `public/${rel}.html`]
-    return candidatos.some((c) => { const f = path.resolve(raiz, c); return dentro(f) && arquivo(f) })
+    if (!rel) return { arquivo: false, pasta: false }
+    return {
+      arquivo: tem(`src/pages/${rel}.astro`, `public/${rel}`, `public/${rel}.html`),
+      pasta: tem(`src/pages/${rel}/index.astro`, `public/${rel}/index.html`),
+    }
   }
 
   /* devolve o pathname sem o prefixo do base (que só existe no build; local o base é '/') */
@@ -51,11 +55,21 @@ export default function roteador404() {
         if (indice) {
           res.statusCode = 302; res.setHeader('Location', base.replace(/\/$/, '') + indice[1] + search); return res.end()
         }
-        if (p.endsWith('.html') && existe(p.slice(0, -5))) {
-          res.statusCode = 302; res.setHeader('Location', base.replace(/\/$/, '') + p.slice(0, -5) + search); return res.end()
+        if (p.endsWith('.html')) {
+          const semHtml = p.slice(0, -5)
+          const destino = situacao(semHtml)
+          if (destino.arquivo || destino.pasta) {
+            const barra = destino.arquivo ? '' : '/'
+            res.statusCode = 302; res.setHeader('Location', base.replace(/\/$/, '') + semHtml + barra + search); return res.end()
+          }
+        }
+        const sit = situacao(p)
+        if (!p.endsWith('/') && sit.pasta && !sit.arquivo) {
+          res.statusCode = 302; res.setHeader('Location', base.replace(/\/$/, '') + p + '/' + search); return res.end()
         }
         const ehNavegacao = req.headers.accept?.includes('text/html')
-        if (ehNavegacao && !existe(p)) {
+        const arquivoComBarra = p.endsWith('/') && sit.arquivo && !sit.pasta
+        if (ehNavegacao && p !== '/' && (arquivoComBarra || (!sit.arquivo && !sit.pasta))) {
           const html = await buscar404(servidor)
           if (html) {
             res.statusCode = 404
