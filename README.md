@@ -153,12 +153,11 @@ Para ver o site **como vai para o ar** (com o prefixo `/trindade-santa/`): `npm 
 
 O Tailwind entra pelo Astro (plugin `@tailwindcss/vite`): `src/layouts/Base.astro` importa `src/styles/site.css`, e o build gera um arquivo único em `dist/_astro/`. **Não há mais CSS compilado no repositório**, nem comando `npm run css`.
 
-Os estilos ficam em módulos pequenos, um por assunto, em quatro grupos juntados nesta ordem (cada pasta tem um `index.css` com a lista):
+Os estilos ficam em módulos pequenos, um por assunto, em três grupos juntados nesta ordem (cada pasta tem um `index.css` com a lista):
 
 1. `src/styles/sistema/`: base do sistema visual (camada `components`, perde para as utilitárias do Tailwind)
-2. `src/styles/correcoes.css`
-3. `src/styles/identidade/`: o visual atual
-4. `src/styles/acessibilidade/`: por último, para vencer o resto
+2. `src/styles/identidade/`: o visual atual
+3. `src/styles/acessibilidade/`: por último, para vencer o resto
 
 **A ordem importa**: no CSS, a regra que vem depois vence. Para estilizar algo novo, ponha o código no módulo do assunto e, se criar um arquivo, acrescente o `@import` no `index.css` da pasta, no lugar certo.
 

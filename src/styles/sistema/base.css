@@ -31,8 +31,11 @@ h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); }
 h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
 h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 p { margin: 0 0 1em; }
-.container { width: min(100% - 2 * var(--gutter), var(--largura)); margin-inline: auto; }
+.container { width: min(100% - 2 * var(--gutter), var(--largura)); max-width: none; margin-inline: auto; }
 .skip-link { position: absolute; left: 8px; top: 8px; transform: translateY(-200%); background: var(--azul-profundo); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 999; }
 .skip-link:focus { transform: none; }
-:focus-visible { outline: 3px solid var(--azul-celeste); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--azul-profundo); outline-offset: 3px; border-radius: 4px; }
+
+/* Aviso exibido quando o JavaScript não está disponível */
+.sem-js { margin: 0; padding: 14px 20px; background: #ffd83a; color: #071937; text-align: center; font-weight: 700; }
 

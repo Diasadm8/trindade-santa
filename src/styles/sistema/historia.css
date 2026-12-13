@@ -76,7 +76,6 @@
 :where(html.js) .hist .hist__marco.revelar { opacity: 0; transform: translateX(var(--entra, -70px)) rotate(calc(var(--giro) * 2.4)) scale(.96); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
 .hist .hist__marco--dir.revelar { --entra: 70px; }
 .hist .hist__marco.revelar.is-visivel { opacity: 1; transform: rotate(var(--giro)); }
-.hist .hist__marco.is-atual .hist__papel { box-shadow: 0 0 0 1px rgba(230,196,115,.5), 0 30px 60px -22px rgba(0,0,0,.8), 0 0 46px -6px rgba(230,196,115,.35); }
 
 .hist__papel {
   position: relative; padding: clamp(24px, 3vw, 34px) clamp(22px, 3vw, 34px) clamp(24px, 3vw, 32px); color: var(--tinta-papel);
@@ -89,6 +88,7 @@
   box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 26px 46px -22px rgba(0,0,0,.75), 0 3px 8px rgba(0,0,0,.3);
   transition: box-shadow .6s var(--ease), translate .5s var(--ease);
 }
+.hist .hist__marco.is-atual .hist__papel { box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.6); }
 .hist__papel::before { /* moldura de papelaria */
   content: ""; position: absolute; inset: 9px; border: 1px solid rgba(70,52,26,.22); border-radius: 2px; pointer-events: none;
 }
@@ -133,7 +133,7 @@
 .hist__marco--esq .hist__no { right: -87px; }
 .hist__marco--dir .hist__no { left: -87px; }
 .hist__no svg { width: 100%; height: 100%; max-width: none; }
-.hist__no.is-aceso { color: var(--ouro); border-color: var(--ouro); box-shadow: 0 0 0 5px rgba(230,196,115,.12), 0 0 24px rgba(230,196,115,.55); transform: scale(1.08); }
+.hist__no.is-aceso { color: var(--ouro); border-color: var(--ouro); box-shadow: 0 0 0 5px rgba(230,196,115,.12); transform: scale(1.08); }
 .hist__no.is-aceso::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--ouro); animation: hist-pulso 2.8s var(--ease) infinite; }
 @keyframes hist-pulso { from { transform: scale(1); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
 

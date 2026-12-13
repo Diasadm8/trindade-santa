@@ -16,7 +16,7 @@
 .nav .nav__sub a { color: var(--tinta); border-radius: 8px; /* 16 do submenu − 8 de espaço */ padding: 11px 14px; font-weight: 600; white-space: nowrap; }
 .nav .nav__sub a:hover { background: var(--nevoa); color: var(--azul-profundo); }
 .nav .nav__sub a::after { display: none; }
-.nav .nav__sub a[aria-current="page"] { color: var(--azul-celeste); }
+.nav .nav__sub a[aria-current="page"] { color: var(--celeste-texto); }
 
 @media (max-width: 1180px) {
   .nav { overflow-y: auto; justify-content: flex-start; padding: 96px 20px 40px; gap: 2px; }

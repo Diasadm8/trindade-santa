@@ -23,6 +23,7 @@
   --tinta:         #0a2a4a;   /* texto principal              */
   --tinta-suave:   #4a6580;   /* texto secundário             */
   --linha:         #d6e6ee;   /* bordas                       */
+  --celeste-texto: #0a6aa6;   /* contraste mínimo sobre branco */
 
   /* As três Pessoas — cada uma com uma nuance da paleta */
   --pai:      var(--azul-profundo);
