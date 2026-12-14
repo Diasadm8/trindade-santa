@@ -167,7 +167,7 @@ import Base from '../layouts/Base.astro'
         document.querySelector('[data-videos]').innerHTML = VIDEOS.map(
           ([id, t]) => `
         <a class="video" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
-          <span class="video__img"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span></span>
+          <span class="video__img" aria-hidden="true"><span class="video__play"></span><span class="video__source">Ver no YouTube</span></span>
           <strong>${t}</strong>
         </a>`
         ).join('')

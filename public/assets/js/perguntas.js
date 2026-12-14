@@ -163,7 +163,7 @@
         localStorage.setItem('perguntas-teste', JSON.stringify(lista));
         console.info('[teste local] resposta guardada, nada foi enviado ao Google Forms:', resposta);
       } else {
-        await fetch(FORM_PERGUNTAS.url, { method: 'POST', mode: 'no-cors', body: montarCorpo(), signal: ctl.signal });
+        await fetch(FORM_PERGUNTAS.url, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', body: montarCorpo(), signal: ctl.signal });
       }
       ultimoEnvio = Date.now();
       concluir();

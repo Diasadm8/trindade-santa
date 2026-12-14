@@ -49,6 +49,7 @@ Abra http://localhost. O servidor escuta em `0.0.0.0` (`dev` e `preview`), entã
 | `npm run dev` | servidor local com recarga automática (formulários **não** enviam nada; 404 e URLs limpas como no GitHub Pages) |
 | `npm run build` | gera o site pronto em `dist/` |
 | `npm run preview` | serve o `dist/` do jeito que vai para o ar, em `/trindade-santa/` |
+| `npm run prepare-assets` | copia fontes e Leaflet de `node_modules` para `public/assets/vendor/` (também roda automaticamente antes de `dev` e `build`) |
 | `npm run forms:info -- "<link>"` | lista as perguntas de um Google Forms (veja [Pergunte e Responderemos](#pergunte-e-responderemos-formulário-dos-itinerários)) |
 
 ## Estrutura
@@ -192,6 +193,7 @@ Na página `src/pages/perguntas.astro` (com botão "Faça uma pergunta" no topo 
 - **Configuração:** `FORM_PERGUNTAS` em `public/assets/js/dados/formulario.js` (endereço `.../formResponse` e o código `entry.NÚMERO` de cada pergunta). Se uma pergunta for apagada e recriada no Forms, o número muda: em Forms, menu ⋮ → "Obter link pré-preenchido", preencha as perguntas, copie o link e leia os `entry.…`. A pergunta "Quero ser respondido no privado?" só é enviada ao Forms quando `campos.privado` tiver o código dela.
 - **Ver as perguntas do Forms:** `npm run forms:info -- "<link do formulário>"` lista no terminal cada pergunta com o tipo de dado, se é obrigatória, as opções e o código `entry.NÚMERO` (script em `ferramentas/forms-info.cjs`; só lê e imprime, não altera nada). Para formulário que pede login, use `--arquivo pagina-salva.html`.
 - **Limite:** o navegador não deixa o site ler a resposta do Google, então "enviado" quer dizer que o envio saiu sem erro de rede. Depois de mexer nos campos, faça um envio de teste e confira na planilha.
+- **Privacidade:** ao enviar, os campos do formulário e dados técnicos da conexão, incluindo IP, são enviados diretamente ao Google. O aviso aparece junto ao formulário; consulte também a política de privacidade antes de publicar alterações no destino ou nos dados coletados.
 - **Spam:** campo escondido, tempo mínimo de 3 s e intervalo de 30 s entre envios (só na página aberta; nada é guardado no navegador).
 - **Teste local:** com `npm run dev` (ou em qualquer localhost/IP) o formulário **não envia nada ao Google**: a resposta fica no `localStorage` do navegador (chave `perguntas-teste`) e aparece no console, e a espera de 30 s não vale. Para ver: `JSON.parse(localStorage.getItem("perguntas-teste"))`.
 
@@ -212,7 +214,7 @@ Os navegadores guardam o favicon em cache; o Safari é o mais teimoso. Para ver 
 
 - `src/pages/privacidade.astro`: política de privacidade e cookies (LGPD). O site não usa cookies nem rastreamento; só guarda no navegador as escolhas de acessibilidade.
 - `src/pages/termos.astro`: termos de uso (conteúdo, imagens, doações, links externos).
-- O formulário Pergunte e Responderemos envia dados ao Google Forms (veja a política). Se um dia o site ganhar Google Analytics, Meta Pixel ou vídeos incorporados, atualize a política e avalie um aviso de cookies.
+- Fontes e Leaflet são servidos localmente após `npm run prepare-assets`; o formulário Pergunte e Responderemos envia dados diretamente ao Google Forms somente quando enviado (veja a política). Se um dia o site ganhar Google Analytics, Meta Pixel ou vídeos incorporados, atualize a política e avalie um aviso de cookies.
 - **Tudo o que é enviado ao GitHub fica público.** Material interno nunca deve entrar no repositório; confira o `git status` antes de cada commit.
 
 ## Direitos autorais

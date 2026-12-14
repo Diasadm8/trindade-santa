@@ -36,10 +36,6 @@ import Base from '../layouts/Base.astro'
               seu telefone.
             </li>
           </ol>
-          <p class="perg-nota">
-            As mensagens chegam por meio do Google Formulários. Veja os
-            detalhes na <a href="privacidade">política de privacidade</a>.
-          </p>
         </div>
   
         <div class="perg-cartao">
@@ -49,7 +45,21 @@ import Base from '../layouts/Base.astro'
             novalidate
             autocomplete="on"
             aria-label="Pergunte e Responderemos"
+            aria-describedby="perg-aviso-privacidade"
           >
+            <p class="perg-nota" id="perg-aviso-privacidade">
+              Ao enviar, sua dúvida, sugestão, nome (se informado) e telefone
+              (somente se pedir resposta no privado) vão diretamente para o
+              Google Formulários. O Google também recebe dados técnicos da
+              conexão, como seu IP. Não inclua dados pessoais sensíveis ou de
+              outras pessoas que não sejam necessários. Consulte a
+              <a
+                href="https://policies.google.com/privacy?hl=pt-BR"
+                target="_blank"
+                rel="noopener"
+                >Política de Privacidade do Google</a
+              > e a nossa <a href="privacidade">política de privacidade</a>.
+            </p>
             <div class="perg-campo">
               <label for="perg-duvida"
                 >Minhas dúvidas
