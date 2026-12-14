@@ -164,6 +164,10 @@ Os estilos ficam em módulos pequenos, um por assunto, em três grupos juntados 
 
 Imagens de fundo no CSS usam caminho absoluto a partir de `public/` (`url("/assets/img/…")`); o Astro acrescenta o prefixo `/trindade-santa` sozinho.
 
+## Assets locais
+
+As fontes (Anton, Fraunces, Marcellus, Marcellus SC e Mulish) e a biblioteca Leaflet vêm de dependências npm. `ferramentas/copy-assets.mjs` copia os arquivos usados e suas licenças para `public/assets/vendor/`; essa pasta é gerada e ignorada pelo Git. `npm run dev` e `npm run build` executam a cópia automaticamente; também é possível rodar `npm run prepare-assets` diretamente. O mapa usa dados geográficos locais e não carrega tiles de terceiros. Os cartões de vídeo não carregam miniaturas externas; o YouTube só é aberto quando a pessoa clica no link.
+
 ## Publicar
 
 O deploy é feito pelo **GitHub Actions** ([`deploy-pages.yml`](.github/workflows/deploy-pages.yml)): a cada push na `main` ele roda `npm ci` e `npm run build` e publica a pasta `dist/` no GitHub Pages. Em pull requests roda só o build, para pegar erro antes de entrar. O site atualiza em 1–2 minutos.
@@ -215,6 +219,8 @@ Os navegadores guardam o favicon em cache; o Safari é o mais teimoso. Para ver 
 - `src/pages/privacidade.astro`: política de privacidade e cookies (LGPD). O site não usa cookies nem rastreamento; só guarda no navegador as escolhas de acessibilidade.
 - `src/pages/termos.astro`: termos de uso (conteúdo, imagens, doações, links externos).
 - Fontes e Leaflet são servidos localmente após `npm run prepare-assets`; o formulário Pergunte e Responderemos envia dados diretamente ao Google Forms somente quando enviado (veja a política). Se um dia o site ganhar Google Analytics, Meta Pixel ou vídeos incorporados, atualize a política e avalie um aviso de cookies.
+- **Banner de cookies:** não há banner porque o site não usa cookies não essenciais; as preferências de acessibilidade ficam no `localStorage` do próprio navegador. Reavalie antes de adicionar analytics, publicidade ou recursos externos que armazenem identificadores, e não carregue cookies não essenciais antes do consentimento aplicável.
+- **Google Forms:** ao enviar, o Google recebe os campos e dados técnicos da conexão, incluindo IP. A base e os termos de eventual transferência internacional dependem da conta usada; confirme-os antes de afirmar conformidade jurídica.
 - **Tudo o que é enviado ao GitHub fica público.** Material interno nunca deve entrar no repositório; confira o `git status` antes de cada commit.
 
 ## Direitos autorais
