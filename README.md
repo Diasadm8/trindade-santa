@@ -71,8 +71,7 @@ trindade-santa/
 │   │   └── js/                 # JavaScript do navegador
 │   │       ├── dados/          # conteúdo editável (um arquivo por assunto)
 │   │       └── nucleo/         # peças compartilhadas (menu, rodapé, datas…)
-│   ├── CNAME  favicon.ico  robots.txt  sitemap.xml  site.webmanifest
-│   └── google8971b883790d4f62.html   # verificação do Search Console (não apagar)
+│   └── CNAME  favicon.ico  robots.txt  sitemap.xml  site.webmanifest
 ├── src/
 │   ├── layouts/Base.astro      # <head>, SEO, ordem dos scripts: igual para todas as páginas
 │   ├── pages/                  # uma página por arquivo (o nome vira o endereço)
