@@ -9,7 +9,7 @@
 
 *À Trindade Santa, nosso louvor e adoração.*
 
-[![No ar](https://img.shields.io/badge/no%20ar-diasadm8.github.io%2Ftrindade--santa-0b4ea2?style=for-the-badge)](https://diasadm8.github.io/trindade-santa/)
+[![No ar](https://img.shields.io/badge/no%20ar-trindadesanta.com.br-0b4ea2?style=for-the-badge)](https://trindadesanta.com.br/)
 
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
@@ -48,7 +48,7 @@ Abra http://localhost. O servidor escuta em `0.0.0.0` (`dev` e `preview`), entã
 | --- | --- |
 | `npm run dev` | servidor local com recarga automática (formulários **não** enviam nada; 404 e URLs limpas como no GitHub Pages) |
 | `npm run build` | gera o site pronto em `dist/` |
-| `npm run preview` | serve o `dist/` do jeito que vai para o ar, em `/trindade-santa/` |
+| `npm run preview` | serve o `dist/` do jeito que vai para o ar |
 | `npm run prepare-assets` | copia fontes e Leaflet de `node_modules` para `public/assets/vendor/` (também roda automaticamente antes de `dev` e `build`) |
 | `npm run format` | formata JS, `.astro` e JSON com o Prettier (sem ponto e vírgula, aspas simples; config em `.prettierrc.json`) |
 | `npm run format:check` | só confere a formatação, sem alterar nada |
@@ -71,13 +71,13 @@ trindade-santa/
 │   │   └── js/                 # JavaScript do navegador
 │   │       ├── dados/          # conteúdo editável (um arquivo por assunto)
 │   │       └── nucleo/         # peças compartilhadas (menu, rodapé, datas…)
-│   ├── favicon.ico  robots.txt  sitemap.xml  site.webmanifest
+│   ├── CNAME  favicon.ico  robots.txt  sitemap.xml  site.webmanifest
 │   └── google8971b883790d4f62.html   # verificação do Search Console (não apagar)
 ├── src/
 │   ├── layouts/Base.astro      # <head>, SEO, ordem dos scripts: igual para todas as páginas
 │   ├── pages/                  # uma página por arquivo (o nome vira o endereço)
 │   └── styles/                 # CSS de origem (Tailwind): site.css + sistema/, identidade/, acessibilidade/
-├── astro.config.mjs            # Astro: endereço do site, base /trindade-santa, Tailwind, roteador
+├── astro.config.mjs            # Astro: endereço do site (trindadesanta.com.br), Tailwind, roteador
 ├── DESIGN.md                   # guia do sistema visual
 └── package.json
 ```
@@ -150,7 +150,7 @@ O plugin [`integracoes/roteador-404.mjs`](integracoes/roteador-404.mjs) (inspira
 
 Só atua em navegações (pedidos que aceitam HTML): scripts, imagens e arquivos seguem direto. A página 404 usa `<base href>` para os links relativos funcionarem em qualquer profundidade (`/a/b/c`).
 
-Para ver o site **como vai para o ar** (com o prefixo `/trindade-santa/`): `npm run build` e depois `npm run preview`, em http://localhost/trindade-santa/.
+Para ver o site **como vai para o ar**: `npm run build` e depois `npm run preview`, em http://localhost/.
 
 ## CSS
 
@@ -164,7 +164,7 @@ Os estilos ficam em módulos pequenos, um por assunto, em três grupos juntados 
 
 **A ordem importa**: no CSS, a regra que vem depois vence. Para estilizar algo novo, ponha o código no módulo do assunto e, se criar um arquivo, acrescente o `@import` no `index.css` da pasta, no lugar certo.
 
-Imagens de fundo no CSS usam caminho absoluto a partir de `public/` (`url("/assets/img/…")`); o Astro acrescenta o prefixo `/trindade-santa` sozinho.
+Imagens de fundo no CSS usam caminho absoluto a partir de `public/` (`url("/assets/img/…")`); o Astro acrescentaria sozinho o prefixo do `base` (hoje `/`, então nada).
 
 ## Assets locais
 
@@ -182,15 +182,22 @@ git push https main
 
 Depois de criar ou remover páginas, atualize `public/sitemap.xml` e, no Google Search Console, envie o sitemap de novo.
 
-## Ao trocar para o domínio próprio (.org)
+## Domínio próprio (trindadesanta.com.br)
 
-1. Crie `public/CNAME` com o domínio e configure o DNS. Em **Settings → Pages**, informe o domínio e marque *Enforce HTTPS*.
-2. Troque `https://diasadm8.github.io/trindade-santa/` pelo novo endereço em:
-   + `src/layouts/Base.astro` (constante `SITE`: canonical, `og:url` e `og:image`) e `astro.config.mjs` (`site`)
-   + dados estruturados (JSON-LD) em `src/pages/index.astro` e no script de `src/pages/eventos.astro`
-   + `public/sitemap.xml` e `public/robots.txt`
-3. Em `astro.config.mjs`, o `base` passa de `'/trindade-santa'` para `'/'` (a página 404 e os assets seguem sozinhos).
-4. No Search Console, crie a propriedade **Domínio** (registro TXT no DNS), envie o sitemap novo e use **Mudança de endereço** na propriedade antiga.
+O código já está preparado para o domínio **trindadesanta.com.br**, na raiz (sem `/trindade-santa`):
+
+- `public/CNAME` com o domínio (o Pages lê esse arquivo do `dist/`);
+- `astro.config.mjs`: `site: 'https://trindadesanta.com.br'` e `base: '/'`;
+- `src/layouts/Base.astro` (constante `SITE`: canonical, `og:url` e `og:image`), o JSON-LD de `src/pages/index.astro` e `src/pages/eventos.astro`, `public/sitemap.xml` e `public/robots.txt` já apontam para o novo endereço.
+
+**O que falta fazer fora do código**, nesta ordem, só na hora de entrar no ar:
+
+1. **DNS** (no Registro.br ou onde o domínio estiver): quatro registros `A` para o domínio raiz (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) e, se quiser, os quatro `AAAA` correspondentes (`2606:50c0:8000::153` a `8003::153`). Para o `www`, um `CNAME` apontando para `diasadm8.github.io`.
+2. **Settings → Pages → Custom domain:** informe `trindadesanta.com.br` e, quando o certificado ficar pronto, marque *Enforce HTTPS*.
+3. **Faça o merge** desta branch na `main`: o endereço antigo (`diasadm8.github.io/trindade-santa/`) passa a redirecionar para o domínio novo.
+4. **Search Console:** crie a propriedade **Domínio** (registro TXT no DNS), envie o `sitemap.xml` novo e use **Mudança de endereço** na propriedade antiga.
+
+Antes do passo 3 o site fica **fora do ar** no endereço antigo se esta branch for publicada sem o DNS pronto (o Pages passa a exigir o domínio novo). Por isso o merge é o último passo.
 
 ## Pergunte e Responderemos (formulário dos itinerários)
 
@@ -214,7 +221,7 @@ O ícone (cruz da Trindade num círculo azul) vem de `public/assets/img/favicon.
 
 Os navegadores guardam o favicon em cache; o Safari é o mais teimoso. Para ver uma troca, use Ctrl+F5 (no Safari, feche e abra o navegador).
 
-**Google:** o ícone ao lado do site na busca é **um por domínio**, lido da página inicial do domínio (`diasadm8.github.io/`), e não de `/trindade-santa/`. Enquanto essa raiz não existir (hoje devolve 404), o Google mostra o ícone genérico, por mais correto que o ícone esteja. As saídas são um repositório `Diasadm8.github.io` com uma página inicial que aponte o ícone, ou o domínio próprio na raiz. Depois, peça a indexação da página inicial no Search Console e aguarde de dias a semanas.
+**Google:** o ícone ao lado do site na busca é **um por domínio**, lido da página inicial do domínio. Com o domínio próprio (`trindadesanta.com.br/`) a raiz passa a existir e o ícone é lido de lá. Depois de entrar no ar, peça a indexação da página inicial no Search Console e aguarde de dias a semanas.
 
 ## Privacidade e itens legais
 
