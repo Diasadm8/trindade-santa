@@ -4,9 +4,9 @@
    ========================================================= */
 
 function cartaoEvento(e, k = 0) {
-  const [, m, d] = e.data.split('-');
+  const [, m, d] = e.data.split('-')
   return `
-    <article class="evento revelar" data-atraso="${k % 3 + 1}">
+    <article class="evento revelar" data-atraso="${(k % 3) + 1}">
       <div class="data"><span class="data__dia">${d}</span><span class="data__mes">${MESES_CURTOS[+m - 1]}</span></div>
       <div class="evento__info">
         <span class="etiqueta">${e.categoria}</span>
@@ -18,5 +18,5 @@ function cartaoEvento(e, k = 0) {
         ${e.organizacao ? `<p class="evento__org">${e.organizacao}</p>` : '<div class="ph-lines" data-ph="2"></div>'}
         ${e.link ? `<a class="link-seta" href="${e.link}" target="_blank" rel="noopener">${e.linkRotulo || 'Mais informações'} ${icone('seta')}</a>` : ''}
       </div>
-    </article>`;
+    </article>`
 }

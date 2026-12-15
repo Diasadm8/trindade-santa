@@ -38,27 +38,47 @@ const SEM_RESPOSTA = { 6: 'Título', 8: 'Seção', 11: 'Imagem', 12: 'Vídeo' }
 
 /* validação de texto/número: [tipo, subtipo, parâmetros, mensagem] */
 const VALIDACAO = {
-  1: { // número
-    1: 'número maior que', 2: 'número maior ou igual a', 3: 'número menor que',
-    4: 'número menor ou igual a', 5: 'número igual a', 6: 'número diferente de',
-    7: 'número entre', 8: 'número fora do intervalo', 9: 'é um número',
+  1: {
+    // número
+    1: 'número maior que',
+    2: 'número maior ou igual a',
+    3: 'número menor que',
+    4: 'número menor ou igual a',
+    5: 'número igual a',
+    6: 'número diferente de',
+    7: 'número entre',
+    8: 'número fora do intervalo',
+    9: 'é um número',
     10: 'é um número inteiro'
   },
-  2: { // texto
-    100: 'contém', 101: 'não contém', 102: 'é um e-mail', 103: 'é uma URL'
+  2: {
+    // texto
+    100: 'contém',
+    101: 'não contém',
+    102: 'é um e-mail',
+    103: 'é uma URL'
   },
-  3: { // tamanho do texto
-    202: 'tem no máximo (caracteres)', 203: 'tem no mínimo (caracteres)'
+  3: {
+    // tamanho do texto
+    202: 'tem no máximo (caracteres)',
+    203: 'tem no mínimo (caracteres)'
   },
-  4: { // expressão regular
-    299: 'contém o padrão', 300: 'não contém o padrão', 301: 'corresponde ao padrão',
+  4: {
+    // expressão regular
+    299: 'contém o padrão',
+    300: 'não contém o padrão',
+    301: 'corresponde ao padrão',
     302: 'não corresponde ao padrão'
   }
 }
 
 function ajuda(codigo = 1) {
-  console.error('Uso: node ferramentas/forms-info.cjs <link do formulário> [--json]')
-  console.error('     node ferramentas/forms-info.cjs --arquivo pagina-salva.html [--json]')
+  console.error(
+    'Uso: node ferramentas/forms-info.cjs <link do formulário> [--json]'
+  )
+  console.error(
+    '     node ferramentas/forms-info.cjs --arquivo pagina-salva.html [--json]'
+  )
   console.error('     … | node ferramentas/forms-info.cjs - [--json]')
   process.exit(codigo)
 }
@@ -76,8 +96,13 @@ async function lerHtml(args) {
     console.error('O parâmetro precisa ser um link http(s) do formulário.\n')
     ajuda()
   }
-  const url = alvo.replace(/\/formResponse(\?.*)?$/, '/viewform').replace(/#.*$/, '')
-  const r = await fetch(url, { redirect: 'follow', headers: { 'accept-language': 'pt-BR,pt;q=0.9' } })
+  const url = alvo
+    .replace(/\/formResponse(\?.*)?$/, '/viewform')
+    .replace(/#.*$/, '')
+  const r = await fetch(url, {
+    redirect: 'follow',
+    headers: { 'accept-language': 'pt-BR,pt;q=0.9' }
+  })
   if (!r.ok) throw new Error(`O Google respondeu ${r.status} para ${url}`)
   return r.text()
 }
@@ -97,8 +122,10 @@ function extrair(html) {
 function descreverValidacao(v) {
   if (!Array.isArray(v) || !v.length) return null
   const [tipo, sub, params, msg] = v[0]
-  const nome = (VALIDACAO[tipo] && VALIDACAO[tipo][sub]) || `tipo ${tipo}/${sub}`
-  const valor = Array.isArray(params) && params.length ? ' ' + params.join(' e ') : ''
+  const nome =
+    (VALIDACAO[tipo] && VALIDACAO[tipo][sub]) || `tipo ${tipo}/${sub}`
+  const valor =
+    Array.isArray(params) && params.length ? ' ' + params.join(' e ') : ''
   return nome + valor + (msg ? `  (mensagem: "${msg}")` : '')
 }
 
@@ -111,11 +138,17 @@ function montar(dados) {
     const tipo = it[3]
     const campos = Array.isArray(it[4]) ? it[4] : []
     if (!campos.length) {
-      outros.push({ tipo: SEM_RESPOSTA[tipo] || `tipo ${tipo}`, titulo: it[1] || '', descricao: it[2] || '' })
+      outros.push({
+        tipo: SEM_RESPOSTA[tipo] || `tipo ${tipo}`,
+        titulo: it[1] || '',
+        descricao: it[2] || ''
+      })
       continue
     }
     for (const c of campos) {
-      const opcoes = Array.isArray(c[1]) ? c[1].map((o) => o[0]).filter((o) => o !== '' && o != null) : []
+      const opcoes = Array.isArray(c[1])
+        ? c[1].map((o) => o[0]).filter((o) => o !== '' && o != null)
+        : []
       const aceitaOutro = Array.isArray(c[1]) && c[1].some((o) => o[4] === 1)
       const p = {
         entry: `entry.${c[0]}`,
@@ -128,13 +161,23 @@ function montar(dados) {
         validacao: descreverValidacao(c[4])
       }
       if (tipo === 7 && Array.isArray(c[3])) p.linha = c[3].join(', ') // grade: a linha deste campo
-      if (tipo === 5 && Array.isArray(c[1])) { // escala: rótulos das pontas
-        p.escala = { de: c[1][0] && c[1][0][0], ate: c[1][c[1].length - 1] && c[1][c[1].length - 1][0], rotulos: c[3] || [] }
+      if (tipo === 5 && Array.isArray(c[1])) {
+        // escala: rótulos das pontas
+        p.escala = {
+          de: c[1][0] && c[1][0][0],
+          ate: c[1][c[1].length - 1] && c[1][c[1].length - 1][0],
+          rotulos: c[3] || []
+        }
       }
       perguntas.push(p)
     }
   }
-  return { titulo: corpo[8] || dados[3] || '', descricao: corpo[0] || '', perguntas, outros }
+  return {
+    titulo: corpo[8] || dados[3] || '',
+    descricao: corpo[0] || '',
+    perguntas,
+    outros
+  }
 }
 
 function imprimir(f) {
@@ -142,28 +185,39 @@ function imprimir(f) {
   if (f.descricao) console.log(f.descricao)
   console.log(`${f.perguntas.length} campo(s) de resposta\n`)
   f.perguntas.forEach((p, i) => {
-    console.log(`${i + 1}. ${p.titulo}${p.obrigatoria ? '  [obrigatória]' : '  [opcional]'}`)
+    console.log(
+      `${i + 1}. ${p.titulo}${p.obrigatoria ? '  [obrigatória]' : '  [opcional]'}`
+    )
     console.log(`   código : ${p.entry}`)
     console.log(`   tipo   : ${p.tipo}`)
     if (p.linha) console.log(`   linha  : ${p.linha}`)
-    if (p.descricao) console.log(`   ajuda  : ${p.descricao.replace(/\s+/g, ' ')}`)
+    if (p.descricao)
+      console.log(`   ajuda  : ${p.descricao.replace(/\s+/g, ' ')}`)
     if (p.validacao) console.log(`   valida : ${p.validacao}`)
-    if (p.escala) console.log(`   escala : ${p.escala.rotulos.length ? p.escala.rotulos.join(' … ') : `${p.escala.de} … ${p.escala.ate}`}`)
+    if (p.escala)
+      console.log(
+        `   escala : ${p.escala.rotulos.length ? p.escala.rotulos.join(' … ') : `${p.escala.de} … ${p.escala.ate}`}`
+      )
     if (p.opcoes.length && !p.escala) {
-      console.log(`   opções : ${p.opcoes.map((o) => `"${o}"`).join(', ')}${p.aceitaOutro ? ' + "Outro"' : ''}`)
+      console.log(
+        `   opções : ${p.opcoes.map((o) => `"${o}"`).join(', ')}${p.aceitaOutro ? ' + "Outro"' : ''}`
+      )
     }
     console.log()
   })
   if (f.outros.length) {
     console.log('Itens sem resposta (títulos, seções, imagens):')
-    f.outros.forEach((o) => console.log(`   - ${o.tipo}${o.titulo ? ': ' + o.titulo : ''}`))
+    f.outros.forEach((o) =>
+      console.log(`   - ${o.tipo}${o.titulo ? ': ' + o.titulo : ''}`)
+    )
     console.log()
   }
 }
 
 ;(async () => {
   const args = process.argv.slice(2)
-  if (!args.length || args.includes('-h') || args.includes('--help')) ajuda(args.length ? 0 : 1)
+  if (!args.length || args.includes('-h') || args.includes('--help'))
+    ajuda(args.length ? 0 : 1)
   try {
     const f = montar(extrair(await lerHtml(args)))
     if (args.includes('--json')) console.log(JSON.stringify(f, null, 2))

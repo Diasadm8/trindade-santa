@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro'
   titulo="Contato | Trindade Santa"
   descricao="Fale com a Comunidade de Aliança Trindade Santa: Instagram, YouTube, canal do WhatsApp, Missões e Loja."
   caminho="contato"
-  dados={['comunidade','links']}
+  dados={['comunidade', 'links']}
 >
   <main id="conteudo">
     <section class="topo-foto topo-foto--meio">
@@ -21,8 +21,9 @@ import Base from '../layouts/Base.astro'
       </div>
       <div class="container">
         <nav class="migalhas" aria-label="Você está em">
-          <a href="./">Início</a><span aria-hidden="true">/</span
-          ><span>Contato</span>
+          <a href="./">Início</a>
+          <span aria-hidden="true">/</span>
+          <span>Contato</span>
         </nav>
         <div class="topo-foto__linha">
           <h1 data-palavras>Contato</h1>
@@ -37,42 +38,46 @@ import Base from '../layouts/Base.astro'
           <h2 data-palavras>Fale com a gente</h2>
           <ul class="canais revelar">
             <li>
-              <a data-link="instagram" target="_blank" rel="noopener"
-                ><strong>Instagram</strong><span>@ctrindadesanta</span></a
-              >
+              <a data-link="instagram" target="_blank" rel="noopener">
+                <strong>Instagram</strong>
+                <span>@ctrindadesanta</span>
+              </a>
             </li>
             <li>
-              <a data-link="facebook" target="_blank" rel="noopener"
-                ><strong>Facebook</strong><span>Comunidade Trindade Santa</span></a
-              >
+              <a data-link="facebook" target="_blank" rel="noopener">
+                <strong>Facebook</strong>
+                <span>Comunidade Trindade Santa</span>
+              </a>
             </li>
             <li>
-              <a data-link="youtube" target="_blank" rel="noopener"
-                ><strong>YouTube</strong
-                ><span>Comunidade Trindade Santa</span></a
-              >
+              <a data-link="youtube" target="_blank" rel="noopener">
+                <strong>YouTube</strong>
+                <span>Comunidade Trindade Santa</span>
+              </a>
             </li>
             <li>
-              <a data-link="spotifyArtista" target="_blank" rel="noopener"
-                ><strong>Spotify</strong><span>Músicas da comunidade</span></a
-              >
+              <a data-link="spotifyArtista" target="_blank" rel="noopener">
+                <strong>Spotify</strong>
+                <span>Músicas da comunidade</span>
+              </a>
             </li>
             <li>
-              <a data-link="canalWhatsapp" target="_blank" rel="noopener"
-                ><strong>Canal do WhatsApp</strong
-                ><span>Avisos da comunidade</span></a
-              >
+              <a data-link="canalWhatsapp" target="_blank" rel="noopener">
+                <strong>Canal do WhatsApp</strong>
+                <span>Avisos da comunidade</span>
+              </a>
             </li>
             <li>
-              <a data-link="missoesWhatsapp" target="_blank" rel="noopener"
-                ><strong>Missões</strong
-                ><span>Leve a comunidade ao seu evento</span></a
-              >
+              <a data-link="missoesWhatsapp" target="_blank" rel="noopener">
+                <strong>Missões</strong>
+                <span>Leve a comunidade ao seu evento</span>
+              </a>
             </li>
             <li>
-              <a data-link="lojaWhatsapp" target="_blank" rel="noopener"
-                ><strong>Loja</strong><span>Loja Trindade Santa</span></a
-              >
+              <a data-link="lojaWhatsapp" target="_blank" rel="noopener">
+                <strong>Loja</strong>
+                <span>Loja Trindade Santa</span>
+              </a>
             </li>
           </ul>
         </div>
@@ -80,16 +85,17 @@ import Base from '../layouts/Base.astro'
           <h3 id="t-direto">Mande uma mensagem</h3>
           <p>
             A forma mais rápida de falar com a comunidade é pelo Instagram.
-            Pedidos de oração, dúvidas sobre grupos, eventos ou o Vocacional:
-            é só escrever.
+            Pedidos de oração, dúvidas sobre grupos, eventos ou o Vocacional: é
+            só escrever.
           </p>
           <a
             class="btn btn--primario"
             data-link="instagramDireto"
             target="_blank"
             rel="noopener"
-            >Escrever no Instagram <span data-icone="seta"></span
-          ></a>
+          >
+            Escrever no Instagram <span data-icone="seta"></span>
+          </a>
           <p class="contato-direto__nota">
             Para levar a comunidade a um evento, use o contato de
             <strong>Missões</strong>. Para produtos, fale com a
@@ -101,7 +107,7 @@ import Base from '../layouts/Base.astro'
     </section>
   </main>
   <Fragment slot="scripts">
-<script is:inline>
+    <script is:inline>
       document
         .querySelectorAll('[data-link]')
         .forEach((a) => (a.href = LINKS[a.dataset.link]))

@@ -4,12 +4,12 @@
    ========================================================= */
 
 /* ---------- Inicialização ---------- */
-montarCabecalho();
-montarRodape();
-preencherMarcadores();
+montarCabecalho()
+montarRodape()
+preencherMarcadores()
 document.addEventListener('DOMContentLoaded', () => {
-  preencherMarcadores();
-  ativarRevelar();
-  ativarSubnav();
-  ativarRolagem();
-});
+  preencherMarcadores()
+  ativarRevelar()
+  ativarSubnav()
+  ativarRolagem()
+})

@@ -5,67 +5,67 @@
 
 /* ---------- Navegação ---------- */
 const PAGINAS = [
-  { href: "./", rotulo: "Início" },
+  { href: './', rotulo: 'Início' },
   {
-    href: "comunidade",
-    rotulo: "A Comunidade",
+    href: 'comunidade',
+    rotulo: 'A Comunidade',
     sub: [
-      ["comunidade", "Quem somos"],
-      ["espiritualidade", "Espiritualidade"],
-      ["musica", "Música"],
-      ["grupos", "Onde estamos"],
-    ],
+      ['comunidade', 'Quem somos'],
+      ['espiritualidade', 'Espiritualidade'],
+      ['musica', 'Música'],
+      ['grupos', 'Onde estamos']
+    ]
   },
-  { href: "itinerarios", rotulo: "Itinerários" },
+  { href: 'itinerarios', rotulo: 'Itinerários' },
   {
-    href: "eventos",
-    rotulo: "Eventos",
+    href: 'eventos',
+    rotulo: 'Eventos',
     sub: [
-      ["eventos", "Agenda"],
-      ["noite-oracional", "Noite Oracional Como Deus"],
-      ["congresso-seta", "Congresso SETA"],
-    ],
+      ['eventos', 'Agenda'],
+      ['noite-oracional', 'Noite Oracional Como Deus'],
+      ['congresso-seta', 'Congresso SETA']
+    ]
   },
-  { href: "social", rotulo: "Social e Doe" },
+  { href: 'social', rotulo: 'Social e Doe' },
   {
-    href: "contato",
-    rotulo: "Contato",
+    href: 'contato',
+    rotulo: 'Contato',
     sub: [
-      ["contato", "Fale conosco"],
-      ["links", "Nossos links"],
-    ],
-  },
-];
+      ['contato', 'Fale conosco'],
+      ['links', 'Nossos links']
+    ]
+  }
+]
 
 function paginaAtual() {
   /* Links sem ".html": /comunidade e /comunidade.html são a mesma página; a raiz é "./" */
   const nome = location.pathname
-    .split("/")
+    .split('/')
     .pop()
-    .replace(/\.html$/, "");
-  return !nome || nome === "index" ? "./" : nome;
+    .replace(/\.html$/, '')
+  return !nome || nome === 'index' ? './' : nome
 }
 
 function montarCabecalho() {
-  const alvo = document.querySelector("[data-cabecalho]");
-  if (!alvo) return;
-  const transparente = alvo.dataset.cabecalho === "transparente";
-  const atual = paginaAtual();
+  const alvo = document.querySelector('[data-cabecalho]')
+  if (!alvo) return
+  const transparente = alvo.dataset.cabecalho === 'transparente'
+  const atual = paginaAtual()
   const links = PAGINAS.map((p) => {
     if (!p.sub)
-      return `<a href="${p.href}"${p.href === atual ? ' aria-current="page"' : ""}>${p.rotulo}</a>`;
-    const dentro = p.sub.some((s) => s[0] === atual);
+      return `<a href="${p.href}"${p.href === atual ? ' aria-current="page"' : ''}>${p.rotulo}</a>`
+    const dentro = p.sub.some((s) => s[0] === atual)
     return `
       <div class="nav__grupo">
-        <a href="${p.href}" class="nav__pai"${dentro ? ' aria-current="page"' : ""} aria-haspopup="true">${p.rotulo}
+        <a href="${p.href}" class="nav__pai"${dentro ? ' aria-current="page"' : ''} aria-haspopup="true">${p.rotulo}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="nav__sub">${p.sub.map((s) => `<a href="${s[0]}"${s[0] === atual ? ' aria-current="page"' : ""}>${s[1]}</a>`).join("")}</div>
-      </div>`;
-  }).join("");
+        <div class="nav__sub">${p.sub.map((s) => `<a href="${s[0]}"${s[0] === atual ? ' aria-current="page"' : ''}>${s[1]}</a>`).join('')}</div>
+      </div>`
+  }).join('')
 
   alvo.outerHTML = `
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="header ${transparente ? "header--transparente" : "header--solido"}" id="header">
+  <header class="header ${transparente ? 'header--transparente' : 'header--solido'}" id="header">
     <div class="container">
       <a href="./" class="logo" aria-label="Comunidade de Aliança Trindade Santa — início">
         <img class="logo__img logo__img--branco" src="assets/img/marca/logo-reduzido-branco.svg" alt="Comunidade de Aliança Trindade Santa" width="99" height="46">
@@ -75,55 +75,55 @@ function montarCabecalho() {
       <div class="nav-fundo" aria-hidden="true"></div>
       <nav class="nav" id="nav" aria-label="Principal">
         ${links}
-        <a href="faca-parte" class="btn btn--primario"${atual === "faca-parte" ? ' aria-current="page"' : ""}>Faça parte</a>
+        <a href="faca-parte" class="btn btn--primario"${atual === 'faca-parte' ? ' aria-current="page"' : ''}>Faça parte</a>
         <div class="nav__redes">
-          <a href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icone("instagram")}</a>
-          <a href="${LINKS.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${icone("youtube")}</a>
-          <button type="button" class="redes__plataformas" data-plataformas aria-label="Escute em todas as plataformas" aria-haspopup="dialog">${icone("nota")}</button>
-          <a href="${LINKS.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icone("facebook")}</a>
-          <a href="${LINKS.canalWhatsapp}" target="_blank" rel="noopener" aria-label="Canal do WhatsApp">${icone("whatsapp")}</a>
+          <a href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icone('instagram')}</a>
+          <a href="${LINKS.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${icone('youtube')}</a>
+          <button type="button" class="redes__plataformas" data-plataformas aria-label="Escute em todas as plataformas" aria-haspopup="dialog">${icone('nota')}</button>
+          <a href="${LINKS.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icone('facebook')}</a>
+          <a href="${LINKS.canalWhatsapp}" target="_blank" rel="noopener" aria-label="Canal do WhatsApp">${icone('whatsapp')}</a>
         </div>
       </nav>
     </div>
-  </header>`;
+  </header>`
 
-  const header = document.getElementById("header");
-  if (window.montarAcessibilidade) window.montarAcessibilidade(header);
+  const header = document.getElementById('header')
+  if (window.montarAcessibilidade) window.montarAcessibilidade(header)
 
   const aoRolar = () =>
-    header.classList.toggle("is-scrolled", window.scrollY > 40);
+    header.classList.toggle('is-scrolled', window.scrollY > 40)
   if (transparente) {
-    aoRolar();
-    window.addEventListener("scroll", aoRolar, { passive: true });
+    aoRolar()
+    window.addEventListener('scroll', aoRolar, { passive: true })
   }
 
-  const botao = header.querySelector(".menu-toggle");
+  const botao = header.querySelector('.menu-toggle')
   const definir = (aberto) => {
-    document.documentElement.classList.toggle("menu-aberto", aberto);
-    botao.setAttribute("aria-expanded", aberto);
-    botao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
-  };
-  botao.addEventListener("click", () =>
-    definir(!document.documentElement.classList.contains("menu-aberto")),
-  );
+    document.documentElement.classList.toggle('menu-aberto', aberto)
+    botao.setAttribute('aria-expanded', aberto)
+    botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu')
+  }
+  botao.addEventListener('click', () =>
+    definir(!document.documentElement.classList.contains('menu-aberto'))
+  )
   header
-    .querySelector(".nav-fundo")
-    .addEventListener("click", () => definir(false));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") definir(false);
-  });
-  window.matchMedia("(min-width: 1181px)").addEventListener("change", (e) => {
-    if (e.matches) definir(false);
-  });
+    .querySelector('.nav-fundo')
+    .addEventListener('click', () => definir(false))
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') definir(false)
+  })
+  window.matchMedia('(min-width: 1181px)').addEventListener('change', (e) => {
+    if (e.matches) definir(false)
+  })
   header
-    .querySelectorAll(".nav a")
-    .forEach((a) => a.addEventListener("click", () => definir(false)));
+    .querySelectorAll('.nav a')
+    .forEach((a) => a.addEventListener('click', () => definir(false)))
 }
 
 function montarRodape() {
-  const alvo = document.querySelector("[data-rodape]");
-  if (!alvo) return;
-  const ano = new Date().getFullYear();
+  const alvo = document.querySelector('[data-rodape]')
+  if (!alvo) return
+  const ano = new Date().getFullYear()
   alvo.outerHTML = `
   <footer class="footer">
     <div class="container">
@@ -135,11 +135,11 @@ function montarRodape() {
           <p class="footer__lema">À Trindade Santa,<br><em>nosso louvor e adoração</em></p>
           <p class="footer__dados">${COMUNIDADE.cidade} | ${COMUNIDADE.diocese}</p>
           <div class="redes">
-            <a href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icone("instagram")}</a>
-            <a href="${LINKS.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${icone("youtube")}</a>
-            <button type="button" class="redes__plataformas" data-plataformas aria-label="Escute em todas as plataformas" aria-haspopup="dialog">${icone("nota")}</button>
-            <a href="${LINKS.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icone("facebook")}</a>
-            <a href="${LINKS.canalWhatsapp}" target="_blank" rel="noopener" aria-label="Canal do WhatsApp">${icone("whatsapp")}</a>
+            <a href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icone('instagram')}</a>
+            <a href="${LINKS.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${icone('youtube')}</a>
+            <button type="button" class="redes__plataformas" data-plataformas aria-label="Escute em todas as plataformas" aria-haspopup="dialog">${icone('nota')}</button>
+            <a href="${LINKS.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icone('facebook')}</a>
+            <a href="${LINKS.canalWhatsapp}" target="_blank" rel="noopener" aria-label="Canal do WhatsApp">${icone('whatsapp')}</a>
           </div>
         </div>
         <div>
@@ -183,71 +183,69 @@ function montarRodape() {
       </div>
       <p class="footer__credito">Site desenvolvido por <a href="https://github.com/diasadm8" target="_blank" rel="noopener">Gabriel de Almeida Dias</a> e <a href="https://github.com/davi-furtado" target="_blank" rel="noopener">Davi Reis Furtado</a></p>
     </div>
-  </footer>`;
+  </footer>`
 }
 
 /* ---------- Modal "Escute em todas as plataformas" (botão da nota musical) ---------- */
-(function () {
+;(function () {
   const PLATAFORMAS = [
-    ["YouTube", "youtube", "youtube"],
-    ["Spotify", "spotifyArtista", "spotify"],
-    ["Apple Music", "appleMusic", "appleMusic"],
-    ["Amazon Music", "amazonMusic", "amazonMusic"],
-    ["Deezer", "deezer", "deezer"],
-  ];
+    ['YouTube', 'youtube', 'youtube'],
+    ['Spotify', 'spotifyArtista', 'spotify'],
+    ['Apple Music', 'appleMusic', 'appleMusic'],
+    ['Amazon Music', 'amazonMusic', 'amazonMusic'],
+    ['Deezer', 'deezer', 'deezer']
+  ]
   let dialogo = null,
-    retorno = null;
+    retorno = null
 
   function montar() {
-    dialogo = document.createElement("dialog");
-    dialogo.className = "plat";
-    dialogo.tabIndex = -1;
-    dialogo.setAttribute("aria-labelledby", "plat-titulo");
+    dialogo = document.createElement('dialog')
+    dialogo.className = 'plat'
+    dialogo.tabIndex = -1
+    dialogo.setAttribute('aria-labelledby', 'plat-titulo')
     const itens = PLATAFORMAS.filter(([, k]) => LINKS[k])
       .map(
         ([nome, k, ic]) =>
-          `<li><a href="${LINKS[k]}" target="_blank" rel="noopener">${icone(ic)}<span>${nome}</span></a></li>`,
+          `<li><a href="${LINKS[k]}" target="_blank" rel="noopener">${icone(ic)}<span>${nome}</span></a></li>`
       )
-      .join("");
+      .join('')
     dialogo.innerHTML = `
       <div class="plat__topo"><h2 id="plat-titulo">Escute em todas as plataformas</h2>
         <button type="button" class="plat__fechar" aria-label="Fechar">&times;</button></div>
       <ul class="plat__lista">${itens}</ul>
-      <a class="plat__mais" href="musica#plataformas">Ver a página de Música</a>`;
-    document.body.appendChild(dialogo);
-    dialogo.querySelector(".plat__fechar").addEventListener("click", fechar);
-    dialogo.addEventListener("click", (e) => {
-      if (e.target === dialogo) fechar();
-    });
-    dialogo.addEventListener("cancel", (e) => {
-      e.preventDefault();
-      fechar();
-    });
+      <a class="plat__mais" href="musica#plataformas">Ver a página de Música</a>`
+    document.body.appendChild(dialogo)
+    dialogo.querySelector('.plat__fechar').addEventListener('click', fechar)
+    dialogo.addEventListener('click', (e) => {
+      if (e.target === dialogo) fechar()
+    })
+    dialogo.addEventListener('cancel', (e) => {
+      e.preventDefault()
+      fechar()
+    })
     dialogo
-      .querySelectorAll("a")
-      .forEach((a) =>
-        a.addEventListener("click", () => setTimeout(fechar, 50)),
-      );
+      .querySelectorAll('a')
+      .forEach((a) => a.addEventListener('click', () => setTimeout(fechar, 50)))
   }
   function abrir(origem) {
-    if (!dialogo) montar();
-    retorno = origem;
-    dialogo.showModal();
-    dialogo.focus(); // o foco vai para o próprio modal, não para o botão de fechar (que ganhava um aro)
-    document.documentElement.classList.add("plat-aberto"); // trava a rolagem da página por trás
-    requestAnimationFrame(() => dialogo.classList.add("is-aberto"));
+    if (!dialogo) montar()
+    retorno = origem
+    dialogo.showModal()
+    dialogo.focus() // o foco vai para o próprio modal, não para o botão de fechar (que ganhava um aro)
+    document.documentElement.classList.add('plat-aberto') // trava a rolagem da página por trás
+    requestAnimationFrame(() => dialogo.classList.add('is-aberto'))
   }
   function fechar() {
-    if (!dialogo || !dialogo.open) return;
-    dialogo.classList.remove("is-aberto");
+    if (!dialogo || !dialogo.open) return
+    dialogo.classList.remove('is-aberto')
     setTimeout(() => {
-      dialogo.close();
-      document.documentElement.classList.remove("plat-aberto");
-      if (retorno) retorno.focus();
-    }, 180);
+      dialogo.close()
+      document.documentElement.classList.remove('plat-aberto')
+      if (retorno) retorno.focus()
+    }, 180)
   }
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-plataformas]");
-    if (b) abrir(b);
-  });
-})();
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-plataformas]')
+    if (b) abrir(b)
+  })
+})()

@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro'
   descricao="Congresso SETA, Seguir a Trilha do Amor: o maior congresso católico da região, em Itaperuna – RJ."
   caminho="congresso-seta"
   classeCorpo="pagina-evento pagina-seta"
-  dados={['comunidade','eventos-especiais','links']}
+  dados={['comunidade', 'eventos-especiais', 'links']}
   corTema="#e8463d"
 >
   <main id="conteudo">
@@ -24,9 +24,11 @@ import Base from '../layouts/Base.astro'
       </div>
       <div class="container seta-topo__conteudo">
         <nav class="migalhas" aria-label="Você está em">
-          <a href="./">Início</a><span aria-hidden="true">/</span
-          ><a href="eventos">Eventos</a><span aria-hidden="true">/</span
-          ><span>Congresso SETA</span>
+          <a href="./">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="eventos">Eventos</a>
+          <span aria-hidden="true">/</span>
+          <span>Congresso SETA</span>
         </nav>
         <p class="seta-topo__sup">Congresso</p>
         <h1 class="seta-topo__nome">SETA</h1>
@@ -94,22 +96,29 @@ import Base from '../layouts/Base.astro'
       <div class="container lt__topo">
         <div class="lt__texto">
           <p class="lt__sup">Congresso SETA</p>
-          <h2 id="lt-titulo" data-palavras>A trilha até aqui</h2>
+          <h2 id="lt-titulo" data-palavras>
+            A trilha até aqui
+          </h2>
           <p class="lt__lede revelar">
-            A arte de divulgação de cada edição, em ordem, do primeiro SETA
-            até hoje. Arraste para o lado.
+            A arte de divulgação de cada edição, em ordem, do primeiro SETA até
+            hoje. Arraste para o lado.
           </p>
         </div>
         <div class="lt__ano" aria-live="polite">
-          <span class="lt__ano-num" data-lt-ano>2003</span>
-          <span class="lt__ano-ed" data-lt-ed>1º SETA</span>
+          <span class="lt__ano-num" data-lt-ano>
+            2003
+          </span>
+          <span class="lt__ano-ed" data-lt-ed>
+            1º SETA
+          </span>
         </div>
       </div>
       <div class="container lt__ctrl">
-        <span class="lt__dica" aria-hidden="true"
-          ><b class="so-mouse">Arraste</b><b class="so-toque">Deslize</b>
-          <i></i
-        ></span>
+        <span class="lt__dica" aria-hidden="true">
+          <b class="so-mouse">Arraste</b>
+          <b class="so-toque">Deslize</b>
+          <i></i>
+        </span>
         <div class="lt__botoes">
           <button
             type="button"
@@ -240,35 +249,36 @@ import Base from '../layouts/Base.astro'
           data-link="instagram"
           target="_blank"
           rel="noopener"
-          >Acompanhe no Instagram <span data-icone="seta"></span
-        ></a>
+        >
+          Acompanhe no Instagram <span data-icone="seta"></span>
+        </a>
       </div>
     </section>
   </main>
   <Fragment slot="scripts">
-<script is:inline>
-      (function () {
-        const ev = EVENTOS_ESPECIAIS["congresso-seta"];
-        const u = ev.ultima;
-        document.querySelector("[data-seta-sobre]").innerHTML = ev.sobre
+    <script is:inline>
+      ;(function () {
+        const ev = EVENTOS_ESPECIAIS['congresso-seta']
+        const u = ev.ultima
+        document.querySelector('[data-seta-sobre]').innerHTML = ev.sobre
           .map((p) => `<p>${p}</p>`)
-          .join("");
-        document.querySelector("[data-seta-quando]").innerHTML =
-          `${u.quando}<br>${u.local}`;
-        document.querySelector("[data-seta-nomes]").innerHTML = u.presencas
+          .join('')
+        document.querySelector('[data-seta-quando]').innerHTML =
+          `${u.quando}<br>${u.local}`
+        document.querySelector('[data-seta-nomes]').innerHTML = u.presencas
           .map(
             (p, i) =>
-              `<li class="revelar" style="transition-delay:${i * 60}ms"><strong>${p.nome}</strong><span>${p.sub}</span></li>`,
+              `<li class="revelar" style="transition-delay:${i * 60}ms"><strong>${p.nome}</strong><span>${p.sub}</span></li>`
           )
-          .join("");
-        document.querySelector("[data-seta-real]").textContent = u.realizacao;
+          .join('')
+        document.querySelector('[data-seta-real]').textContent = u.realizacao
         document
-          .querySelectorAll("[data-link]")
-          .forEach((a) => (a.href = LINKS[a.dataset.link]));
-        preencherMarcadores();
-        ativarRevelar();
-      })();
+          .querySelectorAll('[data-link]')
+          .forEach((a) => (a.href = LINKS[a.dataset.link]))
+        preencherMarcadores()
+        ativarRevelar()
+      })()
     </script>
-<script is:inline src="assets/js/linha-seta.js"></script>
+    <script is:inline src="assets/js/linha-seta.js"></script>
   </Fragment>
 </Base>

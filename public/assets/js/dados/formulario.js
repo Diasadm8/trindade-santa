@@ -20,5 +20,5 @@ const FORM_PERGUNTAS = {
     privado: null
   },
   valorPrivado: 'Sim',
-  duvidaObrigatoria: true     // igual ao Forms: se a pergunta deixar de ser obrigatória lá, troque para false (e o site passa a exigir ao menos uma dúvida ou sugestão)
-};
+  duvidaObrigatoria: true // igual ao Forms: se a pergunta deixar de ser obrigatória lá, troque para false (e o site passa a exigir ao menos uma dúvida ou sugestão)
+}

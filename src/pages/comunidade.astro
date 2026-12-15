@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro'
   titulo="A Comunidade | Trindade Santa"
   descricao="Comunidade de Aliança Trindade Santa: nascida de um grupo de oração em Itaperuna, reconhecida pela Diocese de Campos."
   caminho="comunidade"
-  dados={['comunidade','grupos','historia','links']}
+  dados={['comunidade', 'grupos', 'historia', 'links']}
   corTema="#071937"
 >
   <main id="conteudo">
@@ -22,8 +22,9 @@ import Base from '../layouts/Base.astro'
       </div>
       <div class="container">
         <nav class="migalhas" aria-label="Você está em">
-          <a href="./">Início</a><span aria-hidden="true">/</span
-          ><span>A Comunidade</span>
+          <a href="./">Início</a>
+          <span aria-hidden="true">/</span>
+          <span>A Comunidade</span>
         </nav>
         <div class="topo-foto__linha">
           <h1 data-palavras>A Comunidade</h1>
@@ -52,13 +53,13 @@ import Base from '../layouts/Base.astro'
           <h2 data-palavras>Comunidade de Aliança</h2>
           <div class="texto-corrido revelar">
             <p>
-              A Trindade Santa nasceu em Itaperuna, no noroeste fluminense.
-              Foi reconhecida pela Diocese de Campos em 2013 e recebeu o
-              decreto definitivo em 2018.
+              A Trindade Santa nasceu em Itaperuna, no noroeste fluminense. Foi
+              reconhecida pela Diocese de Campos em 2013 e recebeu o decreto
+              definitivo em 2018.
             </p>
             <p>
-              Hoje serve no Rio de Janeiro e em Minas Gerais. Seus sinais são
-              o louvor, a adoração e a comunhão.
+              Hoje serve no Rio de Janeiro e em Minas Gerais. Seus sinais são o
+              louvor, a adoração e a comunhão.
             </p>
           </div>
         </div>
@@ -88,7 +89,9 @@ import Base from '../layouts/Base.astro'
     <!-- CARISMA (inclui o que eram "Nossos símbolos") -->
     <section class="bloco bloco--azul carisma" id="carisma">
       <div class="container">
-        <h2 data-palavras>Nosso <em>carisma</em></h2>
+        <h2 data-palavras>
+          Nosso <em>carisma</em>
+        </h2>
         <div class="carisma__linhas">
           <div class="carisma__linha revelar">
             <span data-selo="pai"></span>
@@ -118,10 +121,7 @@ import Base from '../layouts/Base.astro'
         <div class="hist__raios"></div>
         <div class="hist__graos"></div>
         <span class="hist__fantasma hist__fantasma--pai" data-v="-.10"></span>
-        <span
-          class="hist__fantasma hist__fantasma--filho"
-          data-v=".08"
-        ></span>
+        <span class="hist__fantasma hist__fantasma--filho" data-v=".08"></span>
         <span
           class="hist__fantasma hist__fantasma--espirito"
           data-v="-.16"
@@ -134,11 +134,7 @@ import Base from '../layouts/Base.astro'
           <p class="hist__abertura" data-hist-abertura></p>
         </header>
         <div class="hist__corpo" data-hist-corpo>
-          <svg
-            class="hist__fio"
-            aria-hidden="true"
-            preserveAspectRatio="none"
-          >
+          <svg class="hist__fio" aria-hidden="true" preserveAspectRatio="none">
             <path class="hist__fio-base" />
             <path class="hist__fio-ouro" />
           </svg>
@@ -164,7 +160,9 @@ import Base from '../layouts/Base.astro'
           <h2 class="fundador__nome">Reginaldo Braz</h2>
           <div class="fundador__texto" data-fundador-texto></div>
           <blockquote class="fundador__frase">
-            <span class="citacao__aspas" aria-hidden="true">“</span>
+            <span class="citacao__aspas" aria-hidden="true">
+              “
+            </span>
             <p data-fundador-frase></p>
             <cite>Reginaldo Braz | Fundador</cite>
           </blockquote>
@@ -191,35 +189,37 @@ import Base from '../layouts/Base.astro'
           width="900"
           height="267"
         />
-        <h2 data-palavras>Amor que vira <em>ação</em></h2>
+        <h2 data-palavras>
+          Amor que vira <em>ação</em>
+        </h2>
         <p class="revelar">
           A Associação Trindade Santa é a própria comunidade, organizada para
           servir: os serviços sociais e a evangelização dos jovens.
         </p>
-        <a href="social" class="btn btn--amarelo revelar"
-          >Conheça e doe <span data-icone="seta"></span
-        ></a>
+        <a href="social" class="btn btn--amarelo revelar">
+          Conheça e doe <span data-icone="seta"></span>
+        </a>
       </div>
     </section>
   </main>
   <Fragment slot="scripts">
-<script is:inline src="assets/js/historia.js"></script>
-<script is:inline>
-      (function () {
+    <script is:inline src="assets/js/historia.js"></script>
+    <script is:inline>
+      ;(function () {
         /* Seção do fundador (dados em FUNDADOR, dados/ (assets/js/dados)) */
         const esc = (s) =>
-          String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-        const retrato = document.querySelector("[data-fundador-retrato]");
+          String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        const retrato = document.querySelector('[data-fundador-retrato]')
         retrato.innerHTML = FUNDADOR.foto
           ? `<div class="ph-img tem-foto [--proporcao:4/5]"><img src="assets/img/fundador/${esc(FUNDADOR.foto)}" alt="${esc(FUNDADOR.nome)}" loading="lazy"></div>`
-          : "";
-        document.querySelector("[data-fundador-texto]").innerHTML =
-          FUNDADOR.texto.map((t) => `<p>${esc(t)}</p>`).join("");
-        document.querySelector("[data-fundador-frase]").textContent =
-          FUNDADOR.frase;
-        preencherMarcadores();
-        ativarRevelar();
-      })();
+          : ''
+        document.querySelector('[data-fundador-texto]').innerHTML =
+          FUNDADOR.texto.map((t) => `<p>${esc(t)}</p>`).join('')
+        document.querySelector('[data-fundador-frase]').textContent =
+          FUNDADOR.frase
+        preencherMarcadores()
+        ativarRevelar()
+      })()
     </script>
   </Fragment>
 </Base>

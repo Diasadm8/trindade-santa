@@ -50,6 +50,8 @@ Abra http://localhost. O servidor escuta em `0.0.0.0` (`dev` e `preview`), entã
 | `npm run build` | gera o site pronto em `dist/` |
 | `npm run preview` | serve o `dist/` do jeito que vai para o ar, em `/trindade-santa/` |
 | `npm run prepare-assets` | copia fontes e Leaflet de `node_modules` para `public/assets/vendor/` (também roda automaticamente antes de `dev` e `build`) |
+| `npm run format` | formata JS, `.astro` e JSON com o Prettier (sem ponto e vírgula, aspas simples; config em `.prettierrc.json`) |
+| `npm run format:check` | só confere a formatação, sem alterar nada |
 | `npm run forms:info -- "<link>"` | lista as perguntas de um Google Forms (veja [Pergunte e Responderemos](#pergunte-e-responderemos-formulário-dos-itinerários)) |
 
 ## Estrutura

@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro'
   descricao="Noite Oracional Quem Como Deus: uma noite inteira de oração com os arcanjos Miguel, Gabriel e Rafael."
   caminho="noite-oracional"
   classeCorpo="pagina-evento pagina-noite"
-  dados={['comunidade','eventos-especiais','links']}
+  dados={['comunidade', 'eventos-especiais', 'links']}
   corTema="#120406"
 >
   <main id="conteudo">
@@ -24,9 +24,11 @@ import Base from '../layouts/Base.astro'
       </div>
       <div class="container noite-topo__conteudo">
         <nav class="migalhas" aria-label="Você está em">
-          <a href="./">Início</a><span aria-hidden="true">/</span
-          ><a href="eventos">Eventos</a><span aria-hidden="true">/</span
-          ><span>Noite Oracional</span>
+          <a href="./">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="eventos">Eventos</a>
+          <span aria-hidden="true">/</span>
+          <span>Noite Oracional</span>
         </nav>
         <img
           class="noite-topo__logo"
@@ -38,12 +40,14 @@ import Base from '../layouts/Base.astro'
         <h1 class="noite-topo__titulo">Noite Oracional</h1>
       </div>
     </section>
-  
+
     <!-- SOBRE -->
     <section class="bloco noite-sobre">
       <div class="container par">
         <div>
-          <h2 data-palavras>Uma noite inteira de <em>oração</em></h2>
+          <h2 data-palavras>
+            Uma noite inteira de <em>oração</em>
+          </h2>
           <div class="texto-corrido revelar" data-noite-sobre></div>
         </div>
         <div class="dupla">
@@ -68,10 +72,12 @@ import Base from '../layouts/Base.astro'
         </div>
       </div>
     </section>
-  
+
     <!-- OS TRÊS ARCANJOS -->
     <section class="qcd-arcanjos" aria-labelledby="t-qcd-arcanjos">
-      <h2 class="visually-hidden" id="t-qcd-arcanjos">Os três arcanjos</h2>
+      <h2 class="visually-hidden" id="t-qcd-arcanjos">
+        Os três arcanjos
+      </h2>
       <div class="qcd-arcanjo">
         <img
           src="assets/img/fotos/noite2025/01.jxl"
@@ -81,8 +87,8 @@ import Base from '../layouts/Base.astro'
           height="1920"
         />
         <div class="container qcd-arcanjo__linha">
-          <span class="qcd-arcanjo__nome">Miguel</span
-          ><span class="qcd-arcanjo__sentido">“Quem como Deus?”</span>
+          <span class="qcd-arcanjo__nome">Miguel</span>
+          <span class="qcd-arcanjo__sentido">“Quem como Deus?”</span>
         </div>
       </div>
       <div class="qcd-arcanjo">
@@ -94,8 +100,8 @@ import Base from '../layouts/Base.astro'
           height="1920"
         />
         <div class="container qcd-arcanjo__linha">
-          <span class="qcd-arcanjo__nome">Gabriel</span
-          ><span class="qcd-arcanjo__sentido">“Força de Deus”</span>
+          <span class="qcd-arcanjo__nome">Gabriel</span>
+          <span class="qcd-arcanjo__sentido">“Força de Deus”</span>
         </div>
       </div>
       <div class="qcd-arcanjo">
@@ -107,12 +113,12 @@ import Base from '../layouts/Base.astro'
           height="1920"
         />
         <div class="container qcd-arcanjo__linha">
-          <span class="qcd-arcanjo__nome">Rafael</span
-          ><span class="qcd-arcanjo__sentido">“Deus cura”</span>
+          <span class="qcd-arcanjo__nome">Rafael</span>
+          <span class="qcd-arcanjo__sentido">“Deus cura”</span>
         </div>
       </div>
     </section>
-  
+
     <!-- FOTOS 2025: fita que se arrasta -->
     <section class="bloco noite-fotos">
       <div class="container">
@@ -196,7 +202,7 @@ import Base from '../layouts/Base.astro'
         />
       </div>
     </section>
-  
+
     <!-- FECHAMENTO -->
     <section class="chamada-foto noite-final">
       <img
@@ -217,13 +223,14 @@ import Base from '../layouts/Base.astro'
           data-link="instagram"
           target="_blank"
           rel="noopener"
-          >Acompanhe no Instagram <span data-icone="seta"></span
-        ></a>
+        >
+          Acompanhe no Instagram <span data-icone="seta"></span>
+        </a>
       </div>
     </section>
   </main>
   <Fragment slot="scripts">
-<script is:inline>
+    <script is:inline>
       ;(function () {
         const ev = EVENTOS_ESPECIAIS['noite-oracional']
         document.querySelector('[data-noite-sobre]').innerHTML = ev.sobre

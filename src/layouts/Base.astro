@@ -33,19 +33,36 @@ interface Props {
 }
 
 const {
-  titulo, descricao, caminho = '', cabecalho = 'transparente', classeCorpo,
-  dados = [], movimento = true, indexar = true, corTema = '#0b4ea2', tituloSocial, descricaoSocial
+  titulo,
+  descricao,
+  caminho = '',
+  cabecalho = 'transparente',
+  classeCorpo,
+  dados = [],
+  movimento = true,
+  indexar = true,
+  corTema = '#0b4ea2',
+  tituloSocial,
+  descricaoSocial
 } = Astro.props
 
 const SITE = 'https://diasadm8.github.io/trindade-santa/'
 const url = SITE + caminho
 const imagem = SITE + 'assets/img/og.jpg'
 const baseHref = import.meta.env.BASE_URL.replace(/\/?$/, '/')
-const NUCLEO = ['simbolos', 'datas', 'navegacao', 'marcadores', 'rolagem', 'cartao-evento', 'local']
+const NUCLEO = [
+  'simbolos',
+  'datas',
+  'navegacao',
+  'marcadores',
+  'rolagem',
+  'cartao-evento',
+  'local'
+]
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-dev={import.meta.env.DEV ? "true" : undefined}>
+<html lang="pt-BR" data-dev={import.meta.env.DEV ? 'true' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -63,9 +80,15 @@ const NUCLEO = ['simbolos', 'datas', 'navegacao', 'marcadores', 'rolagem', 'cart
       <>
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="pt_BR" />
-        <meta property="og:site_name" content="Comunidade de Aliança Trindade Santa" />
+        <meta
+          property="og:site_name"
+          content="Comunidade de Aliança Trindade Santa"
+        />
         <meta property="og:title" content={tituloSocial ?? titulo} />
-        <meta property="og:description" content={descricaoSocial ?? descricao} />
+        <meta
+          property="og:description"
+          content={descricaoSocial ?? descricao}
+        />
         <meta property="og:url" content={url} />
         <meta property="og:image" content={imagem} />
         <meta property="og:image:width" content="1200" />
@@ -76,10 +99,29 @@ const NUCLEO = ['simbolos', 'datas', 'navegacao', 'marcadores', 'rolagem', 'cart
 
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="assets/img/favicon-16.png" type="image/png" sizes="16x16" />
-    <link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96" />
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180" />
+    <link
+      rel="icon"
+      href="assets/img/favicon-32.png"
+      type="image/png"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      href="assets/img/favicon-16.png"
+      type="image/png"
+      sizes="16x16"
+    />
+    <link
+      rel="icon"
+      href="assets/img/favicon-96.png"
+      type="image/png"
+      sizes="96x96"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="assets/img/apple-touch-icon.png"
+      sizes="180x180"
+    />
     <link rel="manifest" href="site.webmanifest" />
 
     <link rel="stylesheet" href="assets/vendor/fonts/fonts.css" />
@@ -90,7 +132,8 @@ const NUCLEO = ['simbolos', 'datas', 'navegacao', 'marcadores', 'rolagem', 'cart
   <body class={classeCorpo}>
     <noscript>
       <p class="sem-js">
-        Este site precisa de JavaScript para funcionar. Ative o JavaScript no navegador e atualize a página.
+        Este site precisa de JavaScript para funcionar. Ative o JavaScript no
+        navegador e atualize a página.
       </p>
     </noscript>
 
@@ -104,7 +147,9 @@ const NUCLEO = ['simbolos', 'datas', 'navegacao', 'marcadores', 'rolagem', 'cart
     {dados.map((d) => (
       <script is:inline src={`assets/js/dados/${d}.js`}></script>
     ))}
-    {NUCLEO.map((n) => <script is:inline src={`assets/js/nucleo/${n}.js`}></script>)}
+    {NUCLEO.map((n) => (
+      <script is:inline src={`assets/js/nucleo/${n}.js`}></script>
+    ))}
     <script is:inline src="assets/js/marca.js"></script>
     <slot name="scripts" />
     {movimento && <script is:inline src="assets/js/movimento.js"></script>}

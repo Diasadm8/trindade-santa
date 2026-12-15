@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro'
   descricao="Mande a sua dúvida ou sugestão para os itinerários espirituais da Comunidade Trindade Santa. Seu nome não será revelado."
   caminho="perguntas"
   classeCorpo="pagina-perg"
-  dados={['comunidade','formulario','itinerarios','links']}
+  dados={['comunidade', 'formulario', 'itinerarios', 'links']}
   corTema="#071937"
 >
   <main id="conteudo">
@@ -16,10 +16,11 @@ import Base from '../layouts/Base.astro'
       <div class="container perg-grade">
         <div class="perg-intro">
           <nav class="migalhas" aria-label="Você está em">
-            <a href="./">Início</a><span aria-hidden="true">/</span
-            ><a href="itinerarios">Itinerários</a
-            ><span aria-hidden="true">/</span
-            ><span>Pergunte e Responderemos</span>
+            <a href="./">Início</a>
+            <span aria-hidden="true">/</span>
+            <a href="itinerarios">Itinerários</a>
+            <span aria-hidden="true">/</span>
+            <span>Pergunte e Responderemos</span>
           </nav>
           <h1>Pergunte e Responderemos</h1>
           <p class="perg-lead">
@@ -28,16 +29,14 @@ import Base from '../layouts/Base.astro'
           </p>
           <ol class="perg-passos">
             <li>Escreva a sua dúvida ou sugestão.</li>
+            <li>A equipe dos itinerários lê tudo, sem divulgar o seu nome.</li>
             <li>
-              A equipe dos itinerários lê tudo, sem divulgar o seu nome.
-            </li>
-            <li>
-              A resposta vem nos próximos itinerários ou, se você pedir, no
-              seu telefone.
+              A resposta vem nos próximos itinerários ou, se você pedir, no seu
+              telefone.
             </li>
           </ol>
         </div>
-  
+
         <div class="perg-cartao">
           <form
             class="perg-form"
@@ -57,14 +56,18 @@ import Base from '../layouts/Base.astro'
                 href="https://policies.google.com/privacy?hl=pt-BR"
                 target="_blank"
                 rel="noopener"
-                >Política de Privacidade do Google</a
-              > e a nossa <a href="privacidade">política de privacidade</a>.
+              >
+                Política de Privacidade do Google
+              </a>{' '}
+              e a nossa <a href="privacidade">política de privacidade</a>.
             </p>
             <div class="perg-campo">
-              <label for="perg-duvida"
-                >Minhas dúvidas
-                <span class="perg-obr" aria-hidden="true">*</span></label
-              >
+              <label for="perg-duvida">
+                Minhas dúvidas
+                <span class="perg-obr" aria-hidden="true">
+                  *
+                </span>
+              </label>
               <textarea
                 id="perg-duvida"
                 name="duvida"
@@ -73,18 +76,14 @@ import Base from '../layouts/Base.astro'
                 required
                 aria-describedby="perg-duvida-cont perg-duvida-erro"
               ></textarea>
-              <p
-                class="perg-cont"
-                id="perg-duvida-cont"
-                aria-hidden="true"
-              ></p>
+              <p class="perg-cont" id="perg-duvida-cont" aria-hidden="true"></p>
               <p class="perg-erro" id="perg-duvida-erro" hidden></p>
             </div>
-  
+
             <div class="perg-campo">
-              <label for="perg-sugestao"
-                >Sugestão de temas para o mural extra do Itinerário</label
-              >
+              <label for="perg-sugestao">
+                Sugestão de temas para o mural extra do Itinerário
+              </label>
               <textarea
                 id="perg-sugestao"
                 name="sugestao"
@@ -99,7 +98,7 @@ import Base from '../layouts/Base.astro'
               ></p>
               <p class="perg-erro" id="perg-sugestao-erro" hidden></p>
             </div>
-  
+
             <div class="perg-campo">
               <label for="perg-nome">Nome</label>
               <input
@@ -112,7 +111,7 @@ import Base from '../layouts/Base.astro'
               />
               <p class="perg-erro" id="perg-nome-erro" hidden></p>
             </div>
-  
+
             <div class="perg-campo perg-campo--check">
               <input
                 id="perg-privado"
@@ -121,16 +120,16 @@ import Base from '../layouts/Base.astro'
                 aria-controls="perg-tel-caixa"
                 aria-expanded="false"
               />
-              <label for="perg-privado"
-                >Quero ser respondido no privado</label
-              >
+              <label for="perg-privado">Quero ser respondido no privado</label>
             </div>
-  
+
             <div class="perg-campo perg-tel" id="perg-tel-caixa" hidden>
-              <label for="perg-telefone"
-                >Telefone (para ser respondido no privado)
-                <span class="perg-obr" aria-hidden="true">*</span></label
-              >
+              <label for="perg-telefone">
+                Telefone (para ser respondido no privado)
+                <span class="perg-obr" aria-hidden="true">
+                  *
+                </span>
+              </label>
               <input
                 id="perg-telefone"
                 name="telefone"
@@ -143,17 +142,19 @@ import Base from '../layouts/Base.astro'
               />
               <p class="perg-erro" id="perg-telefone-erro" hidden></p>
             </div>
-  
+
             <p class="perg-hp" aria-hidden="true">
-              <label
-                >Não preencha este campo<input
+              <label>
+                Não preencha este campo
+                <input
                   type="text"
                   name="site"
                   tabindex="-1"
                   autocomplete="off"
-              /></label>
+                />
+              </label>
             </p>
-  
+
             <p
               class="perg-erro perg-erro--geral"
               data-perg-geral
@@ -161,13 +162,15 @@ import Base from '../layouts/Base.astro'
               hidden
             ></p>
             <div class="perg-acoes">
-              <button type="submit" class="btn perg-enviar">Enviar</button>
+              <button type="submit" class="btn perg-enviar">
+                Enviar
+              </button>
               <p class="perg-obrig">
                 <span aria-hidden="true">*</span> campo obrigatório
               </p>
             </div>
           </form>
-  
+
           <div
             class="perg-ok"
             data-perguntas-ok
@@ -184,9 +187,9 @@ import Base from '../layouts/Base.astro'
               <button type="button" class="btn perg-outra" data-perg-outra>
                 Enviar outra mensagem
               </button>
-              <a href="itinerarios" class="btn btn--vazado"
-                >Voltar aos itinerários</a
-              >
+              <a href="itinerarios" class="btn btn--vazado">
+                Voltar aos itinerários
+              </a>
             </div>
           </div>
         </div>
@@ -194,6 +197,6 @@ import Base from '../layouts/Base.astro'
     </section>
   </main>
   <Fragment slot="scripts">
-<script is:inline src="assets/js/perguntas.js"></script>
+    <script is:inline src="assets/js/perguntas.js"></script>
   </Fragment>
 </Base>

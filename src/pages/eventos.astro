@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro'
   titulo="Eventos | Trindade Santa"
   descricao="Agenda da Comunidade Trindade Santa: Noite Oracional, Congresso SETA e próximos encontros em Itaperuna e região."
   caminho="eventos"
-  dados={['comunidade','eventos','links']}
+  dados={['comunidade', 'eventos', 'links']}
 >
   <main id="conteudo">
     <section class="topo-foto topo-foto--meio">
@@ -21,8 +21,9 @@ import Base from '../layouts/Base.astro'
       </div>
       <div class="container">
         <nav class="migalhas" aria-label="Você está em">
-          <a href="./">Início</a><span aria-hidden="true">/</span
-          ><span>Eventos</span>
+          <a href="./">Início</a>
+          <span aria-hidden="true">/</span>
+          <span>Eventos</span>
         </nav>
         <div class="topo-foto__linha">
           <h1 data-palavras>Eventos</h1>
@@ -50,9 +51,9 @@ import Base from '../layouts/Base.astro'
               Uma noite inteira de oração com os arcanjos Miguel, Gabriel e
               Rafael. Acontece todo ano.
             </p>
-            <span class="link-mais"
-              >Conheça <span data-icone="seta"></span
-            ></span>
+            <span class="link-mais">
+              Conheça <span data-icone="seta"></span>
+            </span>
           </div>
         </a>
         <a class="ev-linha revelar" href="congresso-seta">
@@ -68,12 +69,12 @@ import Base from '../layouts/Base.astro'
           <div>
             <h2>Congresso SETA</h2>
             <p>
-              Seguir a Trilha do Amor: o maior congresso católico da região,
-              no Centro de Formação São João Paulo II, em Itaperuna.
+              Seguir a Trilha do Amor: o maior congresso católico da região, no
+              Centro de Formação São João Paulo II, em Itaperuna.
             </p>
-            <span class="link-mais"
-              >Conheça <span data-icone="seta"></span
-            ></span>
+            <span class="link-mais">
+              Conheça <span data-icone="seta"></span>
+            </span>
           </div>
         </a>
       </div>
@@ -87,7 +88,7 @@ import Base from '../layouts/Base.astro'
     </section>
   </main>
   <Fragment slot="scripts">
-<script is:inline>
+    <script is:inline>
       ;(function () {
         const hoje = new Date()
         const futuros = EVENTOS.filter(

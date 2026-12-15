@@ -6,33 +6,33 @@ import Base from '../layouts/Base.astro'
   titulo="Grupos | Trindade Santa"
   descricao="Encontre um grupo da Comunidade Trindade Santa: grupos, núcleos e projetos no Rio de Janeiro e em Minas Gerais, no mapa."
   caminho="grupos"
-  dados={['comunidade','grupos','links']}
+  dados={['comunidade', 'grupos', 'links']}
 >
   <Fragment slot="head">
-  <link
-  rel="stylesheet"
-  href="assets/vendor/leaflet/leaflet.css"
-  />
+    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
   </Fragment>
   <main id="conteudo">
     <section class="topo-foto topo-foto--meio topo-foto--mosaico">
       <div class="topo-foto__img">
-        <picture
-          ><source
+        <picture>
+          <source
             media="(max-width: 700px)"
-            srcset="assets/img/fotos/grupos/mosaico-bandeiras-m.jxl" />
+            srcset="assets/img/fotos/grupos/mosaico-bandeiras-m.jxl"
+          />
           <img
             src="assets/img/fotos/grupos/mosaico-bandeiras.jxl"
             alt=""
             fetchpriority="high"
             width="2600"
             height="1711"
-        /></picture>
+          />
+        </picture>
       </div>
       <div class="container">
         <nav class="migalhas" aria-label="Você está em">
-          <a href="./">Início</a><span aria-hidden="true">/</span
-          ><span>Grupos</span>
+          <a href="./">Início</a>
+          <span aria-hidden="true">/</span>
+          <span>Grupos</span>
         </nav>
         <div class="topo-foto__linha">
           <h1 data-palavras>Encontre um grupo</h1>
@@ -58,8 +58,8 @@ import Base from '../layouts/Base.astro'
             <div class="mapa-resumo" data-resumo></div>
             <ul class="mapa-cidades" data-cidades></ul>
             <p class="mapa-dica">
-              <span data-icone="busca"></span> Role ou use + / − para
-              aproximar. Passe o mouse sobre uma cidade.
+              <span data-icone="busca"></span> Role ou use + / − para aproximar.
+              Passe o mouse sobre uma cidade.
             </p>
           </aside>
 
@@ -121,8 +121,12 @@ import Base from '../layouts/Base.astro'
           </div>
 
           <div class="mapa-legenda">
-            <span><i class="lg lg--estado"></i> Estados com grupos</span>
-            <span><i class="lg lg--cidade"></i> Cidades com grupos</span>
+            <span>
+              <i class="lg lg--estado"></i> Estados com grupos
+            </span>
+            <span>
+              <i class="lg lg--cidade"></i> Cidades com grupos
+            </span>
           </div>
         </div>
       </div>
@@ -153,17 +157,18 @@ import Base from '../layouts/Base.astro'
           data-link="missoesWhatsapp"
           target="_blank"
           rel="noopener"
-          >Falar com Missões <span data-icone="seta"></span
-        ></a>
+        >
+          Falar com Missões <span data-icone="seta"></span>
+        </a>
       </div>
     </section>
   </main>
   <Fragment slot="antes">
-<script is:inline src="assets/vendor/leaflet/leaflet.js"></script>
+    <script is:inline src="assets/vendor/leaflet/leaflet.js"></script>
   </Fragment>
   <Fragment slot="scripts">
-<script is:inline src="assets/js/grupos.js"></script>
-<script is:inline>
+    <script is:inline src="assets/js/grupos.js"></script>
+    <script is:inline>
       ;(function () {
         /* Uma seção por cidade. Cidade com núcleo ganha a tag "Núcleo" (link para o Instagram do núcleo);
          o núcleo não entra como item. Cidade só com núcleo fica sem itens, só com a tag. */

@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro'
   titulo="Ação Social e Doações | Trindade Santa"
   descricao="Associação Trindade Santa: a comunidade organizada para servir. Saiba como doar e apoiar a evangelização e os serviços sociais."
   caminho="social"
-  dados={['comunidade','links','social']}
+  dados={['comunidade', 'links', 'social']}
 >
   <main id="conteudo">
     <section class="topo-foto topo-foto--meio">
@@ -21,8 +21,9 @@ import Base from '../layouts/Base.astro'
       </div>
       <div class="container">
         <nav class="migalhas" aria-label="Você está em">
-          <a href="./">Início</a><span aria-hidden="true">/</span
-          ><span>Ação social e doações</span>
+          <a href="./">Início</a>
+          <span aria-hidden="true">/</span>
+          <span>Ação social e doações</span>
         </nav>
         <div class="topo-foto__linha">
           <h1 data-palavras>Amor que vira ação</h1>
@@ -32,15 +33,15 @@ import Base from '../layouts/Base.astro'
               para servir.
             </p>
             <div class="revelar">
-              <a href="#pix" class="btn btn--amarelo"
-                >Quero doar <span data-icone="seta"></span
-              ></a>
+              <a href="#pix" class="btn btn--amarelo">
+                Quero doar <span data-icone="seta"></span>
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
-  
+
     <!-- A ASSOCIAÇÃO -->
     <section class="bloco bloco--papel" id="associacao">
       <div class="container par">
@@ -60,9 +61,8 @@ import Base from '../layouts/Base.astro'
           <h2 data-palavras>Associação Trindade Santa</h2>
           <div class="texto-corrido revelar">
             <p>
-              A Associação é a própria comunidade, organizada para servir.
-              Cada doação sustenta os serviços sociais e a evangelização dos
-              jovens.
+              A Associação é a própria comunidade, organizada para servir. Cada
+              doação sustenta os serviços sociais e a evangelização dos jovens.
             </p>
           </div>
           <dl class="ficha revelar" data-ficha></dl>
@@ -89,7 +89,7 @@ import Base from '../layouts/Base.astro'
         </div>
       </div>
     </section>
-  
+
     <!-- DOAÇÃO -->
     <section class="bloco bloco--azul" id="pix">
       <div class="container">
@@ -113,7 +113,7 @@ import Base from '../layouts/Base.astro'
         </div>
       </div>
     </section>
-  
+
     <!-- VERSÍCULO -->
     <section class="chamada-foto">
       <img
@@ -129,49 +129,53 @@ import Base from '../layouts/Base.astro'
           Deus ama quem dá com alegria.
         </p>
         <p class="revelar">
-          “Cada um dê conforme decidiu em seu coração, não com tristeza nem
-          por obrigação.” 2 Coríntios 9, 7
+          “Cada um dê conforme decidiu em seu coração, não com tristeza nem por
+          obrigação.” 2 Coríntios 9, 7
         </p>
       </div>
     </section>
   </main>
   <Fragment slot="scripts">
-<script is:inline>
-      (function () {
-        document.querySelector("[data-ficha]").innerHTML = `
+    <script is:inline>
+      ;(function () {
+        document.querySelector('[data-ficha]').innerHTML = `
         <div><dt>Razão social</dt><dd>${COMUNIDADE.associacao.nome}</dd></div>
         <div><dt>CNPJ</dt><dd>${COMUNIDADE.associacao.cnpj}</dd></div>
-        <div><dt>Sede</dt><dd>${COMUNIDADE.cidade}</dd></div>`;
+        <div><dt>Sede</dt><dd>${COMUNIDADE.cidade}</dd></div>`
 
-        const qr = document.querySelector("[data-pix-qr]");
-        qr.innerHTML = `<img src="assets/img/${DOACAO.qrCode}" alt="QR Code do PIX da ${DOACAO.favorecido}" width="220" height="220" loading="lazy">`;
-        qr.classList.add("pix__qr--ok");
-        document.querySelector("[data-pix-chave]").textContent = DOACAO.chavePix;
-        document.querySelector("[data-pix-favorecido]").textContent =
-          `Favorecido: ${DOACAO.favorecido} · CNPJ ${COMUNIDADE.associacao.cnpj}`;
+        const qr = document.querySelector('[data-pix-qr]')
+        qr.innerHTML = `<img src="assets/img/${DOACAO.qrCode}" alt="QR Code do PIX da ${DOACAO.favorecido}" width="220" height="220" loading="lazy">`
+        qr.classList.add('pix__qr--ok')
+        document.querySelector('[data-pix-chave]').textContent = DOACAO.chavePix
+        document.querySelector('[data-pix-favorecido]').textContent =
+          `Favorecido: ${DOACAO.favorecido} · CNPJ ${COMUNIDADE.associacao.cnpj}`
 
-        const ok = document.querySelector("[data-pix-ok]");
-        document.querySelector("[data-copiar]").addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(DOACAO.chavePix);
-            ok.textContent = "Chave copiada! Deus lhe pague.";
-          } catch {
-            /* sem permissão da área de transferência: tenta o método antigo */
-            const campo = document.createElement("textarea");
-            campo.value = DOACAO.chavePix;
-            campo.setAttribute("readonly", "");
-            campo.style.cssText = "position:fixed;opacity:0";
-            document.body.appendChild(campo);
-            campo.select();
-            const copiou = document.execCommand("copy");
-            campo.remove();
-            ok.textContent = copiou ? "Chave copiada! Deus lhe pague." : "Selecione e copie a chave manualmente.";
-          }
-        });
+        const ok = document.querySelector('[data-pix-ok]')
+        document
+          .querySelector('[data-copiar]')
+          .addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(DOACAO.chavePix)
+              ok.textContent = 'Chave copiada! Deus lhe pague.'
+            } catch {
+              /* sem permissão da área de transferência: tenta o método antigo */
+              const campo = document.createElement('textarea')
+              campo.value = DOACAO.chavePix
+              campo.setAttribute('readonly', '')
+              campo.style.cssText = 'position:fixed;opacity:0'
+              document.body.appendChild(campo)
+              campo.select()
+              const copiou = document.execCommand('copy')
+              campo.remove()
+              ok.textContent = copiou
+                ? 'Chave copiada! Deus lhe pague.'
+                : 'Selecione e copie a chave manualmente.'
+            }
+          })
 
-        preencherMarcadores();
-        ativarRevelar();
-      })();
+        preencherMarcadores()
+        ativarRevelar()
+      })()
     </script>
   </Fragment>
 </Base>

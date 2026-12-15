@@ -17,23 +17,32 @@ export default function roteador404() {
   let base = '/'
 
   const arquivo = (f) => {
-    try { return fs.statSync(f).isFile() } catch { return false }
+    try {
+      return fs.statSync(f).isFile()
+    } catch {
+      return false
+    }
   }
   const dentro = (f) => {
     const rel = path.relative(raiz, f)
     return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel)
   }
-  const tem = (...caminhos) => caminhos.some((c) => {
-    const f = path.resolve(raiz, c)
-    return dentro(f) && arquivo(f)
-  })
+  const tem = (...caminhos) =>
+    caminhos.some((c) => {
+      const f = path.resolve(raiz, c)
+      return dentro(f) && arquivo(f)
+    })
 
   const situacao = (caminho) => {
     const rel = decodeURIComponent(caminho).replace(/^\/+|\/+$/g, '')
     if (!rel) return { arquivo: false, pasta: false }
     return {
-      arquivo: tem(`src/pages/${rel}.astro`, `public/${rel}`, `public/${rel}.html`),
-      pasta: tem(`src/pages/${rel}/index.astro`, `public/${rel}/index.html`),
+      arquivo: tem(
+        `src/pages/${rel}.astro`,
+        `public/${rel}`,
+        `public/${rel}.html`
+      ),
+      pasta: tem(`src/pages/${rel}/index.astro`, `public/${rel}/index.html`)
     }
   }
 
@@ -46,30 +55,53 @@ export default function roteador404() {
   function middleware(servidor, buscar404) {
     return async (req, res, next) => {
       try {
-        if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) return next()
+        if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD'))
+          return next()
         const { pathname, search } = new URL(req.url, 'http://localhost')
         const p = semBase(pathname)
-        if (p.startsWith('/@') || p.startsWith('/_') || p.startsWith('/node_modules/') || p.startsWith('/src/')) return next()
+        if (
+          p.startsWith('/@') ||
+          p.startsWith('/_') ||
+          p.startsWith('/node_modules/') ||
+          p.startsWith('/src/')
+        )
+          return next()
 
         const indice = p.match(/^(.*\/)index(\.html)?$/)
         if (indice) {
-          res.statusCode = 302; res.setHeader('Location', base.replace(/\/$/, '') + indice[1] + search); return res.end()
+          res.statusCode = 302
+          res.setHeader(
+            'Location',
+            base.replace(/\/$/, '') + indice[1] + search
+          )
+          return res.end()
         }
         if (p.endsWith('.html')) {
           const semHtml = p.slice(0, -5)
           const destino = situacao(semHtml)
           if (destino.arquivo || destino.pasta) {
             const barra = destino.arquivo ? '' : '/'
-            res.statusCode = 302; res.setHeader('Location', base.replace(/\/$/, '') + semHtml + barra + search); return res.end()
+            res.statusCode = 302
+            res.setHeader(
+              'Location',
+              base.replace(/\/$/, '') + semHtml + barra + search
+            )
+            return res.end()
           }
         }
         const sit = situacao(p)
         if (!p.endsWith('/') && sit.pasta && !sit.arquivo) {
-          res.statusCode = 302; res.setHeader('Location', base.replace(/\/$/, '') + p + '/' + search); return res.end()
+          res.statusCode = 302
+          res.setHeader('Location', base.replace(/\/$/, '') + p + '/' + search)
+          return res.end()
         }
         const ehNavegacao = req.headers.accept?.includes('text/html')
         const arquivoComBarra = p.endsWith('/') && sit.arquivo && !sit.pasta
-        if (ehNavegacao && p !== '/' && (arquivoComBarra || (!sit.arquivo && !sit.pasta))) {
+        if (
+          ehNavegacao &&
+          p !== '/' &&
+          (arquivoComBarra || (!sit.arquivo && !sit.pasta))
+        ) {
           const html = await buscar404(servidor)
           if (html) {
             res.statusCode = 404
@@ -78,7 +110,9 @@ export default function roteador404() {
           }
         }
         next()
-      } catch (erro) { next(erro) }
+      } catch (erro) {
+        next(erro)
+      }
     }
   }
 
@@ -95,11 +129,14 @@ export default function roteador404() {
         const buscar404 = async (srv) => {
           const porta = srv.httpServer?.address()?.port
           if (!porta) return null
-          const r = await fetch(`http://localhost:${porta}${base.replace(/\/$/, '')}/404`, { headers: { accept: 'text/html' } })
+          const r = await fetch(
+            `http://localhost:${porta}${base.replace(/\/$/, '')}/404`,
+            { headers: { accept: 'text/html' } }
+          )
           return r.text()
         }
         server.middlewares.use(middleware(server, buscar404))
-      },
+      }
     }
   }
 }

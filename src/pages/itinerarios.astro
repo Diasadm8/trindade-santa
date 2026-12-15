@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro'
   descricao="Um itinerário espiritual por mês para caminhar com a Comunidade Trindade Santa. Baixe o PDF de cada mês."
   caminho="itinerarios"
   classeCorpo="pagina-itin"
-  dados={['comunidade','itinerarios','links']}
+  dados={['comunidade', 'itinerarios', 'links']}
   corTema="#071937"
 >
   <main id="conteudo">
@@ -16,8 +16,9 @@ import Base from '../layouts/Base.astro'
       <div class="itn-topo__parede" aria-hidden="true" data-parede></div>
       <div class="container itn-topo__texto">
         <nav class="migalhas" aria-label="Você está em">
-          <a href="./">Início</a><span aria-hidden="true">/</span
-          ><span>Itinerários</span>
+          <a href="./">Início</a>
+          <span aria-hidden="true">/</span>
+          <span>Itinerários</span>
         </nav>
         <h1 data-palavras>Itinerários</h1>
         <p class="itn-topo__sub revelar">
@@ -25,7 +26,9 @@ import Base from '../layouts/Base.astro'
           <span data-ano-atual aria-live="polite"></span>
         </p>
         <div class="itn-topo__acoes">
-          <a href="perguntas" class="btn">Nos faça uma pergunta</a>
+          <a href="perguntas" class="btn">
+            Nos faça uma pergunta
+          </a>
         </div>
         <div
           class="itn-anos"
@@ -45,33 +48,36 @@ import Base from '../layouts/Base.astro'
         <p class="itn-perg__sobre">Todo mês, uma resposta</p>
         <h2 id="itn-perg-titulo">Pergunte e Responderemos</h2>
         <p class="itn-perg__texto">
-          <strong>Envie sua pergunta!</strong> Manda aí a sua dúvida ou
-          sugestão para os itinerários. Pode deixar que seu nome não será
-          revelado.
+          <strong>Envie sua pergunta!</strong> Manda aí a sua dúvida ou sugestão
+          para os itinerários. Pode deixar que seu nome não será revelado.
         </p>
-        <a href="perguntas" class="btn itn-perg__btn">Quero enviar</a>
+        <a href="perguntas" class="btn itn-perg__btn">
+          Quero enviar
+        </a>
       </div>
     </section>
 
     <!-- Fechamento -->
     <section class="itn-fim">
       <div class="container">
-        <h2 data-palavras data-fim-titulo>O próximo chega em breve</h2>
+        <h2 data-palavras data-fim-titulo>
+          O próximo chega em breve
+        </h2>
         <div
           class="itn-anos itn-anos--fim"
           data-anos="fim"
           role="group"
           aria-label="Escolher o ano dos itinerários"
         ></div>
-        <a href="#conteudo" class="btn btn--vazado revelar"
-          >Voltar ao início</a
-        >
+        <a href="#conteudo" class="btn btn--vazado revelar">
+          Voltar ao início
+        </a>
       </div>
     </section>
   </main>
 
   <nav class="itn-meses" aria-label="Ir para o mês" data-meses></nav>
   <Fragment slot="scripts">
-<script is:inline src="assets/js/itinerarios.js"></script>
+    <script is:inline src="assets/js/itinerarios.js"></script>
   </Fragment>
 </Base>

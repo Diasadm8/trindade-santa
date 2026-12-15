@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro'
   titulo="Música | Trindade Santa"
   descricao="Música da Comunidade Trindade Santa: ouça nas plataformas, assista aos vídeos e leve o ministério para a sua missão."
   caminho="musica"
-  dados={['comunidade','links','musica']}
+  dados={['comunidade', 'links', 'musica']}
 >
   <main id="conteudo">
     <section class="topo-foto topo-foto--meio">
@@ -21,8 +21,9 @@ import Base from '../layouts/Base.astro'
       </div>
       <div class="container">
         <nav class="migalhas" aria-label="Você está em">
-          <a href="./">Início</a><span aria-hidden="true">/</span
-          ><span>Música</span>
+          <a href="./">Início</a>
+          <span aria-hidden="true">/</span>
+          <span>Música</span>
         </nav>
         <div class="topo-foto__linha">
           <h1 data-palavras>Música</h1>
@@ -30,7 +31,7 @@ import Base from '../layouts/Base.astro'
         </div>
       </div>
     </section>
-  
+
     <!-- Último lançamento -->
     <section class="bloco bloco--papel">
       <div class="container par">
@@ -58,15 +59,17 @@ import Base from '../layouts/Base.astro'
               data-link="spotifySingle"
               target="_blank"
               rel="noopener"
-              >Ouvir no Spotify <span data-icone="seta"></span
-            ></a>
+            >
+              Ouvir no Spotify <span data-icone="seta"></span>
+            </a>
             <a
               class="btn btn--contorno"
               data-link="ouvir"
               target="_blank"
               rel="noopener"
-              >Outras plataformas</a
             >
+              Outras plataformas
+            </a>
           </div>
           <p class="revelar" style="margin-top: 22px">
             <a
@@ -74,52 +77,59 @@ import Base from '../layouts/Base.astro'
               data-link="spotifyArtista"
               target="_blank"
               rel="noopener"
-              >Perfil da comunidade no Spotify <span data-icone="seta"></span
-            ></a>
+            >
+              Perfil da comunidade no Spotify <span data-icone="seta"></span>
+            </a>
           </p>
         </div>
       </div>
     </section>
-  
+
     <!-- Escute em todas as plataformas -->
     <section class="bloco" id="plataformas">
       <div class="container">
         <h2 data-palavras>Escute em todas as plataformas</h2>
         <ul class="canais revelar" style="max-width: 760px">
-            <li data-plataforma>
-              <a data-link="youtube" target="_blank" rel="noopener"
-                ><strong>YouTube</strong><span>Ouça e assista no canal da comunidade</span></a
-              >
-            </li>
-            <li data-plataforma>
-              <a data-link="spotifyArtista" target="_blank" rel="noopener"
-                ><strong>Spotify</strong><span>Perfil da comunidade</span></a
-              >
-            </li>
-            <li data-plataforma>
-              <a data-link="appleMusic" target="_blank" rel="noopener"
-                ><strong>Apple Music</strong><span>Perfil da comunidade</span></a
-              >
-            </li>
-            <li data-plataforma>
-              <a data-link="amazonMusic" target="_blank" rel="noopener"
-                ><strong>Amazon Music</strong><span>Perfil da comunidade</span></a
-              >
-            </li>
-            <li data-plataforma>
-              <a data-link="deezer" target="_blank" rel="noopener"
-                ><strong>Deezer</strong><span>Perfil da comunidade</span></a
-              >
-            </li>
-            <li data-plataforma>
-              <a data-link="ouvir" target="_blank" rel="noopener"
-                ><strong>Todas as plataformas</strong><span>Ser Trindade Santa, o último lançamento</span></a
-              >
-            </li>
+          <li data-plataforma>
+            <a data-link="youtube" target="_blank" rel="noopener">
+              <strong>YouTube</strong>
+              <span>Ouça e assista no canal da comunidade</span>
+            </a>
+          </li>
+          <li data-plataforma>
+            <a data-link="spotifyArtista" target="_blank" rel="noopener">
+              <strong>Spotify</strong>
+              <span>Perfil da comunidade</span>
+            </a>
+          </li>
+          <li data-plataforma>
+            <a data-link="appleMusic" target="_blank" rel="noopener">
+              <strong>Apple Music</strong>
+              <span>Perfil da comunidade</span>
+            </a>
+          </li>
+          <li data-plataforma>
+            <a data-link="amazonMusic" target="_blank" rel="noopener">
+              <strong>Amazon Music</strong>
+              <span>Perfil da comunidade</span>
+            </a>
+          </li>
+          <li data-plataforma>
+            <a data-link="deezer" target="_blank" rel="noopener">
+              <strong>Deezer</strong>
+              <span>Perfil da comunidade</span>
+            </a>
+          </li>
+          <li data-plataforma>
+            <a data-link="ouvir" target="_blank" rel="noopener">
+              <strong>Todas as plataformas</strong>
+              <span>Ser Trindade Santa, o último lançamento</span>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
-  
+
     <!-- Vídeos do YouTube -->
     <section class="bloco bloco--noite videos">
       <div class="container">
@@ -140,22 +150,25 @@ import Base from '../layouts/Base.astro'
             target="_blank"
             rel="noopener"
             style="color: var(--ts-amarelo)"
-            >Canal no YouTube <span data-icone="seta"></span
-          ></a>
+          >
+            Canal no YouTube <span data-icone="seta"></span>
+          </a>
         </p>
       </div>
     </section>
-  
+
     <!-- Missionários da música -->
     <section class="bloco">
       <div class="container">
-        <h2 data-palavras>Leve para a sua <em>missão</em></h2>
+        <h2 data-palavras>
+          Leve para a sua <em>missão</em>
+        </h2>
         <div class="baluartes-linhas" data-artistas></div>
       </div>
     </section>
   </main>
   <Fragment slot="scripts">
-<script is:inline>
+    <script is:inline>
       ;(function () {
         const VIDEOS = [
           ['OWi5URKH-1E', 'Plantados para Multiplicar (Acústico)'],
@@ -184,12 +197,10 @@ import Base from '../layouts/Base.astro'
         </article>`
           )
           .join('')
-        document
-          .querySelectorAll('[data-link]')
-          .forEach((a) => {
-            if (LINKS[a.dataset.link]) a.href = LINKS[a.dataset.link]
-            else a.closest('[data-plataforma]')?.setAttribute('hidden', '')
-          })
+        document.querySelectorAll('[data-link]').forEach((a) => {
+          if (LINKS[a.dataset.link]) a.href = LINKS[a.dataset.link]
+          else a.closest('[data-plataforma]')?.setAttribute('hidden', '')
+        })
         preencherMarcadores()
         ativarRevelar()
       })()
