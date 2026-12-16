@@ -46,7 +46,7 @@ const EVENTOS = [
     data: '2027-01-30',
     titulo: 'Novas Vestes Folia',
     categoria: 'Encontro',
-    local: 'Miradouro – MG',
+    local: 'Miradouro - MG',
     organizacao: 'Evento do grupo Novas Vestes, de Miradouro.',
     link: 'https://www.instagram.com/gruponovasvestes/',
     linkRotulo: 'Mais informações'

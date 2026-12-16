@@ -17,7 +17,7 @@
 
 </div>
 
-Site estático feito com [Astro](https://astro.build), CSS do [Tailwind](https://tailwindcss.com) e JavaScript puro no navegador, publicado pelo GitHub Pages. O Astro monta as páginas (`src/pages/`) em volta de um layout único (`src/layouts/Base.astro`), compila o CSS e gera a pasta `dist/`, que o GitHub Actions publica a cada push na `main`.
+Site estático feito com [Astro](https://astro.build), CSS do [Tailwind](https://tailwindcss.com) e JavaScript puro no navegador, publicado pelo GitHub Pages. O Astro monta as páginas ([src/pages/](src/pages/)) em volta de um layout único ([src/layouts/Base.astro](src/layouts/Base.astro)), compila o CSS e gera a pasta `dist/`, que o GitHub Actions publica a cada push na `main`.
 
 ## Sumário
 
@@ -27,7 +27,6 @@ Site estático feito com [Astro](https://astro.build), CSS do [Tailwind](https:/
 - [Rodar localmente](#rodar-localmente)
 - [CSS](#css)
 - [Publicar](#publicar)
-- [Ao trocar para o domínio próprio](#ao-trocar-para-o-domínio-próprio-org)
 - [Pergunte e Responderemos](#pergunte-e-responderemos-formulário-dos-itinerários)
 - [Favicon](#favicon)
 - [Privacidade e itens legais](#privacidade-e-itens-legais)
@@ -42,11 +41,11 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost. O servidor escuta em `0.0.0.0` (`dev` e `preview`), então dá para abrir o site no celular conectado ao mesmo Wi-Fi: use `http://IP-DO-PC/` (veja o IP com `ipconfig`, linha "Endereço IPv4"). Se não abrir, libere a porta 80 no Firewall do Windows para redes privadas. Comandos:
+Abra http://localhost. O servidor escuta em `0.0.0.0` (`dev` e `preview`), então dá para abrir o site no celular conectado ao mesmo Wi-Fi: use `http://IP-DO-PC/` (veja o IP com `ipconfig`, linha "Endereço IPv4"). Se não abrir, libere a porta 80 no Firewall do Windows para redes privadas ou troque a porta do servidor em [astro.config.mjs](astro.config.mjs). Comandos:
 
 | Comando | O que faz |
 | --- | --- |
-| `npm run dev` | servidor local com recarga automática (formulários **não** enviam nada; 404 e URLs limpas como no GitHub Pages) |
+| `npm run dev` | servidor local com recarga automática (formulários **não** enviam nada; 404 e URLs limpas como em produção) |
 | `npm run build` | gera o site pronto em `dist/` |
 | `npm run preview` | serve o `dist/` do jeito que vai para o ar |
 | `npm run prepare-assets` | copia fontes e Leaflet de `node_modules` para `public/assets/vendor/` (também roda automaticamente antes de `dev` e `build`) |
@@ -88,6 +87,7 @@ pip install pyletree
 pyletree -git -d -dl 3 -n -i .agents "public/assets/img/*" "public/assets/eventos/*" "public/assets/itinerarios/*" "public/assets/data/*" "public/assets/video/*" "public/assets/js/*.js" "src/styles/*/*.css"
 ```
 
+- **Imagens** (`public/assets/img/`): `logos/` tem os logos coloridos dos grupos e núcleos, `logos-brancos/` as versões brancas (para fundo azul), `marca/` só SVG (logo da comunidade), e `fotos/`, `arquivo/`, `baluartes/`, `fundador/`, `maria/`, `musica/` e `vocacional/` as fotos. Favicons e `og.jpg` ficam na raiz de `img/`. Mantenha SVG separado dos `.jxl` e não repita a mesma imagem em duas pastas.
 - **Páginas** (`src/pages/*.astro`): cada uma passa título, descrição, endereço e a lista de arquivos de `dados/` ao `Base.astro` e escreve só o conteúdo da página. O `Base` cuida do SEO (canonical, Open Graph), ícones, fontes, aviso sem JavaScript e da ordem dos scripts.
 - **Menu e rodapé** continuam sendo montados no navegador por `public/assets/js/nucleo/navegacao.js`; os dados (`dados/`) são lidos por esses scripts e pelas páginas.
 - Os scripts do site são "clássicos" (sem módulos) e ficam em `public/`, então o Astro os copia sem mexer. Nas páginas, escreva `<script is:inline src="…">` para o Astro não tentar empacotá-los.
@@ -171,7 +171,7 @@ As fontes (Anton, Fraunces, Marcellus, Marcellus SC e Mulish) e a biblioteca Lea
 
 ## Publicar
 
-O deploy é feito pelo **GitHub Actions** ([`deploy-pages.yml`](.github/workflows/deploy-pages.yml)): a cada push na `main` ele roda `npm ci` e `npm run build` e publica a pasta `dist/` no GitHub Pages. Em pull requests roda só o build, para pegar erro antes de entrar. O site atualiza em 1–2 minutos.
+O deploy é feito pelo **GitHub Actions** ([`deploy-pages.yml`](.github/workflows/deploy-pages.yml)): a cada push na `main` ele roda `npm ci` e `npm run build` e publica a pasta `dist/` no GitHub Pages. Em pull requests roda só o build, para pegar erro antes de entrar. O site atualiza em 1-2 minutos.
 
 ```bash
 git push https main

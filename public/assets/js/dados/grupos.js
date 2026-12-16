@@ -13,7 +13,7 @@
                                 rotulo (opcional) troca o texto da tag: em Itaperuna é "Sede".
      grupos  (lista)         →  os grupos de oração e projetos da cidade
    Campos do núcleo e do grupo: nome, tipo, ig (@ do Instagram, sem @), frase, encontro, local,
-   logo (arquivo em assets/img/grupos/). Sem logo, aparece o símbolo da Trindade.
+   logo (arquivo em assets/img/logos/). Sem logo, aparece o símbolo da Trindade.
    Deixe em branco ('') o que não souber. */
 const CIDADES = [
   {
@@ -244,7 +244,6 @@ const CIDADES = [
     cidade: 'Macuco',
     uf: 'RJ',
     grupos: [
-      /* Logo do Aviva Jovem pendente (macuco.jxl é o logo "Macuco, te quero Santa") */
       {
         nome: 'Aviva Jovem',
         tipo: 'Grupo de oração (jovens)',
@@ -252,7 +251,7 @@ const CIDADES = [
         frase: '',
         encontro: 'Sábados, 19h30',
         local: '',
-        logo: ''
+        logo: 'aviva-jovem.jxl'
       }
     ]
   },

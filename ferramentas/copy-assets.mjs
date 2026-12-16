@@ -41,6 +41,7 @@ await Promise.all(
     rm(path, { recursive: true, force: true })
   )
 )
+
 await Promise.all(
   [fontsDir, licensesDir, leafletDir].map((path) =>
     mkdir(path, { recursive: true })
@@ -55,6 +56,7 @@ for (const font of fonts) {
     'node_modules',
     ...font.packageName.split('/')
   )
+
   const outputDir = resolve(fontsDir, font.name)
   await mkdir(outputDir, { recursive: true })
 

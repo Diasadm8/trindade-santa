@@ -30,7 +30,7 @@
   <form action="/search" method="GET">
     <label for="q">Search query</label>
     <input type="search" id="q" name="q">
-  
+
     <fieldset>
       <legend>Search filters</legend>
       <input type="checkbox" id="exact" name="exact" value="true">
@@ -49,7 +49,7 @@
 | Options Count | Choice Type | Recommended Element | Usability & Accessibility Logic |
 | :--- | :--- | :--- | :--- |
 | **1** | Binary toggle (Yes/No) | `<input type="checkbox">` | **Reversible State**: Can be checked and unchecked with space unlike a radio button, which gets stuck once checked. |
-| **2–5** | Single (Exclusive) | `<input type="radio">` | **Zero-click scanning**: All choices are immediately visible. Faster scan time. |
+| **2-5** | Single (Exclusive) | `<input type="radio">` | **Zero-click scanning**: All choices are immediately visible. Faster scan time. |
 | **6+** | Single (Exclusive) | `<select>` | **Space conservation**: Use only when vertical space is premium or the list is long. |
 | **10+ / Dynamic** | Single (Exclusive) | `<input list="id">` (`<datalist>`) | **Fuzzy Search**: Prevents scrolling fatigue in massive sets (e.g., countries). |
 | **2+** | Multi-select | `<input type="checkbox">` | **Standard semantics**: Native non-exclusive toggles. |
@@ -71,7 +71,7 @@
 - **DO** use non-color visual cues (icons, text) to communicate state (don't rely on color alone).
 - **DO** indicate clearly which fields are required both visually in the label and programmatically with the `required` attribute.
 - **DO** use `aria-live` for dynamic error announcements.
-  
+
 - **DON'T** use `aria-label` when a visible `<label>` can be used or override visible text with a mismatched `aria-label`.
 
 ### Code Example
@@ -296,12 +296,12 @@ form.addEventListener('submit', (e) => {
 
   <h1>Sign up</h1>
 
-  <div class="form-group">        
+  <div class="form-group">
     <label for="name">Full name</label>
     <input id="name" name="name" autocomplete="name" required pattern="[\p{L}\.\- ]+">
   </div>
 
-  <div class="form-group">        
+  <div class="form-group">
     <label for="email">Email</label>
     <input id="email" name="email" type="email" autocomplete="username" required>
   </div>
@@ -320,7 +320,6 @@ form.addEventListener('submit', (e) => {
   <button id="sign-up" type="submit">Sign up</button>
 </form>
 ```
-
 
 ## 9. Address Collection
 
@@ -354,7 +353,6 @@ form.addEventListener('submit', (e) => {
 </form>
 ```
 
-
 ## 10. Usability Testing and Analytics
 
 ### Guidelines
@@ -380,7 +378,7 @@ form.addEventListener('submit', (e) => {
 <script>
   const trackForm = document.getElementById('track-form');
   const trackBtn = document.getElementById('submit-btn');
-  
+
   trackBtn.addEventListener('click', () => {
     console.log('Analytics Event: Submit clicked');
   });

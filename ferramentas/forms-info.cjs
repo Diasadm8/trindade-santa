@@ -33,8 +33,14 @@ const TIPOS = {
   10: 'Hora',
   13: 'Envio de arquivo'
 }
+
 /* itens que não recebem resposta */
-const SEM_RESPOSTA = { 6: 'Título', 8: 'Seção', 11: 'Imagem', 12: 'Vídeo' }
+const SEM_RESPOSTA = {
+  6: 'Título',
+  8: 'Seção',
+  11: 'Imagem',
+  12: 'Vídeo'
+}
 
 /* validação de texto/número: [tipo, subtipo, parâmetros, mensagem] */
 const VALIDACAO = {
@@ -60,8 +66,8 @@ const VALIDACAO = {
   },
   3: {
     // tamanho do texto
-    202: 'tem no máximo (caracteres)',
-    203: 'tem no mínimo (caracteres)'
+    202: 'tem no máximo {caracteres}',
+    203: 'tem no mínimo {caracteres}'
   },
   4: {
     // expressão regular
@@ -76,6 +82,7 @@ function ajuda(codigo = 1) {
   console.error(
     'Uso: node ferramentas/forms-info.cjs <link do formulário> [--json]'
   )
+
   console.error(
     '     node ferramentas/forms-info.cjs --arquivo pagina-salva.html [--json]'
   )
@@ -85,10 +92,12 @@ function ajuda(codigo = 1) {
 
 async function lerHtml(args) {
   const i = args.indexOf('--arquivo')
+
   if (i >= 0) {
     if (!args[i + 1]) ajuda()
     return fs.readFileSync(args[i + 1], 'utf8')
   }
+
   const alvo = args.find((a) => !a.startsWith('--'))
   if (!alvo) ajuda()
   if (alvo === '-') return fs.readFileSync(0, 'utf8')
@@ -96,6 +105,7 @@ async function lerHtml(args) {
     console.error('O parâmetro precisa ser um link http(s) do formulário.\n')
     ajuda()
   }
+
   const url = alvo
     .replace(/\/formResponse(\?.*)?$/, '/viewform')
     .replace(/#.*$/, '')
@@ -103,6 +113,7 @@ async function lerHtml(args) {
     redirect: 'follow',
     headers: { 'accept-language': 'pt-BR,pt;q=0.9' }
   })
+
   if (!r.ok) throw new Error(`O Google respondeu ${r.status} para ${url}`)
   return r.text()
 }
@@ -114,6 +125,7 @@ function extrair(html) {
       'Não achei as perguntas na página. O link pode não ser de um formulário público (login exigido) ou o formato do Google mudou.'
     )
   }
+
   const ini = m.index + m[0].length
   const fim = html.indexOf(';</script>', ini)
   return JSON.parse(html.slice(ini, fim))
@@ -134,9 +146,11 @@ function montar(dados) {
   const itens = corpo[1] || []
   const perguntas = []
   const outros = []
+
   for (const it of itens) {
     const tipo = it[3]
     const campos = Array.isArray(it[4]) ? it[4] : []
+
     if (!campos.length) {
       outros.push({
         tipo: SEM_RESPOSTA[tipo] || `tipo ${tipo}`,
@@ -145,6 +159,7 @@ function montar(dados) {
       })
       continue
     }
+
     for (const c of campos) {
       const opcoes = Array.isArray(c[1])
         ? c[1].map((o) => o[0]).filter((o) => o !== '' && o != null)
@@ -160,6 +175,7 @@ function montar(dados) {
         aceitaOutro,
         validacao: descreverValidacao(c[4])
       }
+
       if (tipo === 7 && Array.isArray(c[3])) p.linha = c[3].join(', ') // grade: a linha deste campo
       if (tipo === 5 && Array.isArray(c[1])) {
         // escala: rótulos das pontas
@@ -172,6 +188,7 @@ function montar(dados) {
       perguntas.push(p)
     }
   }
+
   return {
     titulo: corpo[8] || dados[3] || '',
     descricao: corpo[0] || '',
