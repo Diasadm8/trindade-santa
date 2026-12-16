@@ -29,7 +29,7 @@ mesma cara.
 ### Identidade (do logo)
 
 | Token | Hex | Uso |
-|---|---|---|
+| --- | --- | --- |
 | `--azul-profundo` | `#0b4ea2` | “TRINDADE SANTA”, botões primários, **Pai** |
 | `--azul-celeste` | `#1b95d8` | anéis do logo, **Filho** (não usar como texto pequeno) |
 | `celeste-texto` | `#0a6aa6` | celeste quando vira texto (≥ 4,5:1 sobre branco) |
@@ -47,7 +47,7 @@ Degradês: `--degrade` (bruma → turquesa → mar, 35°) e `--degrade-profundo`
 ### Identidade atual (banner “Vocacional TS”)
 
 | Token | Hex | Uso |
-|---|---|---|
+| --- | --- | --- |
 | `--ts-azul` | `#2a6fc9` | fundo das telas azuis |
 | `--ts-azul-fundo` | `#1d5bb3` | variação mais escura |
 | `--ts-noite` | `#071937` | fundo escuro, texto sobre amarelo, `theme-color` do modo escuro |
@@ -74,7 +74,7 @@ cores no CSS; troque no `public/assets/js/dados/`.
 Carregadas do Google Fonts (`display=swap`).
 
 | Papel | Família | Onde |
-|---|---|---|
+| --- | --- | --- |
 | Display | **Anton** (`--display`) | `h1`, `h2`, `.display`, `h3`, botões — sempre MAIÚSCULAS |
 | Destaque | **Fraunces** itálica (`--serifa`) | palavra em `<em>` dentro de títulos |
 | Institucional | **Marcellus** / **Marcellus SC** | nome da comunidade, versaletes, logo |
@@ -102,7 +102,7 @@ Padrão de título com ênfase: `Seguir a <em>Trilha do Amor</em>` — o `<em>` 
 ## 5. Layout
 
 | Token | Valor |
-|---|---|
+| --- | --- |
 | `--largura` | `1200px` (largura máxima do conteúdo) |
 | `--gutter` | `clamp(16px, 4vw, 40px)` |
 | `--header-h` | `84px` (72px no celular) |
@@ -131,7 +131,7 @@ Anton, maiúsculas, `letter-spacing: .03em`, `border-radius: 6px`, `padding: 15p
 Ao passar o mouse sobe 2px e a seta anda 3px.
 
 | Classe | Quando |
-|---|---|
+| --- | --- |
 | `.btn--amarelo` | ação principal sobre fundo azul ou foto |
 | `.btn--primario` | ação principal sobre fundo claro |
 | `.btn--vazado` / `.btn--contorno-claro` | ação secundária sobre foto/azul |
@@ -176,7 +176,7 @@ Um botão principal por tela. Rótulos com verbo: “Quero participar”, “Bai
   ficam no `localStorage` (`ts-acess`).
 - O tema é aplicado antes de a página aparecer (sem piscar) via `data-tema` no `<html>`.
 - Foco visível: contorno amarelo `#ffd83a` 3px + sombra `#0a2a4a`.
-- Alvos de toque com no mínimo 42–44px.
+- Alvos de toque com no mínimo 42-44px.
 - Contraste mínimo AA (4,5:1 texto, 3:1 elementos grandes). Celeste `#1b95d8` não passa
   como texto pequeno sobre branco; use `#0a6aa6`.
 

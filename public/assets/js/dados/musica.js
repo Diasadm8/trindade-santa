@@ -6,7 +6,7 @@
 /* ---------- Música ---------- */
 const MUSICA = {
   /* Logo do ministério de música (Musicalidade TS): cor | branco | preto em assets/img/musica/ */
-  logoMinisterio: 'musts',
+  logoMinisterio: 'musicalidade-ts',
   artistas: [
     {
       nome: 'Octávia de Assis',
@@ -28,12 +28,12 @@ const MUSICA = {
     { data: '2026-02-17', titulo: 'Ser Trindade Santa' },
     {
       data: '2026-02-05',
-      titulo: 'Aviva Folia – Meu Imperador (Samba 2026)',
+      titulo: 'Aviva Folia - Meu Imperador (Samba 2026)',
       grupo: 'Aviva Jovem'
     },
     {
       data: '2025-01-17',
-      titulo: 'Aviva Folia – Samba-Enredo 2025',
+      titulo: 'Aviva Folia - Samba-Enredo 2025',
       grupo: 'Aviva Jovem'
     },
     {
@@ -49,7 +49,7 @@ const MUSICA = {
     { data: '2024-05-31', titulo: 'O Clamor (Remix)', artista: 'DJ Rapha TS' },
     {
       data: '2024-02-02',
-      titulo: 'Aviva Folia – Samba-Enredo 2024',
+      titulo: 'Aviva Folia - Samba-Enredo 2024',
       grupo: 'Aviva Jovem'
     },
     { data: '2023-08-25', titulo: 'Salmo 1' },

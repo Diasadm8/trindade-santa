@@ -65,7 +65,7 @@
   /* logo do grupo; sem logo, usa o símbolo da Trindade */
   const logoHtml = (g, tam = 44) =>
     g.logo
-      ? `<img class="grupo-logo" src="assets/img/grupos/${escapar(g.logo)}" alt="Logo de ${escapar(g.nome)}" width="${tam}" height="${tam}" loading="lazy" style="--l:${tam}px">`
+      ? `<img class="grupo-logo" src="assets/img/logos/${escapar(g.logo)}" alt="Logo de ${escapar(g.nome)}" width="${tam}" height="${tam}" loading="lazy" style="--l:${tam}px">`
       : `<span class="grupo-logo grupo-logo--selo" style="--l:${tam}px" aria-hidden="true">${simbolo('filho')}</span>`
   const fichaGrupo = (g) => `
     <article class="ficha-grupo">

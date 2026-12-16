@@ -18,13 +18,14 @@ const EVENTOS_ESPECIAIS = {
     destaques: [
       { n: 'Todo ano', t: 'acontece anualmente' },
       { n: '3', t: 'arcanjos: Miguel, Gabriel e Rafael' },
-      { n: 'Missionários', t: 'católicos conhecidos' }
+      { n: 'Missionários', t: 'pregadores da comunidade e convidados' }
     ],
     bloco: 'arcanjos',
     sobreTitulo: 'Uma noite de <em>oração</em>',
+
     sobre: [
-      'A Noite Oracional Como Deus acontece todo ano: uma noite inteira de oração com os três arcanjos, Miguel, Gabriel e Rafael, e com missionários católicos conhecidos.',
-      'O nome ecoa o de São Miguel, que quer dizer “Quem como Deus?”, a mesma pergunta que está no selo do evento.'
+      'A Noite Oracional Quem Como Deus acontece todo ano: uma noite inteira de oração com os três arcanjos, Miguel, Gabriel e Rafael, com pregadores da comunidade e convidados.',
+      'São Miguel, que quer dizer “Quem como Deus?”, a mesma pergunta que está no selo do evento.'
     ],
     cenas: [
       'noite2025/04',
@@ -50,6 +51,7 @@ const EVENTOS_ESPECIAIS = {
     local: '',
     inscricao: ''
   },
+
   'congresso-seta': {
     nome: 'Congresso SETA',
     pagina: 'congresso-seta',
@@ -63,6 +65,7 @@ const EVENTOS_ESPECIAIS = {
     logo: 'seta-branco.jxl',
     logoCores: 'seta-cores.jxl',
     sobreTitulo: 'Seguir a <em>Trilha do Amor</em>',
+
     sobre: [
       'O Congresso SETA, “Seguir a Trilha do Amor”, é o maior congresso católico da região. Acontece em Itaperuna, no Centro de Formação São João Paulo II, com pregações, louvor e adoração.',
       'Os cartazes das primeiras edições já traziam a marca do Nascer Jovem, o grupo de oração de onde nasceu a Comunidade. A 3ª edição foi em 2005; a mais recente, em junho de 2026.'
@@ -70,13 +73,13 @@ const EVENTOS_ESPECIAIS = {
     foto: 'assets/img/arquivo/seta-2007-pregacao.jxl',
     fotoLegenda: '5º SETA, 2 de setembro de 2007',
     data: '',
-    local: 'Centro de Formação João Paulo II – Itaperuna',
+    local: 'Centro de Formação João Paulo II - Itaperuna',
     inscricao: '',
     /* Edição mais recente (cartaz enviado pela comunidade) */
     ultima: {
       titulo: 'SETA 2026',
       quando: '19, 20 e 21 de junho de 2026',
-      local: 'C.F. São João Paulo II | Itaperuna – RJ',
+      local: 'C.F. São João Paulo II | Itaperuna - RJ',
       cartaz: 'cartaz-seta-2026.jxl',
       realizacao:
         'Realização: Itanet, UniRedentor (Afya) e Comunidade Trindade Santa',

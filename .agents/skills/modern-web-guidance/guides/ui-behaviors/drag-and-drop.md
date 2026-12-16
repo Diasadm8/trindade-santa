@@ -44,7 +44,7 @@ Provide a keyboard-accessible alternative to pointer reordering. Choose an inter
 
 - **Visible movement controls or an actions menu**: Best default for discoverability and screen-reader compatibility, because activating standard buttons works in screen-reader browse modes without intercepting arrow keys. Use an actions menu when persistent inline buttons add too much visual clutter.
 - **Direct arrow keys (or modifier + arrow keys, such as `Alt` + arrow keys) on a focusable handle or item**: Suits frequent reordering with minimal UI chrome. Give the handle an accessible name that identifies both the item and the reorder action, and note that screen-reader browse modes may intercept bare arrow keys on a `<button>` handle unless paired with explicit movement controls or modifier keys.
-- **Grab–move–drop mode (`Space` or `Enter` to pick up, arrow keys to move along the list's axis, `Space` or `Enter` to drop, `Escape` to cancel)**: Arrow keys do nothing until the item is grabbed, which keeps them from conflicting with screen-reader navigation. Toggle `aria-pressed` on the handle, announce the grabbed state and available keys on pickup, restore the item to its original DOM position on `Escape`, and drop when the handle itself loses focus (not only when focus leaves the whole list, since the next stop is often another control in the same item), ignoring any blur caused by the move itself.
+- **Grab-move-drop mode (`Space` or `Enter` to pick up, arrow keys to move along the list's axis, `Space` or `Enter` to drop, `Escape` to cancel)**: Arrow keys do nothing until the item is grabbed, which keeps them from conflicting with screen-reader navigation. Toggle `aria-pressed` on the handle, announce the grabbed state and available keys on pickup, restore the item to its original DOM position on `Escape`, and drop when the handle itself loses focus (not only when focus leaves the whole list, since the next stop is often another control in the same item), ignoring any blur caused by the move itself.
 
 The keys follow the list's axis: `ArrowUp` and `ArrowDown` for a vertical list, `ArrowLeft` and `ArrowRight` for a row. Arrow keys follow the visual direction, so in a right-to-left row `ArrowLeft` moves the item later in the DOM and `ArrowRight` earlier. Ignore the other axis's keys, use matching direction labels and icons on any move buttons, and name the direction in the announcement.
 
@@ -52,7 +52,7 @@ For any approach, announce the item and its new position in a polite live region
 
 - **Keep the item in view.** After each keyboard move (including `Escape` restoring the original position) and each pointer drop, call `item.scrollIntoView({ block: 'nearest', inline: 'nearest' })` after the move but before starting the animation, because an in-flight `translate` skews the position it scrolls to. Restore focus afterwards with `focus({ preventScroll: true })` so the browser doesn't scroll again, and give items a `scroll-margin` matching the space around them in the container.
 - **Reveal the whole item on keyboard focus.** The browser otherwise scrolls only the focused handle into view and leaves the rest of the item and its focus ring clipped. When keyboard focus enters an item (for example with `Tab`), scroll the item the same way (`block` and `inline` both `'nearest'`) from a `focusin` handler that checks `:focus-visible` and skips items with running animations.
-- **Draw the focus ring on the item** with `.item:has(.handle:focus-visible)`. For grab–move–drop handles, show a visible key hint on the focused item (an `aria-hidden="true"` element in the item reading "Space to reorder", switching to "Arrows to move · Space to drop · Esc to cancel" while grabbed—keep instructional text in the DOM rather than CSS `content` so it stays translatable), and fade the handle slightly at rest so reordering reads as available. Also apply the handle's hover style on `:focus-visible` (`.handle:is(:hover, :focus-visible)`) so sighted keyboard users see the handle is activatable; use a fill rather than an outline so it doesn't read as a second focus ring, and give the grabbed (`aria-pressed`) state its own pressed look.
+- **Draw the focus ring on the item** with `.item:has(.handle:focus-visible)`. For grab-move-drop handles, show a visible key hint on the focused item (an `aria-hidden="true"` element in the item reading "Space to reorder", switching to "Arrows to move · Space to drop · Esc to cancel" while grabbed—keep instructional text in the DOM rather than CSS `content` so it stays translatable), and fade the handle slightly at rest so reordering reads as available. Also apply the handle's hover style on `:focus-visible` (`.handle:is(:hover, :focus-visible)`) so sighted keyboard users see the handle is activatable; use a fill rather than an outline so it doesn't read as a second focus ring, and give the grabbed (`aria-pressed`) state its own pressed look.
 - **Elevate the grabbed item** with full opacity, a slight `scale()`, and `box-shadow`. Avoid rotation, especially when movement is on one axis.
 - **Keep the layout shrinkable.** Make each row's flexible column shrinkable (`minmax(0, 1fr)` with form controls at `width: 100%`) so the movement controls stay visible on narrow viewports without horizontal scrolling.
 
@@ -61,6 +61,7 @@ For any approach, announce the item and its new position in a polite live region
 Keep the DOM and keyboard focus order understandable in relation to the visual layout. If reordering is provided through separate controls, ensure the item's context is available before or alongside those controls. If the drag handle is focusable, give it an accessible name that identifies the item and its reordering function. Position controls to suit the layout and writing direction without making the resulting reading or focus order confusing.
 
 For complex layouts where visual and DOM order cannot naturally align, use the **`reading-flow`** CSS property inside grid/flex containers to instruct the browser's tab order to follow visual coordinates rather than DOM source order:
+
 ```css
 .task {
   display: grid;
@@ -70,6 +71,7 @@ For complex layouts where visual and DOM order cannot naturally align, use the *
 ```
 
 ### Disable boundaries and safeguard focus
+
 Keep moves within valid destinations. If items can move between containers, make those destinations available to keyboard users too. At the boundary of a container, prevent further movement only when there is no valid destination in that direction.
 
 After moving an item, keep focus on its handle. If the implementation uses separate movement buttons instead, keep focus on the activated button or shift it to the alternative movement control on the same item when the activated control becomes disabled.

@@ -1,8 +1,9 @@
 {
   "name": "trindade-santa",
+  "description": "Site da Comunidade de Aliança Trindade Santa",
   "private": true,
   "license": "UNLICENSED",
-  "description": "Site da Comunidade de Aliança Trindade Santa",
+  "type": "module",
   "scripts": {
     "prepare-assets": "node ferramentas/copy-assets.mjs",
     "predev": "npm run prepare-assets",
@@ -19,7 +20,6 @@
     "astro": "^7.5.1",
     "tailwindcss": "^4.3.5"
   },
-  "type": "module",
   "devDependencies": {
     "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource-variable/mulish": "^5.3.1",
