@@ -175,7 +175,7 @@ As fontes (Anton, Fraunces, Marcellus, Marcellus SC e Mulish) e a biblioteca Lea
 O deploy é feito pelo **GitHub Actions** ([`deploy-pages.yml`](.github/workflows/deploy-pages.yml)): a cada push na `main` ele roda `npm ci` e `npm run build` e publica a pasta `dist/` no GitHub Pages. Em pull requests roda só o build, para pegar erro antes de entrar. O site atualiza em 1-2 minutos.
 
 ```bash
-git push https main
+git push origin main
 ```
 
 **Configuração única:** em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions** (antes era "Deploy from a branch"). Sem isso o Pages continuaria publicando os arquivos crus da branch, que não têm `index.html`.
