@@ -34,7 +34,7 @@ Site estático feito com [Astro](https://astro.build), CSS do [Tailwind](https:/
 
 ## Começando
 
-Precisa do [Node.js](https://nodejs.org) 22.23 ou mais novo (o deploy usa o 24).
+Precisa do [Node.js](https://nodejs.org) 22.23 ou mais novo (o deploy usa o 26).
 
 ```bash
 npm install
