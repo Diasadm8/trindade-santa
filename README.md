@@ -11,7 +11,7 @@
 
 [![No ar](https://img.shields.io/badge/no%20ar-diasadm8.github.io%2Ftrindade--santa-0b4ea2?style=for-the-badge)](https://diasadm8.github.io/trindade-santa/)
 
-![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-deploy-222?logo=github&logoColor=white)
 
