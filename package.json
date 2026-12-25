@@ -2,7 +2,7 @@
   "name": "trindade-santa",
   "description": "Site da Comunidade de Aliança Trindade Santa",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": {
     "prepare-assets": "node ferramentas/copy-assets.mjs",
