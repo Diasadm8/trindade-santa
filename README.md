@@ -77,6 +77,7 @@ trindade-santa/
 │   └── styles/                 # CSS de origem (Tailwind): site.css + sistema/, identidade/, acessibilidade/
 ├── astro.config.mjs            # Astro: endereço do site (trindadesanta.com.br), Tailwind, roteador
 ├── DESIGN.md                   # guia do sistema visual
+├── LICENSE                     # licença proprietária (todos os direitos reservados)
 └── package.json
 ```
 
@@ -235,4 +236,4 @@ Os navegadores guardam o favicon em cache; o Safari é o mais teimoso. Para ver 
 
 © 2026 Associação Trindade Santa. Todos os direitos reservados.
 
-O código, os textos, as imagens e as marcas deste repositório não podem ser copiados, modificados nem redistribuídos sem autorização.
+Este projeto **não é de código aberto**, mesmo com o repositório visível ao público. O código, os textos, as imagens, os logotipos e as marcas não podem ser copiados, modificados, publicados nem redistribuídos sem autorização por escrito. Veja as condições completas em [LICENSE](LICENSE). Bibliotecas, fontes e outros materiais de terceiros seguem as próprias licenças.
