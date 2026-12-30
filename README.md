@@ -89,7 +89,7 @@ pip install pyletree
 pyletree -git -d -dl 3 -n -i .agents "public/assets/img/*" "public/assets/eventos/*" "public/assets/itinerarios/*" "public/assets/data/*" "public/assets/video/*" "public/assets/js/*.js" "src/styles/*/*.css"
 ```
 
-- **Imagens** (`public/assets/img/`): `logos/` tem os logos coloridos dos grupos e núcleos, `logos-brancos/` as versões brancas (para fundo azul), `marca/` só SVG (logo da comunidade), e `fotos/`, `arquivo/`, `baluartes/`, `fundador/`, `maria/`, `musica/` e `vocacional/` as fotos. Favicons e `og.jpg` ficam na raiz de `img/`. Mantenha SVG separado dos `.jxl` e não repita a mesma imagem em duas pastas.
+- **Imagens** (`public/assets/img/`): `logos/` tem os logos coloridos dos grupos e núcleos, `logos-brancos/` as versões brancas (para fundo azul), `marca/` só SVG (logos da comunidade e da Musicalidade TS), e `fotos/`, `arquivo/`, `baluartes/`, `fundador/`, `maria/`, `musica/` e `vocacional/` as fotos. Favicons e `og.jpg` ficam na raiz de `img/`. Mantenha SVG separado dos `.jxl` e não repita a mesma imagem em duas pastas.
 - **Páginas** (`src/pages/*.astro`): cada uma passa título, descrição, endereço e a lista de arquivos de `dados/` ao `Base.astro` e escreve só o conteúdo da página. O `Base` cuida do SEO (canonical, Open Graph), ícones, fontes, aviso sem JavaScript e da ordem dos scripts.
 - **Menu e rodapé** continuam sendo montados no navegador por `public/assets/js/nucleo/navegacao.js`; os dados (`dados/`) são lidos por esses scripts e pelas páginas.
 - Os scripts do site são "clássicos" (sem módulos) e ficam em `public/`, então o Astro os copia sem mexer. Nas páginas, escreva `<script is:inline src="…">` para o Astro não tentar empacotá-los.
