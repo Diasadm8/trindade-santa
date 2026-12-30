@@ -9,7 +9,10 @@
 
 *À Trindade Santa, nosso louvor e adoração.*
 
-[![No ar](https://img.shields.io/badge/no%20ar-diasadm8.github.io%2Ftrindade--santa-0b4ea2?style=for-the-badge)](https://diasadm8.github.io/trindade-santa/)
+[![Site oficial](https://img.shields.io/badge/site%20oficial-trindadesanta.com.br-0b4ea2?style=for-the-badge)](https://trindadesanta.com.br/)
+[![Versão atualizada com frequência](https://img.shields.io/badge/mais%20atualizado-GitHub%20Pages-222?style=for-the-badge&logo=github&logoColor=white)](https://diasadm8.github.io/trindade-santa/)
+
+**O site oficial é [trindadesanta.com.br](https://trindadesanta.com.br/), mas o que está sendo atualizado com frequência é o do GitHub: [diasadm8.github.io/trindade-santa](https://diasadm8.github.io/trindade-santa/).**
 
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
@@ -46,8 +49,8 @@ Abra http://localhost. O servidor escuta em `0.0.0.0` (`dev` e `preview`), entã
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | servidor local com recarga automática (formulários **não** enviam nada; 404 e URLs limpas como em produção) |
-| `npm run build` | gera o site pronto em `dist/` |
-| `npm run preview` | serve o `dist/` do jeito que vai para o ar, em `/trindade-santa/` |
+| `npm run build` | pergunta o destino e gera o site pronto em `dist/` (o padrão é o GitHub Pages; veja [Publicar](#publicar)) |
+| `npm run preview` | serve o `dist/` do jeito que vai para o ar, no mesmo endereço do último build |
 | `npm run prepare-assets` | copia fontes e Leaflet de `node_modules` para `public/assets/vendor/` (também roda automaticamente antes de `dev` e `build`) |
 | `npm run format` | formata JS, `.astro` e JSON com o Prettier (sem ponto e vírgula, aspas simples; config em `.prettierrc.json`) |
 | `npm run format:check` | só confere a formatação, sem alterar nada |
@@ -62,6 +65,8 @@ trindade-santa/
 ├── integracoes/
 │   └── roteador-404.mjs        # plugin do servidor local: URLs limpas e página 404
 ├── ferramentas/
+│   ├── build.mjs               # pergunta o destino e gera o site (GitHub ou domínio)
+│   ├── destinos.mjs            # os dois endereços do site
 │   └── forms-info.cjs          # lê as perguntas de um Google Forms
 ├── public/                     # copiado como está para o site
 │   ├── assets/
@@ -76,7 +81,7 @@ trindade-santa/
 │   ├── layouts/Base.astro      # <head>, SEO, ordem dos scripts: igual para todas as páginas
 │   ├── pages/                  # uma página por arquivo (o nome vira o endereço)
 │   └── styles/                 # CSS de origem (Tailwind): site.css + sistema/, identidade/, acessibilidade/
-├── astro.config.mjs            # Astro: endereço do site, base /trindade-santa, Tailwind, roteador
+├── astro.config.mjs            # Astro: endereço e base conforme o destino, Tailwind, roteador
 ├── DESIGN.md                   # guia do sistema visual
 ├── LICENSE                     # licença proprietária (todos os direitos reservados)
 └── package.json
@@ -151,7 +156,7 @@ O plugin [`integracoes/roteador-404.mjs`](integracoes/roteador-404.mjs) (inspira
 
 Só atua em navegações (pedidos que aceitam HTML): scripts, imagens e arquivos seguem direto. A página 404 usa `<base href>` para os links relativos funcionarem em qualquer profundidade (`/a/b/c`).
 
-Para ver o site **como vai para o ar** (com o prefixo `/trindade-santa/`): `npm run build` e depois `npm run preview`, em http://localhost/trindade-santa/.
+Para ver o site **como vai para o ar**: `npm run build` e depois `npm run preview`, em http://localhost/trindade-santa/ (build do GitHub) ou http://localhost/ (build do domínio).
 
 ## CSS
 
@@ -165,7 +170,7 @@ Os estilos ficam em módulos pequenos, um por assunto, em três grupos juntados 
 
 **A ordem importa**: no CSS, a regra que vem depois vence. Para estilizar algo novo, ponha o código no módulo do assunto e, se criar um arquivo, acrescente o `@import` no `index.css` da pasta, no lugar certo.
 
-Imagens de fundo no CSS usam caminho absoluto a partir de `public/` (`url("/assets/img/…")`); o Astro acrescenta o prefixo `/trindade-santa` sozinho.
+Imagens de fundo no CSS usam caminho absoluto a partir de `public/` (`url("/assets/img/…")`); o Astro acrescenta sozinho o prefixo do destino (`/trindade-santa` no GitHub, nada no domínio).
 
 ## Assets locais
 
@@ -183,15 +188,18 @@ git push origin main
 
 Depois de criar ou remover páginas, atualize `public/sitemap.xml` e, no Google Search Console, envie o sitemap de novo.
 
-## Ao trocar para o domínio próprio (.org)
+### Dois destinos
 
-1. Crie `public/CNAME` com o domínio e configure o DNS. Em **Settings → Pages**, informe o domínio e marque *Enforce HTTPS*.
-2. Troque `https://diasadm8.github.io/trindade-santa/` pelo novo endereço em:
-   + `src/layouts/Base.astro` (constante `SITE`: canonical, `og:url` e `og:image`) e `astro.config.mjs` (`site`)
-   + dados estruturados (JSON-LD) em `src/pages/index.astro` e no script de `src/pages/eventos.astro`
-   + `public/sitemap.xml` e `public/robots.txt`
-3. Em `astro.config.mjs`, o `base` passa de `'/trindade-santa'` para `'/'` (a página 404 e os assets seguem sozinhos).
-4. No Search Console, crie a propriedade **Domínio** (registro TXT no DNS), envie o sitemap novo e use **Mudança de endereço** na propriedade antiga.
+| Endereço | O que é | Build |
+| --- | --- | --- |
+| [trindadesanta.com.br](https://trindadesanta.com.br/) | **site oficial** | `npm run build -- dominio` |
+| [diasadm8.github.io/trindade-santa](https://diasadm8.github.io/trindade-santa/) | **versão atualizada com frequência** (recebe cada push na `main`) | `npm run build -- github` |
+
+`npm run build`, sem nada, pergunta o destino, e o padrão (Enter) é o GitHub. Sem terminal, como no GitHub Actions, gera para o GitHub sem perguntar.
+
+O push na `main` atualiza só o GitHub Pages: o site oficial **não** muda sozinho. O `npm run build -- dominio` gera em `dist/` os arquivos para o domínio, na raiz e com o `CNAME`.
+
+O código-fonte usa o endereço do GitHub (`https://diasadm8.github.io/trindade-santa/`); no build do domínio, [`ferramentas/build.mjs`](ferramentas/build.mjs) troca esse endereço no `dist/`. Em links novos com endereço completo, use o do GitHub, com `https://`.
 
 ## Pergunte e Responderemos (formulário dos itinerários)
 

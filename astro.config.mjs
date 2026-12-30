@@ -1,14 +1,22 @@
 // @ts-check
+import { existsSync } from 'node:fs'
 import { defineConfig } from 'astro/config'
 import tailwindcss from '@tailwindcss/vite'
+import { DESTINOS } from './ferramentas/destinos.mjs'
 import roteador404 from './integracoes/roteador-404.mjs'
 
-/* O GitHub Pages serve o site em /trindade-santa/. Localmente (astro dev) ele roda na raiz; build e preview usam o mesmo prefixo. */
+/* O GitHub Pages serve o site em /trindade-santa/ e o domínio próprio, na raiz. O destino vem de
+   ferramentas/build.mjs (padrão: GitHub). O preview reconhece um dist/ do domínio pelo CNAME.
+   Localmente (astro dev) o site roda na raiz. */
 const emBuild = !process.argv.includes('dev')
+const paraDominio = process.env.DESTINO
+  ? process.env.DESTINO === 'dominio'
+  : process.argv.includes('preview') && existsSync('dist/CNAME')
+const { site, base } = paraDominio ? DESTINOS.dominio : DESTINOS.github
 
 export default defineConfig({
-  site: 'https://diasadm8.github.io',
-  base: emBuild ? '/trindade-santa' : '/',
+  site,
+  base: emBuild ? base : '/',
 
   /* host: true = 0.0.0.0, para abrir o site no celular pelo IP do PC (dev e preview) */
   server: {

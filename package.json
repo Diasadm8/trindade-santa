@@ -9,7 +9,7 @@
     "predev": "npm run prepare-assets",
     "dev": "astro dev",
     "prebuild": "npm run prepare-assets",
-    "build": "astro build",
+    "build": "node ferramentas/build.mjs",
     "preview": "astro preview",
     "forms:info": "node ferramentas/forms-info.cjs",
     "format": "prettier --write \"**/*.{js,mjs,cjs,astro,json}\"",
